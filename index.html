@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b55">
+  <title>Ginatilan Water | Supply &amp; Demand Monitor</title>
+  <style>
+    :root {
+      --navy: #102b55;
+      --navy-2: #193d70;
+      --blue: #2874df;
+      --blue-2: #428ce8;
+      --blue-soft: #eaf3ff;
+      --ink: #1d2c43;
+      --muted: #74839a;
+      --line: #e6ecf3;
+      --bg: #f3f6fa;
+      --white: #fff;
+      --green: #15966c;
+      --green-soft: #e8f7f0;
+      --orange: #e58b32;
+      --orange-soft: #fff4e5;
+      --red: #d94f54;
+      --red-soft: #fff0ef;
+      --shadow: 0 5px 18px rgb(22 46 79 / 5%);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--bg); font-size: 13px; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .shell { min-height: 100vh; }
+    .sidebar {
+      position: fixed; z-index: 20; inset: 0 auto 0 0; display: flex; width: 238px;
+      flex-direction: column; padding: 18px 13px 15px; color: #dce8f8; background: var(--navy);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 3px 8px 21px; }
+    .brand-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 10px; color: #fff; background: var(--blue); }
+    .brand-icon svg { width: 23px; height: 23px; }
+    .brand-title { color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .1px; line-height: 1.3; }
+    .brand-sub { margin-top: 3px; color: #a7bddc; font-size: 10px; }
+    .nav-label { padding: 7px 10px 8px; color: #8098b9; font-size: 9px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
+    .nav { display: grid; gap: 3px; }
+    .nav-btn {
+      display: flex; min-height: 39px; align-items: center; gap: 10px; padding: 0 10px;
+      border: 0; border-radius: 7px; color: #c1d0e4; background: transparent; text-align: left;
+      transition: background .15s, color .15s;
+    }
+    .nav-btn:hover { color: #fff; background: rgb(255 255 255 / 8%); }
+    .nav-btn.active { color: #fff; background: #20487f; box-shadow: inset 3px 0 #75b1ff; }
+    .nav-btn svg { width: 17px; height: 17px; flex: none; }
+    .nav-spacer { height: 15px; }
+    .side-note { display: flex; gap: 8px; margin-top: auto; padding: 13px 8px 1px; border-top: 1px solid rgb(255 255 255 / 12%); color: #b6c8df; font-size: 10px; line-height: 1.5; }
+    .side-note svg { width: 15px; height: 15px; flex: none; color: #8db9ff; }
+    .main { min-height: 100vh; margin-left: 238px; }
+    .topbar {
+      position: sticky; z-index: 10; top: 0; display: flex; min-height: 62px; align-items: center;
+      justify-content: space-between; gap: 14px; padding: 0 27px; border-bottom: 1px solid var(--line);
+      background: rgb(255 255 255 / 95%); backdrop-filter: blur(9px);
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .menu-btn { display: none; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fff; }
+    .crumb { color: #8290a4; font-size: 11px; }
+    .crumb strong { color: #31445e; font-weight: 700; }
+    .top-right { display: flex; align-items: center; gap: 12px; }
+    .demo-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #f1dfbf; border-radius: 99px; color: #8a641c; background: #fffaf0; font-size: 10px; font-weight: 700; }
+    .demo-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: #df9b27; }
+    .user-chip { display: flex; align-items: center; gap: 7px; color: #586980; font-size: 10px; font-weight: 650; }
+    .avatar { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; color: #275b9d; background: #e8f1ff; font-weight: 800; }
+    main { max-width: 1600px; margin: auto; padding: 25px 27px 38px; }
+    .view { display: none; }
+    .view.active { display: block; animation: show .16s ease-out; }
+    @keyframes show { from { opacity: .5; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+    .page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
+    h1 { margin: 0; color: #172a46; font-size: clamp(21px, 2.3vw, 27px); font-weight: 760; letter-spacing: -.6px; }
+    .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+    .head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: inline-flex; min-height: 35px; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; border: 1px solid #dfe7f0; border-radius: 7px; color: #40536d; background: #fff; font-size: 10px; font-weight: 700; }
+    .btn:hover { border-color: #b9cde7; background: #f8fbff; }
+    .btn-primary { border-color: var(--blue); color: #fff; background: var(--blue); }
+    .btn-primary:hover { border-color: #155bbb; color: #fff; background: #155bbb; }
+    .btn-danger { color: var(--red); }
+    .btn svg { width: 14px; height: 14px; }
+    .notice { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 15px; padding: 11px 12px; border: 1px solid #dbe8f9; border-radius: 8px; color: #506b8a; background: #edf5ff; font-size: 10px; line-height: 1.5; }
+    .notice svg { width: 15px; height: 15px; flex: none; color: var(--blue); }
+    .notice strong { color: #244b7b; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 13px; }
+    .card, .panel { border: 1px solid var(--line); border-radius: 10px; background: var(--white); box-shadow: var(--shadow); }
+    .metric { min-height: 112px; padding: 13px 14px 11px; }
+    .metric-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #65758c; font-size: 10px; font-weight: 650; }
+    .metric-icon { display: grid; width: 29px; height: 29px; flex: none; place-items: center; border-radius: 8px; color: var(--blue); background: var(--blue-soft); }
+    .metric-icon.green { color: var(--green); background: var(--green-soft); }
+    .metric-icon.orange { color: var(--orange); background: var(--orange-soft); }
+    .metric-icon.red { color: var(--red); background: var(--red-soft); }
+    .metric-icon svg { width: 16px; height: 16px; }
+    .metric-value { margin-top: 10px; font-size: clamp(20px, 2vw, 25px); font-weight: 780; letter-spacing: -.7px; }
+    .metric-unit { margin-top: 2px; color: #8c99aa; font-size: 9px; }
+    .metric-foot { margin-top: 7px; color: #75849a; font-size: 9px; }
+    .two-up { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .85fr); gap: 13px; margin-bottom: 13px; }
+    .panel { padding: 15px; }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 11px; margin-bottom: 12px; }
+    .panel-title { margin: 0; color: #263852; font-size: 12px; font-weight: 750; }
+    .panel-sub { margin: 4px 0 0; color: #8794a7; font-size: 9px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 11px; color: #718198; font-size: 9px; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .legend i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+    .legend i.orange { background: #ef9860; }
+    .chart-box { min-height: 180px; }
+    .chart-svg { display: block; width: 100%; height: 178px; overflow: visible; }
+    .chart-svg text { fill: #8391a4; font-family: inherit; font-size: 9px; }
+    .status-wrap { display: grid; min-height: 177px; place-items: center; text-align: center; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 99px; font-size: 9px; font-weight: 800; }
+    .badge.sufficient { color: #147251; background: var(--green-soft); }
+    .badge.low { color: #94620f; background: var(--orange-soft); }
+    .badge.shortage { color: #a53c43; background: var(--red-soft); }
+    .badge i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .status-number { margin-top: 12px; font-size: 28px; font-weight: 800; letter-spacing: -.7px; }
+    .status-caption { margin-top: 3px; color: #7f8da0; font-size: 9px; }
+    .status-explain { max-width: 245px; margin: 10px auto 0; color: #677990; font-size: 9px; line-height: 1.5; }
+    .lower-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr); gap: 13px; }
+    .mini-source { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(75px, .7fr) auto; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #eff2f6; }
+    .source-title { font-size: 10px; font-weight: 700; }
+    .source-sub { margin-top: 3px; color: #8593a6; font-size: 9px; }
+    .track { height: 5px; overflow: hidden; border-radius: 99px; background: #edf1f7; }
+    .track span { display: block; height: 100%; border-radius: inherit; background: #5294e9; }
+    .source-number { color: #4a5b72; font-size: 9px; font-weight: 700; white-space: nowrap; }
+    .quick-list { display: grid; gap: 7px; }
+    .quick-item { display: flex; align-items: center; gap: 9px; padding: 9px; border: 1px solid #edf1f6; border-radius: 8px; color: var(--ink); background: #fff; text-align: left; }
+    .quick-item:hover { border-color: #c5d7ee; background: #f9fbff; }
+    .quick-icon { display: grid; width: 28px; height: 28px; flex: none; place-items: center; border-radius: 7px; color: var(--blue); background: var(--blue-soft); }
+    .quick-icon svg { width: 15px; height: 15px; }
+    .quick-title { font-size: 10px; font-weight: 720; }
+    .quick-sub { margin-top: 2px; color: #8593a6; font-size: 9px; }
+    .table-panel { padding: 0; overflow: hidden; }
+    .table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 15px; border-bottom: 1px solid var(--line); }
+    .table-toolbar .panel-head { margin: 0; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { padding: 10px 13px; color: #8491a4; background: #f8fafc; font-size: 8px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap; }
+    td { padding: 11px 13px; border-top: 1px solid #edf1f5; color: #506177; font-size: 10px; vertical-align: middle; }
+    td strong { color: #2a3a53; font-weight: 700; }
+    .type-tag { display: inline-flex; padding: 4px 7px; border-radius: 99px; color: #35639a; background: #edf4ff; font-size: 8px; font-weight: 750; white-space: nowrap; }
+    .actions { display: flex; gap: 5px; }
+    .icon-btn { display: grid; width: 26px; height: 26px; place-items: center; border: 1px solid var(--line); border-radius: 6px; color: #718198; background: #fff; }
+    .icon-btn:hover { color: var(--blue); border-color: #bdd0ea; }
+    .icon-btn.delete:hover { color: var(--red); border-color: #efc7c7; }
+    .icon-btn svg { width: 13px; height: 13px; }
+    .empty { padding: 26px; color: #8794a7; text-align: center; }
+    .map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 12px; }
+    .map-box { position: relative; min-height: 455px; overflow: hidden; border: 1px solid #cfdfec; border-radius: 10px; background: #e8f1e7; }
+    .map-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .map-toolbar { position: absolute; inset: 12px 12px auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .map-search { display: flex; width: min(250px, 65%); align-items: center; gap: 7px; padding: 8px 9px; border: 1px solid #dce5ec; border-radius: 7px; background: rgb(255 255 255 / 96%); }
+    .map-search svg { width: 14px; height: 14px; color: #8492a5; }
+    .map-search input { width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 10px; }
+    .map-controls { display: flex; gap: 5px; }
+    .map-controls button { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid #d9e3eb; border-radius: 7px; color: #445871; background: #fff; font-weight: 800; }
+    .map-legend { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 7px; min-width: 142px; padding: 10px; border: 1px solid #e3e9ee; border-radius: 8px; background: rgb(255 255 255 / 95%); }
+    .map-legend strong { margin-bottom: 2px; font-size: 9px; }
+    .map-legend label { display: flex; align-items: center; gap: 7px; color: #53647b; font-size: 9px; }
+    .map-legend input { accent-color: var(--blue); }
+    .map-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2778dc; }
+    .map-dot.reservoir { background: #e98732; }
+    .map-dot.house { border-radius: 2px; background: #344f70; }
+    .map-info { display: grid; align-content: start; gap: 11px; }
+    .map-info .panel { padding: 14px; }
+    .info-value { margin-top: 6px; color: #263953; font-size: 13px; font-weight: 750; }
+    .info-label { color: #8592a4; font-size: 9px; }
+    .map-disclaimer { margin: 0; color: #8291a3; font-size: 9px; line-height: 1.5; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #465970; font-size: 10px; font-weight: 700; }
+    .field input, .field select { width: 100%; height: 35px; padding: 0 9px; border: 1px solid #dce5ef; border-radius: 7px; outline: none; color: #263953; background: #fff; font-size: 10px; }
+    .field input:focus, .field select:focus { border-color: #74a3e6; box-shadow: 0 0 0 3px rgb(40 116 223 / 10%); }
+    .hint { color: #8794a6; font-size: 9px; line-height: 1.45; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 7px; margin-top: 14px; }
+    .scenario-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 14px; }
+    .scenario { padding: 6px 9px; border: 1px solid #dfe7f0; border-radius: 6px; color: #61738b; background: #fff; font-size: 9px; font-weight: 700; }
+    .scenario.active, .scenario:hover { border-color: #97b7e5; color: #245db0; background: #f0f6ff; }
+    .sim-result { display: flex; flex-direction: column; justify-content: center; min-height: 260px; }
+    .result-number { margin-top: 15px; font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+    .result-text { margin-top: 4px; color: #77869a; font-size: 10px; }
+    .progress { height: 8px; margin: 17px 0 7px; overflow: hidden; border-radius: 99px; background: #edf1f6; }
+    .progress span { display: block; height: 100%; border-radius: inherit; }
+    .progress-meta { display: flex; justify-content: space-between; color: #8491a4; font-size: 9px; }
+    .result-note { margin-top: 14px; padding: 10px; border-radius: 7px; color: #566a83; background: #f5f8fc; font-size: 9px; line-height: 1.55; }
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .setting-card { padding: 15px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+    .setting-card h2 { margin: 0 0 6px; font-size: 12px; }
+    .setting-card p { margin: 0 0 12px; color: #78889d; font-size: 10px; line-height: 1.55; }
+    .forecast-table td:not(:first-child), .forecast-table th:not(:first-child) { text-align: right; }
+    .report-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .report-box { padding: 13px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .report-box span { color: #7c8ba0; font-size: 9px; }
+    .report-box strong { display: block; margin-top: 6px; font-size: 17px; }
+    .report-copy { color: #566a83; font-size: 10px; line-height: 1.65; }
+    .report-copy h3 { margin: 15px 0 4px; color: #293d59; font-size: 11px; }
+    .report-copy p { margin: 6px 0; }
+    .modal-backdrop { position: fixed; z-index: 60; inset: 0; display: none; align-items: center; justify-content: center; padding: 16px; background: rgb(10 27 49 / 48%); }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(100%, 480px); max-height: 90vh; overflow-y: auto; padding: 19px; border-radius: 12px; background: #fff; box-shadow: 0 20px 60px rgb(9 30 55 / 25%); }
+    .modal-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 17px; }
+    .modal-head h2 { margin: 0; font-size: 15px; }
+    .modal-head p { margin: 4px 0 0; color: #8290a4; font-size: 10px; }
+    .close-btn { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid var(--line); border-radius: 6px; color: #718198; background: #fff; }
+    .close-btn svg { width: 14px; height: 14px; }
+    .toast { position: fixed; z-index: 80; right: 20px; bottom: 20px; max-width: min(360px, calc(100vw - 30px)); padding: 11px 14px; border: 1px solid #cce8d8; border-radius: 8px; color: #176444; background: #f0fbf4; box-shadow: var(--shadow); font-size: 10px; opacity: 0; pointer-events: none; transform: translateY(6px); transition: .2s; }
+    .toast.show { opacity: 1; transform: none; }
+    .footer-note { margin-top: 15px; color: #91a0b2; font-size: 9px; text-align: center; }
+    .scrim { display: none; }
+    @media (max-width: 1050px) {
+      .metric-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .two-up { grid-template-columns: minmax(0,1.3fr) minmax(235px,.8fr); }
+      main { padding-right: 19px; padding-left: 19px; }
+      .topbar { padding-right: 19px; padding-left: 19px; }
+    }
+    @media (max-width: 760px) {
+      .sidebar { transform: translateX(-100%); transition: transform .2s; }
+      .sidebar.open { transform: none; }
+      .scrim.open { position: fixed; z-index: 15; inset: 0; display: block; background: rgb(10 27 49 / 40%); }
+      .main { margin-left: 0; }
+      .menu-btn { display: grid; }
+      .two-up, .lower-grid, .map-layout { grid-template-columns: 1fr; }
+      .map-info { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .map-info .map-disclaimer { grid-column: 1 / -1; }
+      .status-wrap { min-height: 160px; }
+    }
+    @media (max-width: 520px) {
+      main { padding: 18px 12px 28px; }
+      .topbar { min-height: 56px; padding: 0 12px; }
+      .crumb { font-size: 9px; }
+      .demo-pill { max-width: 120px; padding: 6px 8px; font-size: 9px; }
+      .user-chip > span:not(.avatar) { display: none; }
+      .page-head { flex-direction: column; }
+      .head-actions { width: 100%; }
+      .head-actions .btn { flex: 1; }
+      .metric-grid { gap: 8px; }
+      .metric { min-height: 104px; padding: 11px; }
+      .metric-head { align-items: flex-start; font-size: 9px; }
+      .metric-value { font-size: 20px; }
+      .panel { padding: 12px; }
+      .table-toolbar { align-items: flex-start; flex-direction: column; padding: 11px; }
+      .settings-grid, .report-summary { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .map-info { grid-template-columns: 1fr; }
+      .map-info .map-disclaimer { grid-column: auto; }
+      .map-box { min-height: 375px; }
+      th, td { padding-right: 10px; padding-left: 10px; }
+    }
+    @media print {
+      .sidebar, .topbar, .head-actions, .notice, .footer-note, .btn, .actions, .scenario-list, .map-toolbar { display: none !important; }
+      .main { margin: 0; }
+      main { padding: 0; }
+      .view { display: none !important; }
+      .view.active { display: block !important; }
+      .panel, .card { box-shadow: none; break-inside: avoid; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.8S5.8 9.7 5.8 14.2a6.2 6.2 0 0 0 12.4 0C18.2 9.7 12 2.8 12 2.8Z"/><path d="M8.8 14.7c.8 1.4 2 2.1 3.5 2.1 1.2 0 2.2-.4 3-1.3"/></svg></div>
+        <div><div class="brand-title">WATER SUPPLY &amp; DEMAND</div><div class="brand-sub">Ginatilan, Cebu · Monitor</div></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="8" rx="1.3"/><rect x="14" y="3" width="7" height="5" rx="1.3"/><rect x="14" y="11" width="7" height="10" rx="1.3"/><rect x="3" y="14" width="8" height="7" rx="1.3"/></svg>Dashboard</button>
+        <button class="nav-btn" data-view="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/><circle cx="12" cy="10" r="1.5"/></svg>System map</button>
+        <button class="nav-btn" data-view="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20h18M5 20v-6l7-10 7 10v6M9 20v-4h6v4"/></svg>Water sources</button>
+        <button class="nav-btn" data-view="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h5"/><path d="M8 2v4M16 2v4"/></svg>Data &amp; records</button>
+        <button class="nav-btn" data-view="simulation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V5M4 20h17M8 16l4-5 3 2 5-8"/><path d="M16 5h4v4"/></svg>Simulation</button>
+        <button class="nav-btn" data-view="forecast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 17 6-6 4 4 8-9M16 6h5v5M3 21h18"/></svg>Forecasting</button>
+        <button class="nav-btn" data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg>Reports</button>
+        <div class="nav-spacer"></div><div class="nav-label">Administration</div>
+        <button class="nav-btn" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8.6 8.6 0 0 1-1.7 1l-.3 1.8H10l-.3-1.8a8.6 8.6 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8.6 8.6 0 0 1 1.7-1L10 7.5h5.8l.3 1.8a8.6 8.6 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 2Z" transform="translate(-1 -1) scale(.96)"/></svg>Settings</button>
+      </nav>
+      <div class="side-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Demonstration workspace.<br>Sample values are not official municipal data.</span></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <div class="top-left"><button class="menu-btn" id="menuBtn" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="crumb">Municipality of Ginatilan <span aria-hidden="true">/</span> <strong id="breadcrumb">Dashboard</strong></div></div>
+        <div class="top-right"><div class="demo-pill"><i class="dot"></i><span id="dataLabel">Illustrative sample data</span></div><div class="user-chip"><span>Administrator</span><span class="avatar">AD</span></div></div>
+      </header>
+      <main>
+        <section class="view active" id="view-dashboard">
+          <div class="page-head"><div><h1>Dashboard overview</h1><p class="subtitle">A clear view of modeled water availability and community requirements.</p></div><div class="head-actions"><button class="btn" data-goto="reports">View reports</button><button class="btn btn-primary" data-goto="simulation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V5M4 20h17M8 16l4-5 3 2 5-8"/></svg>Run simulation</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Illustrative demonstration data — not verified municipal measurements.</strong> Starting values are fictional examples for exploring the system. Replace them with verified local records before making planning decisions.</div></div>
+          <div class="metric-grid" id="dashboardMetrics"></div>
+          <div class="two-up">
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply vs. daily demand</h2><p class="panel-sub">Illustrative modeled volumes by category · liters per day</p></div><div class="legend"><span><i></i>Available supply</span><span><i class="orange"></i>Demand</span></div></div><div class="chart-box" id="supplyChart"></div></section>
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply status</h2><p class="panel-sub">Based on the configured low-supply buffer</p></div></div><div class="status-wrap" id="dashboardStatus"></div></section>
+          </div>
+          <div class="lower-grid">
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Water source overview</h2><p class="panel-sub">Daily available volume by modeled source</p></div><button class="btn" data-goto="sources">Manage sources</button></div><div id="sourceOverview"></div></section>
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Quick actions</h2><p class="panel-sub">Update the assumptions behind this view</p></div></div><div class="quick-list">
+              <button class="quick-item" data-goto="sources"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 20v-6l7-10 7 10v6"/></svg></span><span><span class="quick-title">Update water sources</span><span class="quick-sub">Edit production and available volumes</span></span></button>
+              <button class="quick-item" data-goto="records"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10H3zM9 20v-8h6v8"/></svg></span><span><span class="quick-title">Update population</span><span class="quick-sub">Manage household-area records</span></span></button>
+              <button class="quick-item" data-goto="settings"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7a5 5 0 0 0-.5-1.2l.9-1.9-2.1-2.1-1.9.9a5 5 0 0 0-1.2-.5l-.7-2h-3l-.7 2a5 5 0 0 0-1.2.5l-1.9-.9-2.1 2.1.9 1.9a5 5 0 0 0-.5 1.2l-2 .7v3l2 .7a5 5 0 0 0 .5 1.2l-.9 1.9 2.1 2.1 1.9-.9a5 5 0 0 0 1.2.5l.7 2h3l.7-2a5 5 0 0 0 1.2-.5l1.9.9 2.1-2.1-.9-1.9a5 5 0 0 0 .5-1.2l2-.7Z" transform="translate(2 2) scale(.83)"/></svg></span><span><span class="quick-title">Adjust status threshold</span><span class="quick-sub">Configure the low-supply buffer</span></span></button>
+            </div></section>
+          </div>
+          <div class="footer-note">Estimates only. Verify local supply, population, and consumption records before operational use.</div>
+        </section>
+
+        <section class="view" id="view-map">
+          <div class="page-head"><div><h1>Water system map</h1><p class="subtitle">Explore a schematic view of modeled sources, distribution lines, and service areas.</p></div><div class="head-actions"><button class="btn" data-goto="sources">Manage source records</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Schematic demonstration map — not a surveyed or georeferenced map of Ginatilan.</strong> Markers illustrate records only; locations are not actual municipal coordinates.</div></div>
+          <div class="map-layout">
+            <section class="map-box">
+              <svg class="map-art" id="mapSvg" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice" aria-label="Illustrative schematic map">
+                <defs><pattern id="grid" width="72" height="62" patternUnits="userSpaceOnUse"><path d="M72 0H0V62" fill="none" stroke="#cfddcc" stroke-width="1"/></pattern><linearGradient id="hill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b2cfa5"/><stop offset="1" stop-color="#d8e5c4"/></linearGradient></defs>
+                <rect width="900" height="560" fill="#e7efe0"/><rect width="900" height="560" fill="url(#grid)"/>
+                <path d="M-20 440 150 318l94 39 150-184 144 99 130-186 250 129v350H-20Z" fill="url(#hill)" opacity=".8"/>
+                <path d="M-20 80 153 197l114-25 114 87 130-53 93 71 125-47 191 99" fill="none" stroke="#c6d9bb" stroke-width="34" opacity=".8"/>
+                <path d="M-15 80 155 195l110-25 118 92 128-54 96 69 124-47 194 99" fill="none" stroke="#f8faf3" stroke-width="20"/>
+                <path d="M30 520 230 414l112 9 90-140 102 7 112-132 90 12 150-94" fill="none" stroke="#fbfcf8" stroke-width="15"/>
+                <path class="pipe-lines" d="M64 510 205 429l112 7 115-149 101 16 117-120 94 14 116-70M45 77l124 85 121-9 111 78 132-65 86 69 134-45 95 43" fill="none" stroke="#468fe1" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 2"/>
+                <path class="pipe-lines" d="M65 510 205 429l112 7 115-149 101 16M520 303l117-120 94 14 116-70" fill="none" stroke="#60acd1" stroke-width="3" stroke-dasharray="7 7"/>
+                <g fill="#e8f0df" stroke="#91b280" stroke-width="1.5"><path d="m100 286 43-25 44 24-43 25z"/><path d="m156 321 43-25 44 24-43 25z"/><path d="m248 231 43-25 44 24-43 25z"/><path d="m301 365 43-25 44 24-43 25z"/><path d="m449 184 43-25 44 24-43 25z"/><path d="m572 398 43-25 44 24-43 25z"/><path d="m679 292 43-25 44 24-43 25z"/><path d="m750 169 43-25 44 24-43 25z"/></g>
+                <g id="mapMarkers"></g>
+                <text x="26" y="540" fill="#62766a" font-family="sans-serif" font-size="12">ILLUSTRATIVE SCHEMATIC · NOT TO SCALE</text>
+              </svg>
+              <div class="map-toolbar"><label class="map-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="mapSearch" placeholder="Search a source or area" aria-label="Search a source or area"></label><div class="map-controls"><button aria-label="Zoom in" id="zoomIn">＋</button><button aria-label="Zoom out" id="zoomOut">−</button></div></div>
+              <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="sources"> Water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="pipes"> Distribution lines <i class="map-dot" style="background:#60acd1"></i></label><label><input type="checkbox" checked data-layer="areas"> Service areas <i class="map-dot house"></i></label></div>
+            </section>
+            <aside class="map-info"><div class="panel"><div class="panel-sub">SELECTED RECORD</div><div class="info-value" id="mapSelected">Select a marker</div><div class="info-label" id="mapSelectedType">Click a schematic map marker</div><div class="info-value" id="mapSelectedAmount" style="font-size:11px"></div></div><div class="panel"><div class="panel-sub">MODELED SOURCES</div><div class="info-value" id="mapSupply">—</div><div class="info-label">Total available L/day</div></div><div class="panel"><div class="panel-sub">SERVICE AREAS</div><div class="info-value" id="mapAreas">—</div><div class="info-label">Illustrative area records</div></div><p class="map-disclaimer">No actual street, pipe, or source coordinates are represented. Add verified geospatial data before using a map for operations.</p></aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-sources">
+          <div class="page-head"><div><h1>Water sources</h1><p class="subtitle">Track modeled source production, available daily volume, storage, and distribution.</p></div><div class="head-actions"><button class="btn btn-primary" id="addSource">＋ Add water source</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Available supply is summed from each record's <strong>daily available</strong> value. Storage capacity is informational and is not added to daily supply; avoid double counting source production and reservoir storage.</div></div>
+          <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Source records</h2><p class="panel-sub" id="sourceCount"></p></div></div><button class="btn" id="exportSources">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Source name</th><th>Type</th><th>Daily production</th><th>Available L/day</th><th>Storage m³</th><th>Daily distribution</th><th>Location note</th><th>Actions</th></tr></thead><tbody id="sourcesTable"></tbody></table></div></section>
+        </section>
+
+        <section class="view" id="view-records">
+          <div class="page-head"><div><h1>Data &amp; records</h1><p class="subtitle">Manage household-area population and optional daily non-residential demand estimates.</p></div><div class="head-actions"><button class="btn btn-primary" id="addArea">＋ Add area record</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Area names and counts below are fictional examples, not official barangay statistics. Enter distinct records; totals are summed from this table.</div></div>
+          <div class="metric-grid" id="populationMetrics"></div>
+          <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Population by area</h2><p class="panel-sub" id="areaCount"></p></div></div><button class="btn" id="exportAreas">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Area / barangay</th><th>Households</th><th>Residents</th><th>Avg. residents / household</th><th>Actions</th></tr></thead><tbody id="areasTable"></tbody></table></div></section>
+          <section class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 class="panel-title">Non-residential demand assumptions</h2><p class="panel-sub">Enter separate daily estimates for commercial establishments and public facilities.</p></div></div><div class="form-grid"><div class="field"><label for="commercial">Commercial demand (L/day)</label><input id="commercial" type="number" min="0" max="100000000" step="100" required></div><div class="field"><label for="publicDemand">Public facilities demand (L/day)</label><input id="publicDemand" type="number" min="0" max="100000000" step="100" required></div></div><div class="form-actions"><button class="btn btn-primary" id="saveOtherDemand">Save other demand</button></div></section>
+        </section>
+
+        <section class="view" id="view-simulation">
+          <div class="page-head"><div><h1>Supply &amp; demand simulation</h1><p class="subtitle">Explore how drought, population growth, and changing use can affect modeled service adequacy.</p></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Scenario changes are temporary; they do not overwrite the saved source or population records. Results are modeled estimates.</div></div>
+          <div class="two-up">
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Simulation setup</h2><p class="panel-sub">Choose a preset, then adjust inputs as needed</p></div></div><div class="scenario-list"><button class="scenario active" data-scenario="normal">Current baseline</button><button class="scenario" data-scenario="drought">Reduced supply</button><button class="scenario" data-scenario="growth">Population growth</button><button class="scenario" data-scenario="combined">Drought + growth</button></div><div class="form-grid">
+            <div class="field"><label for="simSupply">Available supply (L/day)</label><input id="simSupply" type="number" min="0" max="1000000000" step="1000" required></div>
+            <div class="field"><label for="simHouseholds">Households</label><input id="simHouseholds" type="number" min="0" max="10000000" step="1" required></div>
+            <div class="field"><label for="simPopulation">Population (residents)</label><input id="simPopulation" type="number" min="0" max="10000000" step="1" required></div>
+            <div class="field"><label for="simPerPerson">Consumption (L/person/day)</label><input id="simPerPerson" type="number" min="0" max="2000" step="1" required></div>
+            <div class="field"><label for="simOther">Other demand (L/day)</label><input id="simOther" type="number" min="0" max="100000000" step="100" required></div>
+          </div><p class="hint" style="margin:10px 0 0">Changing households adjusts residents using the baseline average residents per household. You can also edit population directly. Residential demand = population × average daily use; total demand includes commercial and public-facility estimates.</p></section>
+            <section class="panel sim-result"><div class="panel-head"><div><h2 class="panel-title">Simulation results</h2><p class="panel-sub">Supply coverage and demand balance</p></div></div><div id="simResult"></div></section>
+          </div>
+          <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Demand formula</h2><p class="panel-sub">Shown for transparency and review</p></div></div><div class="report-copy" id="simFormula"></div></section>
+        </section>
+
+        <section class="view" id="view-forecast">
+          <div class="page-head"><div><h1>Forecasting</h1><p class="subtitle">Estimate future water requirements from adjustable annual growth assumptions.</p></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Forecasts are estimates, not predictions of actual future conditions.</strong> This simple model applies annual assumptions to the current baseline. Real outcomes depend on local conditions and verified data.</div></div>
+          <section class="panel" style="margin-bottom:13px"><div class="panel-head"><div><h2 class="panel-title">Forecast assumptions</h2><p class="panel-sub">Applied as compounded annual rates</p></div></div><div class="form-grid"><div class="field"><label for="popGrowth">Annual population growth (%)</label><input id="popGrowth" type="number" min="-50" max="100" step="0.1" required></div><div class="field"><label for="useGrowth">Annual per-person use change (%)</label><input id="useGrowth" type="number" min="-50" max="100" step="0.1" required></div><div class="field"><label for="supplyChange">Annual supply change (%)</label><input id="supplyChange" type="number" min="-50" max="100" step="0.1" required></div></div><div class="form-actions"><button class="btn btn-primary" id="saveForecast">Update forecast</button></div></section>
+          <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Estimated requirements</h2><p class="panel-sub">Daily volumes at 1-, 5-, and 10-year horizons</p></div></div><span class="type-tag">ESTIMATE ONLY</span></div><div class="table-wrap"><table class="forecast-table"><thead><tr><th>Horizon</th><th>Estimated residents</th><th>Daily demand</th><th>Daily supply</th><th>Balance</th><th>Status</th></tr></thead><tbody id="forecastTable"></tbody></table></div></section>
+          <p class="report-copy" id="forecastSummary" style="margin-top:12px"></p>
+        </section>
+
+        <section class="view" id="view-reports">
+          <div class="page-head"><div><h1>Reports &amp; analysis</h1><p class="subtitle">Current modeled supply, demand, projected requirements, and planning notes.</p></div><div class="head-actions"><button class="btn" id="printReport">Print report</button><button class="btn btn-primary" id="downloadReport">Download report CSV</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>No observed daily, monthly, or annual consumption history is included. Period summaries are <strong>modeled estimates extrapolated from current daily assumptions</strong>, not measured records.</div></div>
+          <div id="reportBody"></div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-head"><div><h1>Settings</h1><p class="subtitle">Configure status thresholds and manage locally saved demonstration data.</p></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>This standalone demonstration saves data in this browser only. It has no login, backend, shared database, or connection to municipal systems.</div></div>
+          <div class="settings-grid">
+            <section class="setting-card"><h2>Low-supply threshold</h2><p>When supply exceeds demand, classify the status as low when supply is at or below demand multiplied by this buffer. Demand above supply is always a shortage.</p><div class="field"><label for="threshold">Buffer above demand (%)</label><input id="threshold" type="number" min="0" max="500" step="1" required><span class="hint">A 10% buffer classifies supply up to 110% of demand as low.</span></div><div class="form-actions"><button class="btn btn-primary" id="saveThreshold">Save threshold</button></div></section>
+            <section class="setting-card"><h2>Consumption assumptions</h2><p>Residential demand is population × daily liters per person. Other demand is added separately.</p><div class="field"><label for="perPerson">Average daily use (L/person/day)</label><input id="perPerson" type="number" min="0" max="2000" step="1" required></div><div class="form-actions"><button class="btn btn-primary" id="savePerPerson">Save consumption</button></div></section>
+            <section class="setting-card"><h2>Data backup and restore</h2><p>Download a JSON copy of current browser records or restore the original fictional values.</p><div style="display:grid;gap:8px"><button class="btn" id="backupData">Download JSON backup</button><button class="btn btn-danger" id="resetData">Restore illustrative demo data</button></div></section>
+            <section class="setting-card"><h2>Data and model definitions</h2><p><strong>Available supply</strong> = sum of source daily available volumes. <strong>Total demand</strong> = residential + commercial + public facility demand. <strong>Balance</strong> = supply − total demand.</p><p style="margin-bottom:0">Storage capacity is not included in daily flow totals. The model does not simulate treatment loss, network leakage, storage dynamics, or daily seasonality.</p></section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal"><div class="modal-head"><div><h2 id="modalTitle">Add record</h2><p id="modalSub">Enter values for this demonstration model.</p></div><button class="close-btn" id="modalClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><form id="recordForm"><div id="modalFields"></div><div class="form-actions"><button type="button" class="btn" id="modalCancel">Cancel</button><button type="submit" class="btn btn-primary" id="modalSave">Save record</button></div></form></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      const KEY = "ginatilan-water-demo-v1";
+      const initial = {
+        sample: true,
+        sources: [
+          { id: "s1", name: "Sample Spring A", type: "Spring", production: 96000, available: 84000, storage: 0, distribution: 76000, location: "Illustrative upland site" },
+          { id: "s2", name: "Sample Deep Well A", type: "Deep well", production: 72000, available: 68000, storage: 0, distribution: 61000, location: "Illustrative service area" },
+          { id: "s3", name: "Sample Reservoir A", type: "Reservoir", production: 58000, available: 54000, storage: 180, distribution: 49000, location: "Illustrative central zone" },
+          { id: "s4", name: "Sample Spring B", type: "Spring", production: 51000, available: 46000, storage: 0, distribution: 41000, location: "Illustrative upland site" },
+          { id: "s5", name: "Sample Storage Tank A", type: "Storage tank", production: 0, available: 32000, storage: 95, distribution: 29000, location: "Illustrative distribution point" }
+        ],
+        areas: [
+          { id: "a1", name: "Sample Area A", households: 275, population: 1100 },
+          { id: "a2", name: "Sample Area B", households: 240, population: 960 },
+          { id: "a3", name: "Sample Area C", households: 315, population: 1260 }
+        ],
+        perPerson: 68,
+        commercial: 10000,
+        public: 7000,
+        threshold: 10,
+        popGrowth: 1.2,
+        useGrowth: 0.4,
+        supplyChange: -0.5
+      };
+      const copy = value => JSON.parse(JSON.stringify(value));
+      const n = value => Number.isFinite(Number(value)) ? Number(value) : 0;
+      const html = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      const num = value => Math.round(n(value)).toLocaleString("en-PH");
+      const short = value => {
+        const x = n(value);
+        if (Math.abs(x) >= 1e6) return `${(x / 1e6).toFixed(1)}M`;
+        if (Math.abs(x) >= 1e4) return `${(x / 1e3).toFixed(0)}k`;
+        if (Math.abs(x) >= 1e3) return `${(x / 1e3).toFixed(1)}k`;
+        return num(x);
+      };
+      const balanceText = value => `${n(value) < 0 ? "−" : ""}${num(Math.abs(n(value)))}`;
+      const sum = (arr, key) => arr.reduce((acc, item) => acc + n(item[key]), 0);
+      let state = load();
+      let view = "dashboard";
+      let modalType = "";
+      let editId = "";
+      let toastTimer;
+      let simulationLabel = "Current baseline";
+      let lastSimulation = null;
+
+      function load() {
+        try {
+          const saved = localStorage.getItem(KEY);
+          if (!saved) return copy(initial);
+          const data = JSON.parse(saved);
+          const sources = Array.isArray(data.sources) ? data.sources.map(source => ({
+            ...source,
+            production: source.production ?? source.supply ?? 0,
+            available: source.available ?? source.supply ?? 0,
+            storage: source.storage ?? 0,
+            distribution: source.distribution ?? 0,
+            location: source.location ?? source.notes ?? ""
+          })) : copy(initial.sources);
+          return {
+            ...copy(initial), ...data,
+            sample: data.sample ?? data.illustrative ?? initial.sample,
+            perPerson: data.perPerson ?? data.consumption ?? initial.perPerson,
+            public: data.public ?? data.publicDemand ?? initial.public,
+            sources,
+            areas: Array.isArray(data.areas) ? data.areas : copy(initial.areas)
+          };
+        } catch (error) {
+          console.error("Could not load saved demonstration data.", error);
+          return copy(initial);
+        }
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+          return true;
+        } catch (error) {
+          console.error("Could not save demonstration data.", error);
+          toast("Could not save data in browser storage.");
+          return false;
+        }
+      }
+
+      function totals() {
+        const supply = sum(state.sources, "available");
+        const population = sum(state.areas, "population");
+        const households = sum(state.areas, "households");
+        const residential = population * n(state.perPerson);
+        const other = n(state.commercial) + n(state.public);
+        const demand = residential + other;
+        const balance = supply - demand;
+        const threshold = 1 + Math.max(0, n(state.threshold)) / 100;
+        const status = demand > supply ? "shortage" : supply <= demand * threshold ? "low" : "sufficient";
+        return { supply, population, households, residential, other, demand, balance, threshold, status };
+      }
+
+      function labelStatus(status) {
+        return status === "sufficient" ? "Sufficient" : status === "low" ? "Low supply" : "Shortage";
+      }
+
+      function icon(name) {
+        const paths = {
+          droplet: '<path d="M12 3S5.8 9.8 5.8 14.3a6.2 6.2 0 0 0 12.4 0C18.2 9.8 12 3 12 3Z"/><path d="M9 14.8a3 3 0 0 0 3 2.4"/>',
+          demand: '<path d="M12 3v18M17 7c0-1.7-2.2-3-5-3S7 5.3 7 7s2.2 3 5 3 5 1.3 5 3-2.2 3-5 3-5-1.3-5-3"/>',
+          balance: '<path d="M4 7h16M4 17h16M7 4 4 7l3 3M17 14l3 3-3 3"/>',
+          people: '<circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1a5.5 5.5 0 0 1 11 0v1M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 3.5 4.8v1"/>',
+          homes: '<path d="m3 10 9-7 9 7v10H3zM9 20v-8h6v8"/>'
+        };
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${paths[name]}</svg>`;
+      }
+
+      function metric(title, value, unit, foot, iconName, tone) {
+        return `<article class="card metric"><div class="metric-head"><span>${title}</span><span class="metric-icon ${tone || ""}">${icon(iconName)}</span></div><div class="metric-value">${value}</div><div class="metric-unit">${unit}</div><div class="metric-foot">${foot}</div></article>`;
+      }
+
+      function badge(status) {
+        return `<span class="badge ${status}"><i></i>${labelStatus(status)}</span>`;
+      }
+
+      function statusExplanation(t) {
+        if (t.status === "shortage") return `Modeled demand exceeds available supply by ${num(Math.abs(t.balance))} L/day. Verify inputs and consider conservation or additional verified supply.`;
+        if (t.status === "low") return `Supply is within the configured ${num(state.threshold)}% buffer above demand; small changes could create a shortfall.`;
+        return `Modeled supply is above demand outside the ${num(state.threshold)}% low-supply buffer. This is not a service guarantee.`;
+      }
+
+      function renderDashboard() {
+        const t = totals();
+        document.getElementById("dashboardMetrics").innerHTML =
+          metric("Total water supply", short(t.supply), "available liters per day", `${state.sources.length} modeled source records`, "droplet", "") +
+          metric("Total water demand", short(t.demand), "estimated liters per day", `${short(t.residential)} residential · ${short(t.other)} other`, "demand", "orange") +
+          metric("Water balance", `${t.balance < 0 ? "−" : ""}${short(Math.abs(t.balance))}`, "liters per day", t.balance < 0 ? "Estimated daily shortfall" : "Supply remaining after demand", "balance", t.balance < 0 ? "red" : "green") +
+          metric("Households & average use", num(t.households), "households · residents/day basis", `${num(t.population)} residents · ${num(state.perPerson)} L/person/day average`, "people", "");
+        const color = t.status === "shortage" ? "var(--red)" : t.status === "low" ? "var(--orange)" : "var(--green)";
+        document.getElementById("dashboardStatus").innerHTML = `<div>${badge(t.status)}<div class="status-number" style="color:${color}">${t.balance < 0 ? "−" : ""}${short(Math.abs(t.balance))}</div><div class="status-caption">L/day ${t.balance < 0 ? "estimated shortfall" : "remaining balance"}</div><p class="status-explain">${statusExplanation(t)}</p></div>`;
+        renderSupplyChart(t);
+        const max = Math.max(1, ...state.sources.map(s => n(s.available)));
+        document.getElementById("sourceOverview").innerHTML = state.sources.length ? state.sources.slice(0, 5).map(source =>
+          `<div class="mini-source"><div><div class="source-title">${html(source.name)}</div><div class="source-sub">${html(source.type)}</div></div><div class="track"><span style="width:${Math.max(1, n(source.available) / max * 100)}%"></span></div><div class="source-number">${short(source.available)} L/day</div></div>`).join("") : '<div class="empty">No source records. Add a source to get started.</div>';
+      }
+
+      function renderSupplyChart(t) {
+        const categories = [
+          { name: "Spring sources", value: sum(state.sources.filter(s => s.type === "Spring"), "available"), type: "supply" },
+          { name: "Deep wells", value: sum(state.sources.filter(s => s.type === "Deep well"), "available"), type: "supply" },
+          { name: "Reservoirs / tanks", value: sum(state.sources.filter(s => ["Reservoir", "Storage tank"].includes(s.type)), "available"), type: "supply" },
+          { name: "Residential demand", value: t.residential, type: "demand" },
+          { name: "Other demand", value: t.other, type: "demand" }
+        ];
+        const max = Math.max(1, ...categories.map(c => c.value));
+        const width = 620, left = 139, right = 54, span = width - left - right;
+        const rows = categories.map((item, index) => {
+          const y = 17 + index * 31, w = item.value ? Math.max(2, item.value / max * span) : 0;
+          const fill = item.type === "supply" ? "#438be3" : "#ee9860";
+          return `<text x="0" y="${y + 11}">${html(item.name)}</text><rect x="${left}" y="${y}" width="${span}" height="13" rx="4" fill="#f0f3f7"/><rect x="${left}" y="${y}" width="${w}" height="13" rx="4" fill="${fill}"/><text x="${Math.min(width - 1, left + w + 6)}" y="${y + 11}">${short(item.value)}</text>`;
+        }).join("");
+        document.getElementById("supplyChart").innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} 178" role="img" aria-label="Bar chart comparing modeled supply categories and estimated demand in liters per day">${rows}<text x="${left}" y="177">L/day · rounded for display</text></svg>`;
+      }
+
+      function setView(name) {
+        if (!document.getElementById(`view-${name}`)) return;
+        view = name;
+        document.querySelectorAll(".view").forEach(section => section.classList.toggle("active", section.id === `view-${name}`));
+        document.querySelectorAll(".nav-btn").forEach(button => button.classList.toggle("active", button.dataset.view === name));
+        const selected = document.querySelector(`.nav-btn[data-view="${name}"]`);
+        document.getElementById("breadcrumb").textContent = selected ? selected.textContent.trim() : "Dashboard";
+        closeSidebar();
+        renderView(name);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderView(name) {
+        if (name === "dashboard") renderDashboard();
+        if (name === "map") renderMap();
+        if (name === "sources") renderSources();
+        if (name === "records") renderRecords();
+        if (name === "simulation") renderSimulation();
+        if (name === "forecast") renderForecast();
+        if (name === "reports") renderReports();
+        if (name === "settings") renderSettings();
+        document.getElementById("dataLabel").textContent = state.sample ? "Illustrative sample data" : "User-entered data";
+      }
+
+      function renderSources() {
+        document.getElementById("sourceCount").textContent = `${state.sources.length} record${state.sources.length === 1 ? "" : "s"} · ${num(sum(state.sources, "available"))} L/day available`;
+        document.getElementById("sourcesTable").innerHTML = state.sources.length ? state.sources.map(source =>
+          `<tr><td><strong>${html(source.name)}</strong></td><td><span class="type-tag">${html(source.type)}</span></td><td>${num(source.production)} L/day</td><td>${num(source.available)} L/day</td><td>${num(source.storage)} m³</td><td>${num(source.distribution)} L/day</td><td>${html(source.location || "—")}</td><td><div class="actions"><button class="icon-btn" aria-label="Edit ${html(source.name)}" data-edit-source="${html(source.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg></button><button class="icon-btn delete" aria-label="Delete ${html(source.name)}" data-delete-source="${html(source.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></td></tr>`).join("") : '<tr><td colspan="8" class="empty">No source records. Add a source to get started.</td></tr>';
+      }
+
+      function renderRecords() {
+        const t = totals();
+        document.getElementById("populationMetrics").innerHTML =
+          metric("Total households", num(t.households), "modeled households", `${state.areas.length} area records`, "homes", "") +
+          metric("Total population", num(t.population), "estimated residents", `${t.households ? (t.population / t.households).toFixed(1) : "0.0"} average per household`, "people", "green") +
+          metric("Residential demand", short(t.residential), "estimated liters per day", `${num(t.population)} × ${num(state.perPerson)} L/person/day`, "demand", "orange") +
+          metric("Average daily consumption", `${num(state.perPerson)} L`, "per person per day", "User-configurable assumption", "droplet", "");
+        document.getElementById("areaCount").textContent = `${state.areas.length} area record${state.areas.length === 1 ? "" : "s"} · totals summed from records`;
+        document.getElementById("areasTable").innerHTML = state.areas.length ? state.areas.map(area =>
+          `<tr><td><strong>${html(area.name)}</strong></td><td>${num(area.households)}</td><td>${num(area.population)}</td><td>${area.households ? (n(area.population) / n(area.households)).toFixed(1) : "—"}</td><td><div class="actions"><button class="icon-btn" aria-label="Edit ${html(area.name)}" data-edit-area="${html(area.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg></button><button class="icon-btn delete" aria-label="Delete ${html(area.name)}" data-delete-area="${html(area.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></td></tr>`).join("") : '<tr><td colspan="5" class="empty">No area records. Add one to get started.</td></tr>';
+        document.getElementById("commercial").value = n(state.commercial);
+        document.getElementById("publicDemand").value = n(state.public);
+      }
+
+      function renderMap() {
+        const markers = document.getElementById("mapMarkers");
+        const points = [[150,185],[335,280],[505,190],[650,300],[735,130],[230,390],[430,430],[710,420],[300,145],[560,355]];
+        const sourceMarkup = state.sources.map((source, i) => {
+          const [x,y] = points[i % points.length];
+          const reservoir = ["Reservoir", "Storage tank"].includes(source.type);
+          return `<g class="map-marker source-marker" data-name="${html(source.name.toLowerCase())}" data-title="${html(source.name)}" data-type="${html(source.type)}" data-value="${num(source.available)} L/day available" transform="translate(${x} ${y})" role="button" tabindex="0" aria-label="${html(source.name)}"><circle r="14" fill="${reservoir ? "#e98732" : "#2778dc"}" stroke="#fff" stroke-width="3"/><path d="M0-7S-5-1-5 2a5 5 0 0 0 10 0C5-1 0-7 0-7Z" fill="#fff"/></g>`;
+        }).join("");
+        const areaMarkup = state.areas.map((area, i) => {
+          const [x,y] = points[(i + 5) % points.length];
+          return `<g class="map-marker area-marker" data-name="${html(area.name.toLowerCase())}" data-title="${html(area.name)}" data-type="Service area" data-value="${num(area.households)} households · ${num(area.population)} residents" transform="translate(${x} ${y})" role="button" tabindex="0" aria-label="${html(area.name)}"><rect x="-7" y="-7" width="14" height="14" rx="3" fill="#344f70" stroke="#fff" stroke-width="2"/></g>`;
+        }).join("");
+        markers.innerHTML = sourceMarkup + areaMarkup;
+        document.getElementById("mapSupply").textContent = `${num(sum(state.sources, "available"))} L/day`;
+        document.getElementById("mapAreas").textContent = num(state.areas.length);
+        markers.querySelectorAll(".map-marker").forEach(marker => {
+          const selectMarker = () => {
+            document.getElementById("mapSelected").textContent = marker.dataset.title;
+            document.getElementById("mapSelectedType").textContent = marker.dataset.type;
+            document.getElementById("mapSelectedAmount").textContent = marker.dataset.value;
+          };
+          marker.addEventListener("click", selectMarker);
+          marker.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") selectMarker(); });
+        });
+        const search = document.getElementById("mapSearch");
+        search.value = "";
+        filterMarkers("");
+      }
+
+      function filterMarkers(query) {
+        document.querySelectorAll(".map-marker").forEach(marker => marker.style.opacity = marker.dataset.name.includes(query.toLowerCase()) ? "1" : ".12");
+      }
+
+      function renderSimulation() {
+        const t = totals();
+        simulationLabel = "Current baseline";
+        document.getElementById("simSupply").value = t.supply;
+        document.getElementById("simHouseholds").value = t.households;
+        document.getElementById("simPopulation").value = t.population;
+        document.getElementById("simPerPerson").value = state.perPerson;
+        document.getElementById("simOther").value = t.other;
+        document.querySelectorAll(".scenario").forEach(button => button.classList.toggle("active", button.dataset.scenario === "normal"));
+        updateSimulation();
+      }
+
+      function updateSimulation() {
+        const ids = ["simSupply", "simHouseholds", "simPopulation", "simPerPerson", "simOther"];
+        const vals = ids.map(id => {
+          const input = document.getElementById(id);
+          const value = Number(input.value);
+          if (input.value.trim() === "" || !Number.isFinite(value) || value < Number(input.min) || value > Number(input.max) || (["simPopulation", "simHouseholds"].includes(id) && !Number.isInteger(value))) return null;
+          return value;
+        });
+        if (vals.some(value => value === null)) {
+          lastSimulation = null;
+          document.getElementById("simResult").innerHTML = '<div class="result-note" role="alert">Enter valid non-negative values within each field’s stated limits. Household and population values must be whole numbers.</div>';
+          document.getElementById("simFormula").textContent = "Correct the simulation inputs to display the demand calculation.";
+          return;
+        }
+        const [supply, households, population, perPerson, other] = vals;
+        const residential = population * perPerson, demand = residential + other, balance = supply - demand;
+        const status = demand > supply ? "shortage" : supply <= demand * totals().threshold ? "low" : "sufficient";
+        const coverage = demand > 0 ? supply / demand * 100 : supply > 0 ? 100 : 0;
+        lastSimulation = { label: simulationLabel, supply, households, population, perPerson, other, residential, demand, balance, status, coverage };
+        const color = status === "shortage" ? "var(--red)" : status === "low" ? "var(--orange)" : "var(--green)";
+        document.getElementById("simResult").innerHTML = `${badge(status)}<div class="result-number" style="color:${color}">${balanceText(balance)}</div><div class="result-text">L/day ${balance < 0 ? "estimated shortfall" : "estimated remaining supply"}</div><div class="progress"><span style="width:${Math.min(100, Math.max(0, coverage))}%;background:${color}"></span></div><div class="progress-meta"><span>Supply coverage</span><strong>${coverage.toFixed(1)}%</strong></div><div class="result-note"><strong>Scenario population:</strong> ${num(households)} households · ${num(population)} residents.<br><strong>Demand:</strong> ${num(demand)} L/day (${num(residential)} residential + ${num(other)} other). ${status === "shortage" ? `This scenario requires ${num(Math.abs(balance))} additional L/day to meet modeled demand.` : status === "low" ? "Supply is within the configured low-supply buffer." : "Modeled supply exceeds demand outside the low-supply buffer."}</div>`;
+        document.getElementById("simFormula").innerHTML = `<p>Residential demand = ${num(population)} residents × ${num(perPerson)} L/person/day = <strong>${num(residential)} L/day</strong>.</p><p>Total demand = ${num(residential)} residential + ${num(other)} other = <strong>${num(demand)} L/day</strong>. Balance = ${num(supply)} supply − ${num(demand)} demand = <strong>${balanceText(balance)} L/day</strong>.</p>`;
+      }
+
+      function forecastRows() {
+        const t = totals();
+        return [1,5,10].map(years => {
+          const popFactor = Math.pow(1 + n(state.popGrowth) / 100, years);
+          const useFactor = Math.pow(1 + n(state.useGrowth) / 100, years);
+          const supplyFactor = Math.pow(1 + n(state.supplyChange) / 100, years);
+          const population = t.population * popFactor;
+          const demand = (t.residential + t.other) * popFactor * useFactor;
+          const supply = t.supply * supplyFactor;
+          const balance = supply - demand;
+          const status = demand > supply ? "shortage" : supply <= demand * t.threshold ? "low" : "sufficient";
+          return { years, population, demand, supply, balance, status };
+        });
+      }
+
+      function renderForecast() {
+        document.getElementById("popGrowth").value = n(state.popGrowth);
+        document.getElementById("useGrowth").value = n(state.useGrowth);
+        document.getElementById("supplyChange").value = n(state.supplyChange);
+        const rows = forecastRows();
+        document.getElementById("forecastTable").innerHTML = rows.map(row =>
+          `<tr><td><strong>${row.years} year${row.years === 1 ? "" : "s"}</strong></td><td>${num(row.population)}</td><td>${num(row.demand)} L/day</td><td>${num(row.supply)} L/day</td><td style="color:${row.balance < 0 ? "var(--red)" : "inherit"}">${balanceText(row.balance)} L/day</td><td>${badge(row.status)}</td></tr>`).join("");
+        const ten = rows[2];
+        document.getElementById("forecastSummary").innerHTML = `Under the current assumptions, the 10-year estimate is <strong>${num(ten.demand)} L/day demand</strong> against <strong>${num(ten.supply)} L/day supply</strong>. ${ten.balance < 0 ? `This scenario shows a potential modeled gap of ${num(Math.abs(ten.balance))} L/day.` : "Modeled supply remains above projected demand."} This simplified projection is an estimate, not a measured statistic.`;
+      }
+
+      function renderReports() {
+        const t = totals(), rows = forecastRows(), ten = rows[2];
+        const sim = lastSimulation || {
+          label: "Current baseline",
+          supply: t.supply,
+          households: t.households,
+          population: t.population,
+          residential: t.residential,
+          other: t.other,
+          demand: t.demand,
+          balance: t.balance,
+          status: t.status,
+          coverage: t.demand > 0 ? t.supply / t.demand * 100 : 100
+        };
+        const advice = t.status === "shortage"
+          ? "Verify production and consumption inputs, review distribution losses, prioritize essential services, and evaluate conservation measures or additional verified supply."
+          : t.status === "low"
+            ? "Monitor seasonal source performance, validate consumption assumptions, and prepare conservation measures for reduced-supply periods."
+            : "Continue validating source reliability and demand records; test reduced-supply and higher-growth scenarios for contingency planning.";
+        const date = new Date().toLocaleDateString("en-PH", { year: "numeric", month: "long", day: "numeric" });
+        document.getElementById("reportBody").innerHTML = `<div class="report-summary"><div class="report-box"><span>Available daily supply</span><strong>${num(t.supply)} L/day</strong></div><div class="report-box"><span>Estimated daily demand</span><strong>${num(t.demand)} L/day</strong></div><div class="report-box"><span>Current modeled status</span><strong style="color:${t.status === "shortage" ? "var(--red)" : t.status === "low" ? "var(--orange)" : "var(--green)"}">${labelStatus(t.status)}</strong></div></div><section class="panel"><div class="panel-head"><div><h2 class="panel-title">Water supply and demand report</h2><p class="panel-sub">Generated ${date}</p></div></div><div class="report-copy"><p><strong>Data classification:</strong> ${state.sample ? "Illustrative sample data; not verified municipal statistics." : "User-entered data; not independently verified."} This summary describes the current model assumptions.</p><h3>Daily water supply and demand</h3><p>Available supply is ${num(t.supply)} L/day across ${state.sources.length} source records. Total estimated demand is ${num(t.demand)} L/day: ${num(t.residential)} residential, ${num(state.commercial)} commercial, and ${num(state.public)} public-facility demand. Daily balance is <strong>${balanceText(t.balance)} L/day</strong>.</p><h3>Monthly and annual consumption estimates</h3><p>At a constant daily-demand assumption, 30-day demand is <strong>${num(t.demand * 30)} liters</strong>; 365-day demand is <strong>${num(t.demand * 365)} liters</strong>. These are extrapolated estimates, not observed monthly or annual consumption records.</p><h3>Simulation results · ${html(sim.label)}</h3><p>Scenario inputs: ${num(sim.households)} households, ${num(sim.population)} residents, and ${num(sim.supply)} L/day available supply. Estimated demand is ${num(sim.demand)} L/day (${num(sim.residential)} residential + ${num(sim.other)} other); balance is <strong>${balanceText(sim.balance)} L/day</strong> with <strong>${labelStatus(sim.status)}</strong> status and ${sim.coverage.toFixed(1)}% supply coverage.</p><h3>Shortage analysis and forecast</h3><p>Current modeled status is <strong>${labelStatus(t.status)}</strong> using a ${num(state.threshold)}% low-supply buffer. The 10-year scenario estimates ${num(ten.demand)} L/day demand and ${num(ten.supply)} L/day supply; balance ${balanceText(ten.balance)} L/day.</p><h3>Planning recommendations</h3><p>${advice}</p><p>Replace sample assumptions with verified production, household/population, metering, and facility data before decisions. The model does not account for treatment losses, network leakage, storage dynamics, or daily seasonality.</p></div></section>`;
+      }
+
+      function renderSettings() {
+        document.getElementById("threshold").value = n(state.threshold);
+        document.getElementById("perPerson").value = n(state.perPerson);
+      }
+
+      function renderAll() {
+        renderDashboard();
+        document.getElementById("dataLabel").textContent = state.sample ? "Illustrative sample data" : "User-entered data";
+        renderView(view);
+      }
+
+      function toast(message) {
+        const element = document.getElementById("toast");
+        element.textContent = message;
+        element.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => element.classList.remove("show"), 2600);
+      }
+
+      function touchData() {
+        state.sample = false;
+        simulationLabel = "Current baseline";
+        lastSimulation = null;
+        const saved = save();
+        renderAll();
+        return saved;
+      }
+
+      function field(label, name, value, type, attrs) {
+        const required = name === "location" ? "" : "required";
+        return `<div class="field"><label for="record-${name}">${label}</label><input id="record-${name}" name="${name}" type="${type || "text"}" value="${html(value ?? "")}" ${attrs || ""} ${required}></div>`;
+      }
+
+      function selectField(label, name, value, options) {
+        return `<div class="field"><label for="record-${name}">${label}</label><select id="record-${name}" name="${name}" required>${options.map(option => `<option ${option === value ? "selected" : ""}>${html(option)}</option>`).join("")}</select></div>`;
+      }
+
+      function openModal(type, id) {
+        modalType = type;
+        editId = id || "";
+        const existing = id ? (type === "source" ? state.sources : state.areas).find(row => row.id === id) : null;
+        const title = `${existing ? "Edit" : "Add"} ${type === "source" ? "water source" : "area record"}`;
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalSub").textContent = type === "source" ? "Enter the daily production, available volume, storage, and distribution for this source." : "Enter an area's household and resident totals.";
+        document.getElementById("modalSave").textContent = existing ? "Save changes" : "Add record";
+        document.getElementById("modalFields").innerHTML = type === "source"
+          ? `<div class="form-grid">${field("Source name", "name", existing?.name || "")}${selectField("Source type", "type", existing?.type || "Spring", ["Spring", "Deep well", "Reservoir", "Storage tank", "Other"])}${field("Daily production (L/day)", "production", existing?.production ?? "", "number", 'min="0" max="1000000000" step="1"')}${field("Daily available supply (L/day)", "available", existing?.available ?? "", "number", 'min="0" max="1000000000" step="1"')}${field("Storage capacity (m³)", "storage", existing?.storage ?? "0", "number", 'min="0" max="1000000000" step="0.1"')}${field("Daily distribution (L/day)", "distribution", existing?.distribution ?? "0", "number", 'min="0" max="1000000000" step="1"')}${field("Location note (optional)", "location", existing?.location || "")}</div>`
+          : `<div class="form-grid">${field("Area / barangay name", "name", existing?.name || "")}${field("Number of households", "households", existing?.households ?? "", "number", 'min="0" max="10000000" step="1"')}${field("Number of residents", "population", existing?.population ?? "", "number", 'min="0" max="100000000" step="1"')}</div>`;
+        document.getElementById("modalBackdrop").classList.add("open");
+        setTimeout(() => document.querySelector("#modalFields input, #modalFields select")?.focus(), 0);
+      }
+
+      function closeModal() {
+        document.getElementById("modalBackdrop").classList.remove("open");
+        document.getElementById("recordForm").reset();
+        editId = "";
+      }
+
+      function closeSidebar() {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("scrim").classList.remove("open");
+      }
+
+      function csvCell(value) { return `"${String(value ?? "").replace(/"/g, '""')}"`; }
+      function download(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url; anchor.download = filename;
+        document.body.appendChild(anchor); anchor.click(); anchor.remove();
+        URL.revokeObjectURL(url);
+      }
+      function exportSourceCsv() {
+        const rows = [["Source", "Type", "Production L/day", "Available L/day", "Storage m3", "Distribution L/day", "Location"], ...state.sources.map(s => [s.name, s.type, s.production, s.available, s.storage, s.distribution, s.location])];
+        download("ginatilan-water-sources.csv", rows.map(r => r.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
+      }
+      function exportAreaCsv() {
+        const rows = [["Area", "Households", "Residents"], ...state.areas.map(a => [a.name, a.households, a.population])];
+        download("ginatilan-water-households.csv", rows.map(r => r.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
+      }
+      function exportReportCsv() {
+        const t = totals();
+        const sim = lastSimulation || {
+          label: "Current baseline",
+          supply: t.supply,
+          households: t.households,
+          population: t.population,
+          demand: t.demand,
+          balance: t.balance,
+          status: t.status
+        };
+        const rows = [
+          ["Ginatilan water supply and demand report"], ["Data classification", state.sample ? "Illustrative sample; not verified" : "User-entered; not independently verified"],
+          ["Generated", new Date().toISOString()], ["Supply L/day", t.supply], ["Residential demand L/day", t.residential],
+          ["Commercial demand estimate L/day", state.commercial], ["Public facility demand estimate L/day", state.public],
+          ["Total demand L/day", t.demand], ["Balance L/day", t.balance], ["Supply status", labelStatus(t.status)],
+          ["Households", t.households], ["Population", t.population], ["Average use L/person/day", state.perPerson],
+          ["Monthly demand estimate, 30 days (liters)", t.demand * 30], ["Annual demand estimate, 365 days (liters)", t.demand * 365],
+          ["Low-supply buffer (%)", state.threshold], [],
+          ["Simulation scenario", sim.label], ["Simulation households", sim.households],
+          ["Simulation population", sim.population], ["Simulation supply L/day", Math.round(sim.supply)],
+          ["Simulation demand L/day", Math.round(sim.demand)], ["Simulation balance L/day", Math.round(sim.balance)],
+          ["Simulation status", labelStatus(sim.status)], [],
+          ["Horizon years", "Estimated population", "Estimated demand L/day", "Estimated supply L/day", "Balance L/day", "Status"],
+          ...forecastRows().map(r => [r.years, Math.round(r.population), Math.round(r.demand), Math.round(r.supply), Math.round(r.balance), labelStatus(r.status)])
+        ];
+        download("ginatilan-water-report.csv", rows.map(r => r.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(button => button.addEventListener("click", () => setView(button.dataset.view)));
+      document.querySelectorAll("[data-goto]").forEach(button => button.addEventListener("click", () => setView(button.dataset.goto)));
+      document.getElementById("menuBtn").addEventListener("click", () => {
+        document.getElementById("sidebar").classList.toggle("open");
+        document.getElementById("scrim").classList.toggle("open");
+      });
+      document.getElementById("scrim").addEventListener("click", closeSidebar);
+      document.getElementById("addSource").addEventListener("click", () => openModal("source"));
+      document.getElementById("addArea").addEventListener("click", () => openModal("area"));
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      document.getElementById("modalCancel").addEventListener("click", closeModal);
+      document.getElementById("modalBackdrop").addEventListener("click", event => { if (event.target.id === "modalBackdrop") closeModal(); });
+
+      document.getElementById("recordForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const name = String(data.get("name") || "").trim();
+        if (!name) return toast("A record name is required.");
+        const read = key => Number(data.get(key));
+        const fields = modalType === "source"
+          ? [["production", 1000000000, false], ["available", 1000000000, false], ["storage", 1000000000, false], ["distribution", 1000000000, false]]
+          : [["households", 10000000, true], ["population", 100000000, true]];
+        for (const [key, maximum, whole] of fields) {
+          const value = read(key);
+          if (!Number.isFinite(value) || value < 0 || value > maximum || (whole && !Number.isInteger(value))) return toast(`Enter a valid ${whole ? "whole-number " : ""}${key} within the allowed range.`);
+        }
+        let record;
+        if (modalType === "source") {
+          record = { id: editId || `s-${Date.now()}`, name, type: String(data.get("type")), production: read("production"), available: read("available"), storage: read("storage"), distribution: read("distribution"), location: String(data.get("location") || "").trim() };
+          state.sources = editId ? state.sources.map(item => item.id === editId ? record : item) : [...state.sources, record];
+        } else {
+          record = { id: editId || `a-${Date.now()}`, name, households: read("households"), population: read("population") };
+          state.areas = editId ? state.areas.map(item => item.id === editId ? record : item) : [...state.areas, record];
+        }
+        const editing = Boolean(editId);
+        closeModal();
+        if (touchData()) toast(editing ? "Record updated." : "Record added.");
+      });
+
+      document.addEventListener("click", event => {
+        const target = event.target;
+        const editSource = target.closest("[data-edit-source]");
+        const deleteSource = target.closest("[data-delete-source]");
+        const editArea = target.closest("[data-edit-area]");
+        const deleteArea = target.closest("[data-delete-area]");
+        if (editSource) openModal("source", editSource.dataset.editSource);
+        if (deleteSource) {
+          const record = state.sources.find(item => item.id === deleteSource.dataset.deleteSource);
+          if (record && confirm(`Delete "${record.name}"?`)) {
+            state.sources = state.sources.filter(item => item.id !== record.id);
+            if (touchData()) toast("Water source deleted.");
+          }
+        }
+        if (editArea) openModal("area", editArea.dataset.editArea);
+        if (deleteArea) {
+          const record = state.areas.find(item => item.id === deleteArea.dataset.deleteArea);
+          if (record && confirm(`Delete "${record.name}"?`)) {
+            state.areas = state.areas.filter(item => item.id !== record.id);
+            if (touchData()) toast("Area record deleted.");
+          }
+        }
+      });
+
+      document.getElementById("saveOtherDemand").addEventListener("click", () => {
+        const inputs = ["commercial", "publicDemand"].map(id => document.getElementById(id));
+        const values = inputs.map(input => Number(input.value));
+        if (inputs.some((input, i) => input.value.trim() === "" || !Number.isFinite(values[i]) || values[i] < 0 || values[i] > 100000000)) return toast("Enter non-negative other-demand values within the displayed limits.");
+        [state.commercial, state.public] = values;
+        if (touchData()) toast("Other demand assumptions saved.");
+      });
+
+      ["simSupply", "simPopulation", "simPerPerson", "simOther"].forEach(id => document.getElementById(id).addEventListener("input", () => {
+        simulationLabel = "Custom scenario";
+        updateSimulation();
+      }));
+      document.getElementById("simHouseholds").addEventListener("input", () => {
+        simulationLabel = "Custom scenario";
+        const input = document.getElementById("simHouseholds");
+        const households = Number(input.value);
+        const t = totals();
+        if (input.value.trim() !== "" && Number.isInteger(households) && households >= 0 && households <= Number(input.max)) {
+          const averageSize = t.households > 0 ? t.population / t.households : 0;
+          document.getElementById("simPopulation").value = Math.round(households * averageSize);
+        }
+        updateSimulation();
+      });
+      document.querySelectorAll(".scenario").forEach(button => button.addEventListener("click", () => {
+        const t = totals(), key = button.dataset.scenario;
+        const scenarios = {
+          normal: [t.supply, t.households, t.population, state.perPerson, t.other],
+          drought: [t.supply * .65, t.households, t.population, state.perPerson, t.other],
+          growth: [t.supply, t.households * 1.2, t.population * 1.2, state.perPerson, t.other],
+          combined: [t.supply * .65, t.households * 1.2, t.population * 1.2, state.perPerson * 1.05, t.other]
+        };
+        simulationLabel = button.textContent.trim();
+        scenarios[key].forEach((value, i) => document.getElementById(["simSupply", "simHouseholds", "simPopulation", "simPerPerson", "simOther"][i]).value = Math.round(value));
+        document.querySelectorAll(".scenario").forEach(item => item.classList.toggle("active", item === button));
+        updateSimulation();
+      }));
+
+      document.getElementById("saveForecast").addEventListener("click", () => {
+        const inputs = ["popGrowth", "useGrowth", "supplyChange"].map(id => document.getElementById(id));
+        const values = inputs.map(input => Number(input.value));
+        if (inputs.some((input, i) => input.value.trim() === "" || !Number.isFinite(values[i]) || values[i] < -50 || values[i] > 100)) return toast("Forecast rates must be between −50% and 100%.");
+        [state.popGrowth, state.useGrowth, state.supplyChange] = values;
+        if (touchData()) toast("Forecast assumptions updated.");
+      });
+      document.getElementById("saveThreshold").addEventListener("click", () => {
+        const input = document.getElementById("threshold"), value = Number(input.value);
+        if (input.value.trim() === "" || !Number.isFinite(value) || value < 0 || value > 500) return toast("Threshold must be between 0% and 500%.");
+        state.threshold = value;
+        if (touchData()) toast("Low-supply threshold saved.");
+      });
+      document.getElementById("savePerPerson").addEventListener("click", () => {
+        const input = document.getElementById("perPerson"), value = Number(input.value);
+        if (input.value.trim() === "" || !Number.isFinite(value) || value < 0 || value > 2000) return toast("Daily consumption must be between 0 and 2,000 liters per person.");
+        state.perPerson = value;
+        if (touchData()) toast("Consumption assumption saved.");
+      });
+      document.getElementById("exportSources").addEventListener("click", exportSourceCsv);
+      document.getElementById("exportAreas").addEventListener("click", exportAreaCsv);
+      document.getElementById("downloadReport").addEventListener("click", exportReportCsv);
+      document.getElementById("printReport").addEventListener("click", () => window.print());
+      document.getElementById("backupData").addEventListener("click", () => download("ginatilan-water-data-backup.json", JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 2), "application/json"));
+      document.getElementById("resetData").addEventListener("click", () => {
+        if (!confirm("Restore the original illustrative values? All edits saved in this browser will be replaced.")) return;
+        state = copy(initial); simulationLabel = "Current baseline"; lastSimulation = null;
+        const saved = save();
+        renderAll();
+        if (saved) toast("Illustrative demo data restored.");
+      });
+      document.getElementById("mapSearch").addEventListener("input", event => filterMarkers(event.target.value));
+      document.querySelectorAll("[data-layer]").forEach(input => input.addEventListener("change", () => {
+        const selector = input.dataset.layer === "areas" ? ".area-marker" : input.dataset.layer === "sources" ? ".source-marker" : null;
+        if (selector) document.querySelectorAll(selector).forEach(marker => marker.style.display = input.checked ? "" : "none");
+        if (input.dataset.layer === "pipes") document.querySelectorAll(".pipe-lines").forEach(line => line.style.display = input.checked ? "" : "none");
+      }));
+      let mapZoom = 1;
+      const zoomMap = change => {
+        mapZoom = Math.min(1.7, Math.max(1, mapZoom + change));
+        document.getElementById("mapSvg").style.transform = `scale(${mapZoom})`;
+      };
+      document.getElementById("zoomIn").addEventListener("click", () => zoomMap(.15));
+      document.getElementById("zoomOut").addEventListener("click", () => zoomMap(-.15));
+
+      renderDashboard();
+      document.getElementById("dataLabel").textContent = state.sample ? "Illustrative sample data" : "User-entered data";
+    })();
+  </script>
+</body>
+</html>
