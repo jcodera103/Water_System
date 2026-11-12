@@ -155,6 +155,7 @@
     .map-box { position: relative; min-height: 560px; overflow: hidden; border: 1px solid #cfdfec; border-radius: 10px; background: #dce8e7; }
     .map-art { position: absolute; inset: 0; width: 100%; height: 100%; }
     .map-canvas { position: absolute; inset: 0; }
+    #mapCanvas { position: absolute; inset: 0; }
     .map-status { position: absolute; z-index: 2; top: 57px; left: 12px; max-width: min(390px, calc(100% - 24px)); padding: 8px 10px; border: 1px solid #dce5ec; border-radius: 7px; color: #53647b; background: rgb(255 255 255 / 96%); font-size: 9px; line-height: 1.5; }
     .map-status.error { color: #8a4c26; border-color: #f0d7ba; background: #fff9f0; }
     .barangay-panel { min-height: 560px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
@@ -175,6 +176,7 @@
     .map-search input { width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 10px; }
     .map-controls { display: flex; gap: 5px; }
     .map-controls button { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid #d9e3eb; border-radius: 7px; color: #445871; background: #fff; font-weight: 800; }
+    .map-controls .compass-arrow { width: 15px; height: 15px; fill: #d94f54; transition: transform 160ms ease; }
     .map-legend { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 7px; min-width: 142px; padding: 10px; border: 1px solid #e3e9ee; border-radius: 8px; background: rgb(255 255 255 / 95%); }
     .map-legend strong { margin-bottom: 2px; font-size: 9px; }
     .map-legend label { display: flex; align-items: center; gap: 7px; color: #53647b; font-size: 9px; }
@@ -395,7 +397,7 @@
         </section>
 
         <section class="view" id="view-map">
-          <div class="page-head"><div><h1>Ginatilan 3D water system map</h1><p class="subtitle">Explore OpenStreetMap roads, mapped barangay boundaries, terrain, and verified destinations.</p></div><div class="head-actions"><button class="btn" data-goto="sources">Manage source records</button></div></div>
+          <div class="page-head"><div><h1>Ginatilan 3D water system map</h1><p class="subtitle">Explore live satellite imagery over 3D terrain, with mapped boundaries and verified water-system locations.</p></div><div class="head-actions"><button class="btn" data-goto="sources">Manage source records</button></div></div>
           <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Geographic data and demonstration data are distinct.</strong> Barangay boundaries and places are loaded from OpenStreetMap when available. Missing boundaries, unlocated water sources, and unverified attractions are not fabricated. Existing water totals remain illustrative until replaced with verified records.</div></div>
           <div class="map-layout">
             <aside class="barangay-panel">
@@ -406,8 +408,8 @@
               <div class="map-canvas" id="mapCanvas" role="application" aria-label="Interactive map of Ginatilan, Cebu"></div>
               <div class="map-toolbar">
                 <label class="map-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="mapSearch" placeholder="Search places or barangays" aria-label="Search places or barangays"></label>
-                <select class="map-select" id="mapStyle" aria-label="Map style"><option value="street">Street</option><option value="satellite">Satellite</option><option value="terrain">Terrain</option></select>
-                <div class="map-controls"><button aria-label="Zoom in" id="zoomIn">＋</button><button aria-label="Zoom out" id="zoomOut">−</button><button aria-label="Reset camera" id="resetMap">⌂</button><button aria-label="Toggle fullscreen" id="fullscreenMap">⛶</button><button aria-label="Switch between 2D and 3D" id="toggle3d">3D</button></div>
+                <select class="map-select" id="mapStyle" aria-label="Map style"><option value="satellite" selected>Satellite</option><option value="terrain">Terrain</option><option value="street">Street</option></select>
+                <div class="map-controls"><button aria-label="Zoom in" id="zoomIn">＋</button><button aria-label="Zoom out" id="zoomOut">−</button><button aria-label="Reset north orientation" id="compassMap"><svg class="compass-arrow" id="compassNeedle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 17 21 12 17 7 21 12 2Z"/></svg></button><button aria-label="Reset camera" id="resetMap">⌂</button><button aria-label="Toggle fullscreen" id="fullscreenMap">⛶</button><button aria-label="Switch between 2D and 3D" id="toggle3d">2D</button></div>
               </div>
               <div class="map-status" id="mapStatus" role="status">Loading map…</div>
               <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="boundaries"> Barangay boundaries</label><label><input type="checkbox" checked data-layer="destinations"> Mapped destinations</label><label><input type="checkbox" checked data-layer="sources"> Geolocated water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="routes"> Schematic flow routes <i class="map-dot" style="background:#60acd1"></i></label></div>
@@ -582,6 +584,7 @@
         { name: "Kabutongan Falls", lat: 9.6137334, lon: 123.3301924, osmId: 6780443286, osmType: "node", kind: "Waterfall" }
       ];
       const ginatilanCenter = [123.312431, 9.5698839];
+      const mapDefaultView = { zoom: 13, pitch: 55, bearing: -18 };
       let mapInstance = null;
       let mapLoaded = false;
       let map3dEnabled = false;
@@ -1005,23 +1008,103 @@
         if (style === "street") return "https://tiles.openfreemap.org/styles/liberty";
         const satellite = style === "satellite";
         const tiles = satellite
-          ? ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"]
+          ? ["https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"]
           : ["https://a.tile.opentopomap.org/{z}/{x}/{y}.png", "https://b.tile.opentopomap.org/{z}/{x}/{y}.png", "https://c.tile.opentopomap.org/{z}/{x}/{y}.png"];
+        const sources = {
+          basemap: {
+            type: "raster",
+            tiles,
+            tileSize: 256,
+            attribution: satellite
+              ? "Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community"
+              : "Map data © OpenStreetMap contributors, SRTM | Map style © OpenTopoMap (CC-BY-SA)"
+          }
+        };
+        const layers = [{ id: "basemap", type: "raster", source: "basemap" }];
+        if (satellite) {
+          sources.openmaptiles = { type: "vector", url: "https://tiles.openfreemap.org/planet" };
+          layers.push(
+            {
+              id: "satellite-roads",
+              type: "line",
+              source: "openmaptiles",
+              "source-layer": "transportation",
+              minzoom: 10,
+              filter: ["match", ["get", "class"], ["motorway", "trunk", "primary", "secondary", "tertiary", "minor", "service", "track"], true, false],
+              layout: { "line-cap": "round", "line-join": "round" },
+              paint: {
+                "line-color": "#ffffff",
+                "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.35, 16, 1.4],
+                "line-opacity": 0.55
+              }
+            },
+            {
+              id: "satellite-road-labels",
+              type: "symbol",
+              source: "openmaptiles",
+              "source-layer": "transportation_name",
+              minzoom: 12,
+              layout: {
+                "symbol-placement": "line",
+                "text-field": ["get", "name"],
+                "text-font": ["Noto Sans Regular"],
+                "text-size": 10,
+                "text-optional": true
+              },
+              paint: { "text-color": "#ffffff", "text-halo-color": "#26323d", "text-halo-width": 1.5 }
+            },
+            {
+              id: "satellite-place-labels",
+              type: "symbol",
+              source: "openmaptiles",
+              "source-layer": "place",
+              layout: {
+                "text-field": ["get", "name"],
+                "text-font": ["Noto Sans Regular"],
+                "text-size": ["interpolate", ["linear"], ["zoom"], 8, 10, 14, 14],
+                "text-optional": true
+              },
+              paint: { "text-color": "#ffffff", "text-halo-color": "#26323d", "text-halo-width": 1.8 }
+            }
+          );
+        }
         return {
           version: 8,
           glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
-          sources: {
-            basemap: {
-              type: "raster",
-              tiles,
-              tileSize: 256,
-              attribution: satellite
-                ? "Imagery © Esri; map data © OpenStreetMap contributors"
-                : "Map data © OpenStreetMap contributors, SRTM | Map style © OpenTopoMap (CC-BY-SA)"
-            }
-          },
-          layers: [{ id: "basemap", type: "raster", source: "basemap" }]
+          sources,
+          layers
         };
+      }
+
+      function applyMapTerrain() {
+        if (!mapInstance.getSource("terrain-dem")) mapInstance.addSource("terrain-dem", {
+          type: "raster-dem",
+          tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+          tileSize: 256,
+          maxzoom: 15,
+          encoding: "terrarium",
+          attribution: "Elevation © AWS Terrain Tiles / Mapzen / OpenStreetMap contributors"
+        });
+        mapInstance.setTerrain({ source: "terrain-dem", exaggeration: 1.25 });
+      }
+
+      function setMap3dEnabled(enabled, animate) {
+        map3dEnabled = enabled;
+        document.getElementById("toggle3d").textContent = enabled ? "2D" : "3D";
+        if (!mapInstance || !mapInstance.isStyleLoaded()) return;
+        try {
+          if (enabled) applyMapTerrain();
+          else mapInstance.setTerrain(null);
+          if (animate) mapInstance.easeTo({ pitch: enabled ? mapDefaultView.pitch : 0, duration: 450 });
+          else mapInstance.setPitch(enabled ? mapDefaultView.pitch : 0);
+        } catch (error) {
+          map3dEnabled = false;
+          document.getElementById("toggle3d").textContent = "3D";
+          mapInstance.setTerrain(null);
+          mapInstance.setPitch(0);
+          console.error("Could not change the terrain view.", error);
+          setMapStatus("3D elevation is unavailable. Satellite imagery remains available in 2D; check terrain tile access.", true);
+        }
       }
 
       function setMapStatus(message, error) {
@@ -1109,48 +1192,33 @@
           setMapStatus("The map library could not load. Check the internet connection and reload the page.", true);
           return;
         }
+        map3dEnabled = true;
         mapInstance = new maplibregl.Map({
           container: "mapCanvas",
           style: mapStyleDefinition(document.getElementById("mapStyle").value),
           center: ginatilanCenter,
-          zoom: 13,
-          pitch: 0,
-          bearing: 0,
+          zoom: mapDefaultView.zoom,
+          pitch: mapDefaultView.pitch,
+          bearing: mapDefaultView.bearing,
           maxZoom: 19,
+          maxPitch: 75,
           antialias: true,
           attributionControl: true
         });
         mapInstance.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
         mapInstance.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
-        mapInstance.dragPan.disable();
-        mapInstance.dragRotate.disable();
         mapInstance.getCanvas().addEventListener("contextmenu", event => event.preventDefault());
-        let drag = null;
-        mapInstance.getCanvas().addEventListener("pointerdown", event => {
-          if (event.button !== 0 && event.button !== 2) return;
-          drag = { button: event.button, x: event.clientX, y: event.clientY };
-          mapInstance.getCanvas().setPointerCapture(event.pointerId);
+        mapInstance.on("rotate", () => {
+          document.getElementById("compassNeedle").style.transform = `rotate(${-mapInstance.getBearing()}deg)`;
         });
-        mapInstance.getCanvas().addEventListener("pointermove", event => {
-          if (!drag) return;
-          const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-          drag.x = event.clientX;
-          drag.y = event.clientY;
-          if (drag.button === 0) {
-            mapInstance.setBearing(mapInstance.getBearing() - dx * 0.35);
-            if (map3dEnabled) mapInstance.setPitch(Math.max(0, Math.min(75, mapInstance.getPitch() + dy * 0.25)));
-          } else mapInstance.panBy([dx, dy], { duration: 0 });
-        });
-        const endDrag = () => { drag = null; };
-        mapInstance.getCanvas().addEventListener("pointerup", endDrag);
-        mapInstance.getCanvas().addEventListener("pointercancel", endDrag);
         mapInstance.on("load", () => {
           mapLoaded = true;
           try {
+            if (map3dEnabled) applyMapTerrain();
             installMapLayers();
             refreshMapData();
             loadGinatilanFeatures();
-            setMapStatus("Street map ready. Barangay boundaries and places are being checked against OpenStreetMap.");
+            setMapStatus("3D satellite map ready. Imagery, terrain, and OpenStreetMap context are streamed online.");
           } catch (error) {
             console.error("Could not initialize the map layers.", error);
             setMapStatus(`Map layer initialization failed: ${error.message}`, true);
@@ -1159,6 +1227,8 @@
         mapInstance.on("style.load", () => {
           if (!mapInstance.isStyleLoaded()) return;
           try {
+            if (map3dEnabled) applyMapTerrain();
+            else mapInstance.setPitch(0);
             installMapLayers();
             refreshMapData();
           } catch (error) {
@@ -1168,6 +1238,8 @@
         });
         mapInstance.on("error", event => {
           if (!mapLoaded) setMapStatus("Map tiles could not be loaded. Check your internet connection.", true);
+          else if (event?.sourceId === "basemap") setMapStatus("Satellite or terrain base tiles are unavailable. Check your internet connection; no substitute imagery is fabricated.", true);
+          else if (event?.sourceId === "terrain-dem") setMapStatus("Elevation tiles are unavailable. The map can still be viewed in 2D; terrain is not simulated.", true);
           if (event?.error) console.warn("Map service reported an error.", event.error);
         });
         mapInstance.on("click", "barangay-fills", event => {
@@ -1205,47 +1277,23 @@
           hoveredFeatureId = null;
         });
         document.getElementById("mapStyle").addEventListener("change", event => {
-          if (map3dEnabled) {
-            mapInstance.setTerrain(null);
-            map3dEnabled = false;
-            document.getElementById("toggle3d").textContent = "3D";
-            mapInstance.easeTo({ pitch: 0, bearing: 0, duration: 0 });
-          }
           mapInstance.setStyle(mapStyleDefinition(event.target.value), { diff: false });
         });
         document.getElementById("zoomIn").addEventListener("click", () => mapInstance.zoomIn({ duration: 250 }));
         document.getElementById("zoomOut").addEventListener("click", () => mapInstance.zoomOut({ duration: 250 }));
         document.getElementById("resetMap").addEventListener("click", () => {
-          if (map3dEnabled) mapInstance.setTerrain(null);
-          map3dEnabled = false;
-          document.getElementById("toggle3d").textContent = "3D";
-          mapInstance.easeTo({ center: ginatilanCenter, zoom: 13, pitch: 0, bearing: 0, duration: 600 });
+          setMap3dEnabled(true, false);
+          mapInstance.easeTo({
+            center: ginatilanCenter,
+            zoom: mapDefaultView.zoom,
+            pitch: mapDefaultView.pitch,
+            bearing: mapDefaultView.bearing,
+            duration: 650
+          });
         });
+        document.getElementById("compassMap").addEventListener("click", () => mapInstance.easeTo({ bearing: 0, duration: 450 }));
         document.getElementById("toggle3d").addEventListener("click", event => {
-          if (map3dEnabled) {
-            mapInstance.setTerrain(null);
-            map3dEnabled = false;
-            event.currentTarget.textContent = "3D";
-            mapInstance.easeTo({ pitch: 0, bearing: 0, duration: 450 });
-            return;
-          }
-          try {
-            if (!mapInstance.getSource("terrain-dem")) mapInstance.addSource("terrain-dem", {
-              type: "raster-dem",
-              tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
-              tileSize: 256,
-              maxzoom: 15,
-              encoding: "terrarium",
-              attribution: "Elevation: AWS Terrain Tiles / Mapzen"
-            });
-            mapInstance.setTerrain({ source: "terrain-dem", exaggeration: 1.25 });
-            map3dEnabled = true;
-            event.currentTarget.textContent = "2D";
-            mapInstance.easeTo({ pitch: 55, bearing: mapInstance.getBearing() || -18, duration: 450 });
-          } catch (error) {
-            console.error("Could not enable 3D terrain.", error);
-            setMapStatus("3D elevation could not be enabled. Check terrain tile access and use the terrain layer for shaded relief.", true);
-          }
+          setMap3dEnabled(!map3dEnabled, true);
         });
         document.getElementById("fullscreenMap").addEventListener("click", async () => {
           const box = document.querySelector(".map-box");
@@ -1328,11 +1376,16 @@
           const before = mapInstance.getStyle().layers.find(layer => layer.type === "symbol" && layer.layout?.["text-field"]);
           try {
             mapInstance.addLayer({
-              id: "buildings-3d", source: buildingSource, "source-layer": "building", type: "fill-extrusion", minzoom: 14,
+              id: "buildings-3d",
+              source: buildingSource,
+              "source-layer": "building",
+              type: "fill-extrusion",
+              minzoom: 14,
+              filter: ["any", ["has", "render_height"], ["has", "height"]],
               paint: {
                 "fill-extrusion-color": "#aebac7",
-                "fill-extrusion-height": ["coalesce", ["get", "render_height"], ["*", ["coalesce", ["get", "height"], 8], 1]],
-                "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+                "fill-extrusion-height": ["to-number", ["coalesce", ["get", "render_height"], ["get", "height"]], 0],
+                "fill-extrusion-base": ["to-number", ["coalesce", ["get", "render_min_height"], ["get", "min_height"]], 0],
                 "fill-extrusion-opacity": 0.72
               }
             }, before?.id);
