@@ -398,7 +398,7 @@
 
         <section class="view" id="view-map">
           <div class="page-head"><div><h1>Ginatilan 3D water system map</h1><p class="subtitle">Explore live satellite imagery over 3D terrain, with mapped boundaries and verified water-system locations.</p></div><div class="head-actions"><button class="btn" data-goto="sources">Manage source records</button></div></div>
-          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Geographic data and demonstration data are distinct.</strong> Barangay boundaries and places are loaded from OpenStreetMap when available. Missing boundaries, unlocated water sources, and unverified attractions are not fabricated. Existing water totals remain illustrative until replaced with verified records.</div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Geographic data and demonstration data are distinct.</strong> Barangay place points and available administrative boundaries use OpenStreetMap records. When no boundary is mapped, search focuses the named place point rather than drawing a boundary. The Street View marker links to the shared Google Maps panorama. Missing boundaries, unlocated water sources, and unverified attractions are not fabricated. Existing water totals remain illustrative until replaced with verified records.</div></div>
           <div class="map-layout">
             <aside class="barangay-panel">
               <div class="panel-sub">BARANGAYS</div><div class="info-label" id="barangayCoverage">Waiting for mapped boundaries…</div>
@@ -407,18 +407,19 @@
             <section class="map-box">
               <div class="map-canvas" id="mapCanvas" role="application" aria-label="Interactive map of Ginatilan, Cebu"></div>
               <div class="map-toolbar">
-                <label class="map-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="mapSearch" placeholder="Search places or barangays" aria-label="Search places or barangays"></label>
+                <label class="map-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="mapSearch" list="barangaySearchOptions" placeholder="Search places or barangays" aria-label="Search places or barangays"></label>
+                <datalist id="barangaySearchOptions"></datalist>
                 <select class="map-select" id="mapStyle" aria-label="Map style"><option value="satellite" selected>Satellite</option><option value="terrain">Terrain</option><option value="street">Street</option></select>
                 <div class="map-controls"><button aria-label="Zoom in" id="zoomIn">＋</button><button aria-label="Zoom out" id="zoomOut">−</button><button aria-label="Reset north orientation" id="compassMap"><svg class="compass-arrow" id="compassNeedle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 17 21 12 17 7 21 12 2Z"/></svg></button><button aria-label="Reset camera" id="resetMap">⌂</button><button aria-label="Toggle fullscreen" id="fullscreenMap">⛶</button><button aria-label="Switch between 2D and 3D" id="toggle3d">2D</button></div>
               </div>
               <div class="map-status" id="mapStatus" role="status">Loading map…</div>
-              <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="boundaries"> Barangay boundaries</label><label><input type="checkbox" checked data-layer="destinations"> Mapped destinations</label><label><input type="checkbox" checked data-layer="sources"> Geolocated water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="routes"> Schematic flow routes <i class="map-dot" style="background:#60acd1"></i></label></div>
+              <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="boundaries"> Barangay boundaries &amp; locations</label><label><input type="checkbox" checked data-layer="destinations"> Destinations &amp; Street View</label><label><input type="checkbox" checked data-layer="sources"> Geolocated water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="routes"> Schematic flow routes <i class="map-dot" style="background:#60acd1"></i></label></div>
               <div class="map-sim-controls"><button class="btn btn-primary" id="mapPlay">▶ Play</button><button class="btn" id="mapPause" disabled>Ⅱ Pause</button><button class="btn" id="mapReset">↺ Reset</button><span class="info-label" id="mapSimStatus" aria-live="polite">Simulation paused</span></div>
             </section>
             <aside class="map-info">
               <div class="panel"><div class="panel-sub">SELECTED BARANGAY</div><div class="info-value" id="mapSelected">Select a mapped barangay</div><div class="info-label" id="mapSelectedType">Click a boundary or barangay name</div><div class="map-supply-status" id="mapSelectedStatus"></div><div class="map-destination" id="mapSelectedAmount"></div></div>
               <div class="panel"><div class="panel-sub">MODEL TOTALS</div><div class="info-value" id="mapSupply">—</div><div class="info-label">Illustrative available L/day</div><div class="info-value" id="mapDemand">—</div><div class="info-label">Illustrative demand L/day</div><div class="info-value" id="mapDeficit">—</div><div class="info-label">Modeled balance L/day</div><div class="info-value" id="mapBarangayCount">0 / 14</div><div class="info-label">Mapped barangay boundaries</div><div class="info-value" id="mapShortageCount">—</div><div class="info-label">Barangay statuses with linked records</div></div>
-              <div class="panel"><div class="panel-sub">VERIFIED DESTINATIONS</div><div class="map-destination" id="destinationList">Loading OpenStreetMap places…</div></div>
+              <div class="panel"><div class="panel-sub">MAPPED PLACES &amp; STREET VIEW</div><div class="map-destination" id="destinationList">Loading OpenStreetMap places…</div></div>
               <p class="map-disclaimer">Tourist locations and boundary coverage depend on OpenStreetMap. Flow lines are schematic, not surveyed water pipes. Imagery, terrain, and map tiles require an internet connection.</p>
             </aside>
           </div>
@@ -593,18 +594,47 @@
           ["Salamanca", "Bayabas Spring"], ["Salamanca", "Bandera Spring"], ["Salamanca", "Semie 1 Spring"], ["Salamanca", "Bamboo Spring"]
         ].map((item, index) => ({ id: `ms${index + 1}`, barangay: item[0], name: item[1], type: "", status: "", remarks: "" }))
       };
-      const barangayNames = ["Anao", "Cagsing", "Calabawan", "Canorong", "Cambagte", "Campisong", "Guinsaynon", "Looc", "Malatbo", "Mangaco", "Poblacion", "Salamanca", "San Roque", "Palanas"];
+      const barangayNames = ["Anao", "Cagsing", "Calabawan", "Cañorong", "Cambagte", "Campisong", "Guiwanon", "Looc", "Malatbo", "Mangaco", "Poblacion", "Salamanca", "San Roque", "Palanas"];
+      const barangayLocationRecords = [
+        ["Anao", "village", 9.6045713, 123.3494431, 3674533926],
+        ["Cagsing", "village", 9.5827103, 123.3432215, 8869459959],
+        ["Calabawan", "village", 9.5674270, 123.3334039, 10125275658],
+        ["Cañorong", "village", 9.5474936, 123.3456833, 8870817963],
+        ["Cambagte", "village", 9.5810045, 123.3603072, 8869440991],
+        ["Campisong", "village", 9.6070666, 123.3341221, 8870729657],
+        ["Guiwanon", "village", 9.5884660, 123.3166789, 8870822749],
+        ["Looc", "village", 9.6036615, 123.3186873, 8870822754],
+        ["Malatbo", "village", 9.5746101, 123.3291962, 10125284550],
+        ["Mangaco", "village", 9.5606257, 123.3459842, 8870875823],
+        ["Poblacion", "quarter", 9.5709393, 123.3139456, 9641893768],
+        ["Salamanca", "village", 9.5917769, 123.3581125, 8870891165],
+        ["San Roque", "quarter", 9.5664498, 123.3120006, 8870711903],
+        ["Palanas", "village", 9.5529050, 123.3159247, 8870818033]
+      ];
       const verifiedDestinations = [
         { name: "Inambakan Falls", lat: 9.5685884, lon: 123.3384531, osmId: 1913636049, osmType: "node", kind: "Waterfall" },
-        { name: "Kabutongan Falls", lat: 9.6137334, lon: 123.3301924, osmId: 6780443286, osmType: "node", kind: "Waterfall" }
+        { name: "Kabutongan Falls", lat: 9.6137334, lon: 123.3301924, osmId: 6780443286, osmType: "node", kind: "Waterfall" },
+        {
+          name: "Ginatilan town center · Street View",
+          lat: 9.5692142,
+          lon: 123.3176995,
+          kind: "Street View panorama",
+          streetViewUrl: "https://www.google.com/maps/@9.5692142,123.3176995,26a,75y,94.47h,77.08t/data=!3m7!1e1!3m5!1sKNmYmdmXf_rAC-10oVRdpw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D12.922028156414385%26panoid%3DKNmYmdmXf_rAC-10oVRdpw%26yaw%3D94.47213209277051!7i16384!8i8192?entry=ttu",
+          streetViewImageUrl: "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=900&h=600&pitch=12.922028156414385&panoid=KNmYmdmXf_rAC-10oVRdpw&yaw=94.47213209277051"
+        }
       ];
-      const ginatilanCenter = [123.312431, 9.5698839];
+      const ginatilanCenter = [123.3176995, 9.5692142];
       const mapDefaultView = { zoom: 13, pitch: 55, bearing: -18 };
       let mapInstance = null;
       let mapLoaded = false;
+      let mapFeaturesRequested = false;
       let map3dEnabled = false;
       let mapBoundaries = [];
       let mapDestinations = verifiedDestinations.map(place => ({ ...place }));
+      const barangayLocations = new Map(barangayLocationRecords.map(([name, type, lat, lon, osmId]) => [
+        normalizeMapName(name),
+        { name, type, lat, lon, osmUrl: `https://www.openstreetmap.org/node/${osmId}` }
+      ]));
       let selectedBarangay = "";
       let simulationFrame = 0;
       let simulationRunning = false;
@@ -1001,22 +1031,29 @@
         }
       }
 
+      function normalizeMapName(value) {
+        return String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLocaleLowerCase();
+      }
+
       function filterMarkers(query) {
         const text = query.trim().toLocaleLowerCase();
+        const normalizedText = normalizeMapName(text);
         document.querySelectorAll(".barangay-item").forEach(item => {
-          item.hidden = !item.dataset.name.toLocaleLowerCase().includes(text);
+          item.hidden = !normalizeMapName(item.dataset.name).includes(normalizedText);
         });
         const matchingPlaces = mapDestinations.filter(place => place.name.toLocaleLowerCase().includes(text));
         if (mapLoaded && mapInstance.getLayer("destination-points")) {
           mapInstance.setFilter("destination-points", ["match", ["get", "name"], matchingPlaces.map(place => place.name), true, false]);
         }
+        const boundary = mapBoundaries.find(feature => normalizeMapName(feature.properties.name) === normalizedText);
+        const barangay = barangayNames.find(name => normalizeMapName(name) === normalizedText);
         if (!text) return;
-        const boundary = mapBoundaries.find(feature => String(feature.properties.name).toLocaleLowerCase() === text);
-        if (boundary) selectBarangay(boundary.properties.name, true);
-        else {
-          const place = matchingPlaces.find(item => item.name.toLocaleLowerCase() === text);
-          if (place && mapLoaded) mapInstance.flyTo({ center: [place.lon, place.lat], zoom: 15 });
+        if (boundary || barangay) {
+          selectBarangay(boundary ? boundary.properties.name : barangay, true);
+          return;
         }
+        const place = matchingPlaces.find(item => item.name.toLocaleLowerCase() === text);
+        if (place && mapLoaded) mapInstance.flyTo({ center: [place.lon, place.lat], zoom: 15 });
       }
 
       function mapStyleDefinition(style) {
@@ -1196,8 +1233,11 @@
       function renderDestinationList() {
         const list = document.getElementById("destinationList");
         list.innerHTML = mapDestinations.map(place => {
-          const sourceUrl = `https://www.openstreetmap.org/${encodeURIComponent(place.osmType || "node")}/${encodeURIComponent(place.osmId)}`;
           const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lon}`;
+          if (place.streetViewUrl) {
+            return `<div><strong>${html(place.name)}</strong> · ${html(place.kind)}<br><a href="${html(place.streetViewUrl)}" target="_blank" rel="noopener">Open Street View</a> · <a href="${directionsUrl}" target="_blank" rel="noopener">Directions</a></div>`;
+          }
+          const sourceUrl = `https://www.openstreetmap.org/${encodeURIComponent(place.osmType || "node")}/${encodeURIComponent(place.osmId)}`;
           return `<div><strong>${html(place.name)}</strong> · ${html(place.kind)}<br><a href="${sourceUrl}" target="_blank" rel="noopener">OSM source</a> · <a href="${directionsUrl}" target="_blank" rel="noopener">Directions</a></div>`;
         }).join("");
       }
@@ -1227,29 +1267,11 @@
           document.getElementById("compassNeedle").style.transform = `rotate(${-mapInstance.getBearing()}deg)`;
         });
         mapInstance.on("load", () => {
-          mapLoaded = true;
-          try {
-            if (map3dEnabled) applyMapTerrain();
-            installMapLayers();
-            refreshMapData();
-            loadGinatilanFeatures();
-            setMapStatus("3D satellite map ready. Imagery, terrain, and OpenStreetMap context are streamed online.");
-          } catch (error) {
-            console.error("Could not initialize the map layers.", error);
-            setMapStatus(`Map layer initialization failed: ${error.message}`, true);
-          }
+          initializeMapStyle("3D satellite map ready. Imagery, terrain, and OpenStreetMap context are streamed online.");
         });
         mapInstance.on("style.load", () => {
           if (!mapInstance.isStyleLoaded()) return;
-          try {
-            if (map3dEnabled) applyMapTerrain();
-            else mapInstance.setPitch(0);
-            installMapLayers();
-            refreshMapData();
-          } catch (error) {
-            console.error("Could not restore map layers after changing the basemap.", error);
-            setMapStatus(`Map layer initialization failed: ${error.message}`, true);
-          }
+          initializeMapStyle("Map style ready. Satellite imagery and terrain are loading online.");
         });
         mapInstance.on("error", event => {
           if (!mapLoaded) setMapStatus("Map tiles could not be loaded. Check your internet connection.", true);
@@ -1261,11 +1283,24 @@
           const feature = event.features?.[0];
           if (feature) selectBarangay(feature.properties.name, true);
         });
+        mapInstance.on("click", "barangay-location-points", event => {
+          const feature = event.features?.[0];
+          if (feature) selectBarangay(feature.properties.name, true);
+        });
         mapInstance.on("click", "destination-points", event => {
           const feature = event.features?.[0];
           if (!feature) return;
           const coordinates = feature.geometry.coordinates;
           const name = html(feature.properties.name);
+          if (feature.properties.streetViewUrl) {
+            const imageUrl = html(feature.properties.streetViewImageUrl);
+            const streetViewUrl = html(feature.properties.streetViewUrl);
+            new maplibregl.Popup({ closeButton: true, maxWidth: "320px" })
+              .setLngLat(coordinates)
+              .setHTML(`<strong>${name}</strong><br>Google Street View panorama${imageUrl ? `<a href="${streetViewUrl}" target="_blank" rel="noopener"><img src="${imageUrl}" alt="Street View panorama at Ginatilan town center" style="display:block;width:100%;height:auto;margin:8px 0;border-radius:4px"></a>` : ""}<a href="${streetViewUrl}" target="_blank" rel="noopener">Open Street View</a>`)
+              .addTo(mapInstance);
+            return;
+          }
           const osmUrl = `https://www.openstreetmap.org/${encodeURIComponent(feature.properties.osmType)}/${encodeURIComponent(feature.properties.osmId)}`;
           const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${coordinates[1]},${coordinates[0]}`;
           new maplibregl.Popup({ closeButton: true, maxWidth: "260px" }).setLngLat(coordinates).setHTML(`<strong>${name}</strong><br>${html(feature.properties.kind)} · OpenStreetMap<br><a href="${osmUrl}" target="_blank" rel="noopener">View source</a> · <a href="${directionsUrl}" target="_blank" rel="noopener">Directions</a>`).addTo(mapInstance);
@@ -1279,6 +1314,8 @@
         });
         mapInstance.on("mouseenter", "barangay-fills", () => { mapInstance.getCanvas().style.cursor = "pointer"; });
         mapInstance.on("mouseleave", "barangay-fills", () => { mapInstance.getCanvas().style.cursor = "grab"; });
+        mapInstance.on("mouseenter", "barangay-location-points", () => { mapInstance.getCanvas().style.cursor = "pointer"; });
+        mapInstance.on("mouseleave", "barangay-location-points", () => { mapInstance.getCanvas().style.cursor = "grab"; });
         let hoveredFeatureId = null;
         mapInstance.on("mousemove", "barangay-fills", event => {
           const feature = event.features?.[0];
@@ -1321,7 +1358,7 @@
         document.getElementById("mapReset").addEventListener("click", resetMapSimulation);
         document.querySelectorAll("[data-layer]").forEach(input => input.addEventListener("change", () => {
           const layerIds = {
-            boundaries: ["barangay-fills", "barangay-borders", "barangay-labels"],
+            boundaries: ["barangay-fills", "barangay-borders", "barangay-labels", "barangay-location-points", "barangay-location-labels"],
             destinations: ["destination-points", "destination-labels"],
             sources: ["water-sources", "water-source-labels"],
             routes: ["flow-routes", "flow-particles"]
@@ -1333,11 +1370,32 @@
         document.getElementById("mapSearch").addEventListener("input", event => filterMarkers(event.target.value));
       }
 
+      function initializeMapStyle(status) {
+        const wasMapLoaded = mapLoaded;
+        try {
+          if (map3dEnabled) applyMapTerrain();
+          else mapInstance.setPitch(0);
+          installMapLayers();
+          mapLoaded = true;
+          refreshMapData();
+          if (!mapFeaturesRequested) {
+            mapFeaturesRequested = true;
+            loadGinatilanFeatures();
+          }
+          if (selectedBarangay) selectBarangay(selectedBarangay, !wasMapLoaded);
+          setMapStatus(status);
+        } catch (error) {
+          console.error("Could not initialize or restore map layers.", error);
+          setMapStatus(`Map layer initialization failed: ${error.message}`, true);
+        }
+      }
+
       function installMapLayers() {
         if (!mapInstance || !mapInstance.isStyleLoaded()) return;
         const empty = { type: "FeatureCollection", features: [] };
         const sources = [
           ["barangays", { type: "geojson", data: empty, promoteId: "featureId" }],
+          ["barangay-locations", { type: "geojson", data: empty }],
           ["destinations", { type: "geojson", data: empty }],
           ["water-sources", { type: "geojson", data: empty }],
           ["flow-routes", { type: "geojson", data: empty, lineMetrics: true }],
@@ -1360,14 +1418,28 @@
           layout: { "text-field": ["get", "name"], "text-size": ["interpolate", ["linear"], ["zoom"], 10, 10, 14, 13], "text-font": ["Noto Sans Regular"], "text-allow-overlap": false },
           paint: { "text-color": "#24384e", "text-halo-color": "#ffffff", "text-halo-width": 1.6 }
         });
+        if (!mapInstance.getLayer("barangay-location-points")) mapInstance.addLayer({
+          id: "barangay-location-points", source: "barangay-locations", type: "circle",
+          paint: {
+            "circle-radius": 10,
+            "circle-color": ["case", ["boolean", ["get", "selected"], false], "#d94f54", "#2874df"],
+            "circle-stroke-color": "#fff",
+            "circle-stroke-width": 3
+          }
+        });
+        if (!mapInstance.getLayer("barangay-location-labels")) mapInstance.addLayer({
+          id: "barangay-location-labels", source: "barangay-locations", type: "symbol",
+          layout: { "text-field": ["get", "name"], "text-size": 12, "text-font": ["Noto Sans Regular"], "text-offset": [0, 1.4], "text-anchor": "top", "text-allow-overlap": true },
+          paint: { "text-color": "#a8323c", "text-halo-color": "#fff", "text-halo-width": 2 }
+        });
         if (!mapInstance.getLayer("destination-points")) mapInstance.addLayer({
           id: "destination-points", source: "destinations", type: "circle",
-          paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 5, 15, 8], "circle-color": "#8f57d7", "circle-stroke-color": "#fff", "circle-stroke-width": 2 }
+          paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 5, 15, 8], "circle-color": ["case", ["==", ["get", "kind"], "Street View panorama"], "#e98732", "#8f57d7"], "circle-stroke-color": "#fff", "circle-stroke-width": 2 }
         });
         if (!mapInstance.getLayer("destination-labels")) mapInstance.addLayer({
           id: "destination-labels", source: "destinations", type: "symbol",
           layout: { "text-field": ["get", "name"], "text-size": 10, "text-font": ["Noto Sans Regular"], "text-offset": [0, 1.3], "text-anchor": "top", "text-optional": true },
-          paint: { "text-color": "#613a9c", "text-halo-color": "#fff", "text-halo-width": 1.5 }
+          paint: { "text-color": ["case", ["==", ["get", "kind"], "Street View panorama"], "#8a4c26", "#613a9c"], "text-halo-color": "#fff", "text-halo-width": 1.5 }
         });
         if (!mapInstance.getLayer("water-sources")) mapInstance.addLayer({
           id: "water-sources", source: "water-sources", type: "circle",
@@ -1408,7 +1480,7 @@
         }
         document.querySelectorAll("[data-layer]").forEach(input => {
           const layerIds = {
-            boundaries: ["barangay-fills", "barangay-borders", "barangay-labels"],
+            boundaries: ["barangay-fills", "barangay-borders", "barangay-labels", "barangay-location-points", "barangay-location-labels"],
             destinations: ["destination-points", "destination-labels"],
             sources: ["water-sources", "water-source-labels"],
             routes: ["flow-routes", "flow-particles"]
@@ -1458,10 +1530,14 @@
         refreshMapData();
         const count = mapBoundaries.length;
         document.getElementById("barangayCoverage").textContent = `${count} mapped boundary${count === 1 ? "" : "ies"} found in OpenStreetMap`;
+        updateMapTotals();
+        const streetViewCount = mapDestinations.filter(place => place.streetViewUrl).length;
+        const destinationCount = mapDestinations.length - streetViewCount;
         setMapStatus(count
-          ? `${count} mapped barangay boundaries and ${mapDestinations.length} destination coordinates loaded from OpenStreetMap.`
-          : `No barangay polygons are mapped here in OpenStreetMap. No boundary shapes are fabricated; ${mapDestinations.length} verified destination locations are available.`,
+          ? `${count} mapped barangay boundaries, ${destinationCount} destination coordinates, and ${streetViewCount} Street View panorama${streetViewCount === 1 ? "" : "s"} available.`
+          : `No barangay polygons are mapped here in OpenStreetMap. No boundary shapes are fabricated; ${destinationCount} destination coordinates and ${streetViewCount} Street View panorama${streetViewCount === 1 ? "" : "s"} are available.`,
           count === 0);
+        if (selectedBarangay) selectBarangay(selectedBarangay, true);
       }
 
       function featureCenter(feature) {
@@ -1506,9 +1582,23 @@
         }));
         const destinations = mapDestinations.map(place => ({
           type: "Feature",
-          properties: { name: place.name, kind: place.kind, osmId: place.osmId, osmType: place.osmType || "node" },
+          properties: {
+            name: place.name,
+            kind: place.kind,
+            osmId: place.osmId,
+            osmType: place.osmType || "node",
+            streetViewUrl: place.streetViewUrl || "",
+            streetViewImageUrl: place.streetViewImageUrl || ""
+          },
           geometry: { type: "Point", coordinates: [place.lon, place.lat] }
         }));
+        const selectedLocation = barangayLocations.get(normalizeMapName(selectedBarangay));
+        const hasBoundary = mapBoundaries.some(feature => normalizeMapName(feature.properties.name) === normalizeMapName(selectedBarangay));
+        const locationFeatures = selectedLocation && !hasBoundary ? [{
+          type: "Feature",
+          properties: { name: selectedLocation.name, selected: true },
+          geometry: { type: "Point", coordinates: [selectedLocation.lon, selectedLocation.lat] }
+        }] : [];
         const hasCoordinates = source => source.latitude !== "" && source.latitude !== null && source.latitude !== undefined &&
           source.longitude !== "" && source.longitude !== null && source.longitude !== undefined &&
           Number.isFinite(Number(source.latitude)) && Number.isFinite(Number(source.longitude));
@@ -1531,6 +1621,7 @@
           geometry: { type: "LineString", coordinates: [route.from, route.to] }
         }));
         mapInstance.getSource("barangays").setData({ type: "FeatureCollection", features: boundaries });
+        mapInstance.getSource("barangay-locations").setData({ type: "FeatureCollection", features: locationFeatures });
         mapInstance.getSource("destinations").setData({ type: "FeatureCollection", features: destinations });
         mapInstance.getSource("water-sources").setData({ type: "FeatureCollection", features: sources });
         mapInstance.getSource("flow-routes").setData({ type: "FeatureCollection", features: routes });
@@ -1542,9 +1633,12 @@
       function renderBarangayList() {
         const list = document.getElementById("barangayList");
         const names = [...new Set([...barangayNames, ...mapBoundaries.map(feature => feature.properties.name)])].sort((a, b) => a.localeCompare(b));
+        document.getElementById("barangaySearchOptions").innerHTML = names.map(name => `<option value="${html(name)}"></option>`).join("");
         list.innerHTML = names.map(name => {
-          const mapped = mapBoundaries.some(feature => feature.properties.name.toLocaleLowerCase() === name.toLocaleLowerCase());
-          return `<button class="barangay-item${selectedBarangay.toLocaleLowerCase() === name.toLocaleLowerCase() ? " active" : ""}" type="button" data-name="${html(name)}"><span>${html(name)}</span><small>${mapped ? "Mapped" : "Pending"}</small></button>`;
+          const mapped = mapBoundaries.some(feature => normalizeMapName(feature.properties.name) === normalizeMapName(name));
+          const located = barangayLocations.has(normalizeMapName(name));
+          const status = mapped ? "Boundary" : located ? "Located" : "Searchable";
+          return `<button class="barangay-item${normalizeMapName(selectedBarangay) === normalizeMapName(name) ? " active" : ""}" type="button" data-name="${html(name)}"><span>${html(name)}</span><small>${status}</small></button>`;
         }).join("");
         list.querySelectorAll(".barangay-item").forEach(button => button.addEventListener("click", () => selectBarangay(button.dataset.name, true)));
       }
@@ -1559,12 +1653,52 @@
         document.getElementById("mapShortageCount").textContent = `${statuses.filter(status => status === "sufficient").length} sufficient · ${statuses.filter(status => status === "low").length} warning · ${statuses.filter(status => status === "shortage").length} shortage`;
       }
 
+      function featureBounds(feature) {
+        const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+        const visit = coordinates => {
+          if (!Array.isArray(coordinates)) return;
+          if (typeof coordinates[0] === "number" && typeof coordinates[1] === "number") {
+            bounds[0] = Math.min(bounds[0], coordinates[0]);
+            bounds[1] = Math.min(bounds[1], coordinates[1]);
+            bounds[2] = Math.max(bounds[2], coordinates[0]);
+            bounds[3] = Math.max(bounds[3], coordinates[1]);
+            return;
+          }
+          coordinates.forEach(visit);
+        };
+        visit(feature.geometry?.coordinates);
+        return Number.isFinite(bounds[0]) ? [[bounds[0], bounds[1]], [bounds[2], bounds[3]]] : null;
+      }
+
+      function flyToBarangay(feature, location) {
+        if (!mapInstance) return;
+        const camera = { duration: 900, bearing: mapInstance.getBearing(), pitch: mapInstance.getPitch() };
+        if (feature) {
+          const bounds = featureBounds(feature);
+          if (bounds) {
+            mapInstance.fitBounds(bounds, { ...camera, padding: 55, maxZoom: 15.5 });
+            return;
+          }
+          const center = featureCenter(feature);
+          if (center) mapInstance.flyTo({ ...camera, center, zoom: Math.max(mapInstance.getZoom(), 14) });
+          return;
+        }
+        if (location) {
+          mapInstance.flyTo({ ...camera, center: [location.lon, location.lat], zoom: Math.max(mapInstance.getZoom(), 15) });
+        }
+      }
+
       function selectBarangay(name, flyTo) {
         selectedBarangay = name;
+        if (flyTo) document.getElementById("mapSearch").value = name;
         renderBarangayList();
-        const feature = mapBoundaries.find(item => item.properties.name.toLocaleLowerCase() === name.toLocaleLowerCase());
+        const feature = mapBoundaries.find(item => normalizeMapName(item.properties.name) === normalizeMapName(name));
+        const location = barangayLocations.get(normalizeMapName(name));
         document.getElementById("mapSelected").textContent = name;
-        document.getElementById("mapSelectedType").textContent = feature ? "OpenStreetMap administrative boundary" : "Name from supplied reference; boundary not mapped";
+        document.getElementById("mapSelectedType").textContent = feature
+          ? "OpenStreetMap administrative boundary"
+          : location ? `OpenStreetMap ${location.type} place point · no boundary mapped`
+            : "No verified OpenStreetMap location is available";
         const area = state.areas.find(item => item.name.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
         const assigned = state.sources.filter(source => source.barangay?.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
         const demand = area ? n(area.population) * n(state.perPerson) : null;
@@ -1576,18 +1710,29 @@
         const statusNode = document.getElementById("mapSelectedStatus");
         statusNode.textContent = statusLabel;
         statusNode.style.color = status === "shortage" ? "var(--red)" : status === "low" ? "var(--orange)" : status === "sufficient" ? "var(--green)" : "var(--muted)";
-        document.getElementById("mapSelectedAmount").innerHTML = `${area ? `${num(area.households)} households · ${num(area.population)} residents<br>Estimated residential demand: ${num(demand)} L/day` : "No matching population record"}<br>${supply !== null ? `Assigned source supply: ${num(supply)} L/day` : "No source supply allocated"}${feature ? "" : "<br>Boundary polygon is not available in OpenStreetMap."}<br><span class="hint">Commercial and public demand are not allocated by barangay.</span>`;
+        const locationDetails = location
+          && !feature ? `<br>OpenStreetMap ${html(location.type)} point: ${location.lat.toFixed(6)}, ${location.lon.toFixed(6)} · <a href="${html(location.osmUrl)}" target="_blank" rel="noopener">Source</a>`
+          : feature ? "" : "<br>Boundary polygon is not available in OpenStreetMap.";
+        document.getElementById("mapSelectedAmount").innerHTML = `${area ? `${num(area.households)} households · ${num(area.population)} residents<br>Estimated residential demand: ${num(demand)} L/day` : "No matching population record"}<br>${supply !== null ? `Assigned source supply: ${num(supply)} L/day` : "No source supply allocated"}${locationDetails}<br><span class="hint">Commercial and public demand are not allocated by barangay.</span>`;
         if (mapLoaded) {
           mapBoundaries.forEach(item => {
             if (mapInstance.getSource("barangays") && mapInstance.getSource("barangays").type === "geojson") {
-              mapInstance.setFeatureState({ source: "barangays", id: `barangay-${mapBoundaries.indexOf(item)}` }, { selected: item.properties.name.toLocaleLowerCase() === name.toLocaleLowerCase() });
+              mapInstance.setFeatureState({ source: "barangays", id: `barangay-${mapBoundaries.indexOf(item)}` }, { selected: normalizeMapName(item.properties.name) === normalizeMapName(name) });
             }
           });
-          if (flyTo && feature) {
-            const center = featureCenter(feature);
-            if (center) mapInstance.flyTo({ center, zoom: Math.max(mapInstance.getZoom(), 14), duration: 700 });
-          }
+          const locationFeatures = location && !feature ? [{
+            type: "Feature",
+            properties: { name, selected: true },
+            geometry: { type: "Point", coordinates: [location.lon, location.lat] }
+          }] : [];
+          mapInstance.getSource("barangay-locations").setData({ type: "FeatureCollection", features: locationFeatures });
         }
+        if (flyTo) {
+          if (feature) flyToBarangay(feature, null);
+          else if (location) flyToBarangay(null, location);
+        }
+        if (mapLoaded && flyTo && feature) setMapStatus(`${name} administrative boundary selected from OpenStreetMap.`);
+        else if (mapLoaded && flyTo && location) setMapStatus(`${name} OpenStreetMap ${location.type} point selected. No administrative boundary is mapped.`);
       }
 
       function setFlowParticles(progress) {
