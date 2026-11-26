@@ -1,0 +1,1 @@
+.forecast-table td:not(:first-child), .forecast-table th:not(:first-child) { text-align: right; }
