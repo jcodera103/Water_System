@@ -164,8 +164,6 @@
     .barangay-item:hover, .barangay-item.active { color: #164f93; background: #edf5ff; }
     .barangay-item small { color: #a0a9b5; font-size: 8px; white-space: nowrap; }
     .map-select { min-height: 29px; padding: 0 7px; border: 1px solid #d9e3eb; border-radius: 7px; color: #445871; background: #fff; font-size: 9px; }
-    .map-sim-controls { position: absolute; z-index: 2; bottom: 12px; left: 12px; display: flex; gap: 5px; padding: 6px; border: 1px solid #e3e9ee; border-radius: 8px; background: rgb(255 255 255 / 96%); }
-    .map-sim-controls .btn { min-height: 28px; padding: 0 8px; font-size: 9px; }
     .map-info .map-supply-status { margin-top: 8px; font-size: 10px; font-weight: 700; }
     .map-destination { color: #586980; font-size: 9px; line-height: 1.55; }
     .map-destination a { color: #2874df; font-weight: 700; text-decoration: none; }
@@ -414,7 +412,6 @@
               </div>
               <div class="map-status" id="mapStatus" role="status">Loading map…</div>
               <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="boundaries"> Barangay boundaries &amp; locations</label><label><input type="checkbox" checked data-layer="destinations"> Destinations &amp; Street View</label><label><input type="checkbox" checked data-layer="sources"> Geolocated water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="routes"> Schematic flow routes <i class="map-dot" style="background:#60acd1"></i></label></div>
-              <div class="map-sim-controls"><button class="btn btn-primary" id="mapPlay">▶ Play</button><button class="btn" id="mapPause" disabled>Ⅱ Pause</button><button class="btn" id="mapReset">↺ Reset</button><span class="info-label" id="mapSimStatus" aria-live="polite">Simulation paused</span></div>
             </section>
             <aside class="map-info">
               <div class="panel"><div class="panel-sub">SELECTED BARANGAY</div><div class="info-value" id="mapSelected">Select a mapped barangay</div><div class="info-label" id="mapSelectedType">Click a boundary or barangay name</div><div class="map-supply-status" id="mapSelectedStatus"></div><div class="map-destination" id="mapSelectedAmount"></div></div>
@@ -636,9 +633,6 @@
         { name, type, lat, lon, osmUrl: `https://www.openstreetmap.org/node/${osmId}` }
       ]));
       let selectedBarangay = "";
-      let simulationFrame = 0;
-      let simulationRunning = false;
-      let simulationStartedAt = 0;
       let mapRoutes = [];
       const initial = {
         sample: true,
@@ -1353,9 +1347,6 @@
           else await document.exitFullscreen();
           mapInstance.resize();
         });
-        document.getElementById("mapPlay").addEventListener("click", startMapSimulation);
-        document.getElementById("mapPause").addEventListener("click", pauseMapSimulation);
-        document.getElementById("mapReset").addEventListener("click", resetMapSimulation);
         document.querySelectorAll("[data-layer]").forEach(input => input.addEventListener("change", () => {
           const layerIds = {
             boundaries: ["barangay-fills", "barangay-borders", "barangay-labels", "barangay-location-points", "barangay-location-labels"],
@@ -1625,9 +1616,8 @@
         mapInstance.getSource("destinations").setData({ type: "FeatureCollection", features: destinations });
         mapInstance.getSource("water-sources").setData({ type: "FeatureCollection", features: sources });
         mapInstance.getSource("flow-routes").setData({ type: "FeatureCollection", features: routes });
-        if (!simulationRunning) setFlowParticles(0);
+        setFlowParticles(0);
         if (selectedBarangay) selectBarangay(selectedBarangay, false);
-        updateSimulationStatus();
       }
 
       function renderBarangayList() {
@@ -1748,46 +1738,6 @@
         mapInstance.getSource("flow-particles").setData({ type: "FeatureCollection", features });
       }
 
-      function updateSimulationStatus() {
-        const hasRoutes = mapRoutes.length > 0;
-        document.getElementById("mapPlay").disabled = !hasRoutes || simulationRunning;
-        document.getElementById("mapPause").disabled = !simulationRunning;
-        if (!simulationRunning) document.getElementById("mapSimStatus").textContent = hasRoutes
-          ? `${mapRoutes.length} schematic route${mapRoutes.length === 1 ? "" : "s"} · paused`
-          : "Add source coordinates and served barangay to map a flow";
-      }
-
-      function startMapSimulation() {
-        if (!mapRoutes.length) {
-          document.getElementById("mapSimStatus").textContent = "Add a source with coordinates and a mapped served barangay first.";
-          return;
-        }
-        simulationRunning = true;
-        simulationStartedAt = performance.now();
-        document.getElementById("mapPlay").disabled = true;
-        document.getElementById("mapPause").disabled = false;
-        document.getElementById("mapSimStatus").textContent = `Flow simulation running · ${mapRoutes.length} schematic route${mapRoutes.length === 1 ? "" : "s"}`;
-        const animate = now => {
-          if (!simulationRunning) return;
-          setFlowParticles(((now - simulationStartedAt) % 3200) / 3200);
-          simulationFrame = requestAnimationFrame(animate);
-        };
-        simulationFrame = requestAnimationFrame(animate);
-      }
-
-      function pauseMapSimulation() {
-        simulationRunning = false;
-        cancelAnimationFrame(simulationFrame);
-        updateSimulationStatus();
-      }
-
-      function resetMapSimulation() {
-        simulationRunning = false;
-        cancelAnimationFrame(simulationFrame);
-        simulationStartedAt = 0;
-        setFlowParticles(0);
-        updateSimulationStatus();
-      }
 
       function renderSimulation() {
         const t = totals();
