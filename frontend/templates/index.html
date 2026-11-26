@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ginatilan Water | Supply &amp; Demand</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+  <link rel="stylesheet" href="/static/css/map.css">
+  <link rel="stylesheet" href="/static/css/tables.css">
+</head>
+<body>
+  <!-- TODO: paste the sidebar + page <section> blocks from your current index.html here.
+       Each section needs id="page-dashboard", "page-system-map", etc. -->
+  <aside class="sidebar">
+    <div class="brand">WATER SUPPLY &amp; DEMAND<small>Ginatilan, Cebu · Monitor</small></div>
+    <nav>
+      <a href="#dashboard"  data-page="dashboard">Dashboard</a>
+      <a href="#system-map" data-page="system-map">System map</a>
+      <a href="#water-sources" data-page="water-sources">Water sources</a>
+      <a href="#data-records" data-page="data-records">Data &amp; records</a>
+      <a href="#barangay-monitoring" data-page="barangay-monitoring">Barangay monitoring</a>
+      <a href="#simulation" data-page="simulation">Simulation</a>
+      <a href="#forecasting" data-page="forecasting">Forecasting</a>
+      <a href="#reports" data-page="reports">Reports</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="page-dashboard"            class="page"></section>
+    <section id="page-system-map"           class="page"><div id="map"></div></section>
+    <section id="page-water-sources"        class="page"></section>
+    <section id="page-data-records"         class="page"></section>
+    <section id="page-barangay-monitoring"  class="page"></section>
+    <section id="page-simulation"           class="page"></section>
+    <section id="page-forecasting"          class="page"></section>
+    <section id="page-reports"              class="page"></section>
+  </main>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
