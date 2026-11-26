@@ -164,8 +164,6 @@
     .barangay-item:hover, .barangay-item.active { color: #164f93; background: #edf5ff; }
     .barangay-item small { color: #a0a9b5; font-size: 8px; white-space: nowrap; }
     .map-select { min-height: 29px; padding: 0 7px; border: 1px solid #d9e3eb; border-radius: 7px; color: #445871; background: #fff; font-size: 9px; }
-    .map-sim-controls { position: absolute; z-index: 2; bottom: 12px; left: 12px; display: flex; gap: 5px; padding: 6px; border: 1px solid #e3e9ee; border-radius: 8px; background: rgb(255 255 255 / 96%); }
-    .map-sim-controls .btn { min-height: 28px; padding: 0 8px; font-size: 9px; }
     .map-info .map-supply-status { margin-top: 8px; font-size: 10px; font-weight: 700; }
     .map-destination { color: #586980; font-size: 9px; line-height: 1.55; }
     .map-destination a { color: #2874df; font-weight: 700; text-decoration: none; }
@@ -397,7 +395,7 @@
         </section>
 
         <section class="view" id="view-map">
-          <div class="page-head"><div><h1>Ginatilan 3D water system map</h1><p class="subtitle">Explore live satellite imagery over 3D terrain, with mapped boundaries and verified water-system locations.</p></div><div class="head-actions"><button class="btn" data-goto="sources">Manage source records</button></div></div>
+          <div class="page-head"><div><h1>Ginatilan 3D water system map</h1><p class="subtitle">Explore streets, terrain, mapped boundaries, and verified water-system locations.</p></div><div class="head-actions"><button class="btn" data-goto="sources">Manage source records</button></div></div>
           <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Geographic data and demonstration data are distinct.</strong> Barangay place points and available administrative boundaries use OpenStreetMap records. When no boundary is mapped, search focuses the named place point rather than drawing a boundary. The Street View marker links to the shared Google Maps panorama. Missing boundaries, unlocated water sources, and unverified attractions are not fabricated. Existing water totals remain illustrative until replaced with verified records.</div></div>
           <div class="map-layout">
             <aside class="barangay-panel">
@@ -409,18 +407,17 @@
               <div class="map-toolbar">
                 <label class="map-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="mapSearch" list="barangaySearchOptions" placeholder="Search places or barangays" aria-label="Search places or barangays"></label>
                 <datalist id="barangaySearchOptions"></datalist>
-                <select class="map-select" id="mapStyle" aria-label="Map style"><option value="satellite" selected>Satellite</option><option value="terrain">Terrain</option><option value="street">Street</option></select>
+                <select class="map-select" id="mapStyle" aria-label="Map style"><option value="street" selected>Street</option><option value="satellite">Satellite</option><option value="terrain">Terrain</option></select>
                 <div class="map-controls"><button aria-label="Zoom in" id="zoomIn">＋</button><button aria-label="Zoom out" id="zoomOut">−</button><button aria-label="Reset north orientation" id="compassMap"><svg class="compass-arrow" id="compassNeedle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 17 21 12 17 7 21 12 2Z"/></svg></button><button aria-label="Reset camera" id="resetMap">⌂</button><button aria-label="Toggle fullscreen" id="fullscreenMap">⛶</button><button aria-label="Switch between 2D and 3D" id="toggle3d">2D</button></div>
               </div>
               <div class="map-status" id="mapStatus" role="status">Loading map…</div>
-              <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="boundaries"> Barangay boundaries &amp; locations</label><label><input type="checkbox" checked data-layer="destinations"> Destinations &amp; Street View</label><label><input type="checkbox" checked data-layer="sources"> Geolocated water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="routes"> Schematic flow routes <i class="map-dot" style="background:#60acd1"></i></label></div>
-              <div class="map-sim-controls"><button class="btn btn-primary" id="mapPlay">▶ Play</button><button class="btn" id="mapPause" disabled>Ⅱ Pause</button><button class="btn" id="mapReset">↺ Reset</button><span class="info-label" id="mapSimStatus" aria-live="polite">Simulation paused</span></div>
+              <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="boundaries"> Barangay boundaries &amp; locations</label><label><input type="checkbox" checked data-layer="destinations"> Destinations &amp; Street View</label><label><input type="checkbox" checked data-layer="sources"> Geolocated water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="routes"> Mapped water pipes <i class="map-dot" style="background:#009cff"></i></label></div>
             </section>
             <aside class="map-info">
               <div class="panel"><div class="panel-sub">SELECTED BARANGAY</div><div class="info-value" id="mapSelected">Select a mapped barangay</div><div class="info-label" id="mapSelectedType">Click a boundary or barangay name</div><div class="map-supply-status" id="mapSelectedStatus"></div><div class="map-destination" id="mapSelectedAmount"></div></div>
               <div class="panel"><div class="panel-sub">MODEL TOTALS</div><div class="info-value" id="mapSupply">—</div><div class="info-label">Illustrative available L/day</div><div class="info-value" id="mapDemand">—</div><div class="info-label">Illustrative demand L/day</div><div class="info-value" id="mapDeficit">—</div><div class="info-label">Modeled balance L/day</div><div class="info-value" id="mapBarangayCount">0 / 14</div><div class="info-label">Mapped barangay boundaries</div><div class="info-value" id="mapShortageCount">—</div><div class="info-label">Barangay statuses with linked records</div></div>
               <div class="panel"><div class="panel-sub">MAPPED PLACES &amp; STREET VIEW</div><div class="map-destination" id="destinationList">Loading OpenStreetMap places…</div></div>
-              <p class="map-disclaimer">Tourist locations and boundary coverage depend on OpenStreetMap. Flow lines are schematic, not surveyed water pipes. Imagery, terrain, and map tiles require an internet connection.</p>
+              <p class="map-disclaimer">Water-pipe lines show only mapped OpenStreetMap pipe geometry; no routes are inferred from water-source locations. Boundaries, places, imagery, terrain, and map tiles depend on online map data.</p>
             </aside>
           </div>
         </section>
@@ -630,16 +627,13 @@
       let mapFeaturesRequested = false;
       let map3dEnabled = false;
       let mapBoundaries = [];
+      let mapPipeFeatures = [];
       let mapDestinations = verifiedDestinations.map(place => ({ ...place }));
       const barangayLocations = new Map(barangayLocationRecords.map(([name, type, lat, lon, osmId]) => [
         normalizeMapName(name),
         { name, type, lat, lon, osmUrl: `https://www.openstreetmap.org/node/${osmId}` }
       ]));
       let selectedBarangay = "";
-      let simulationFrame = 0;
-      let simulationRunning = false;
-      let simulationStartedAt = 0;
-      let mapRoutes = [];
       const initial = {
         sample: true,
         sources: [
@@ -1230,6 +1224,22 @@
         };
       }
 
+      function waterPipeFeature(element) {
+        const tags = element.tags || {};
+        const isWaterPipeline = tags.man_made === "pipeline" && tags.substance === "water";
+        const isPressurisedWaterway = tags.waterway === "pressurised" && (!tags.substance || tags.substance === "water");
+        if (element.type !== "way" || (!isWaterPipeline && !isPressurisedWaterway) || !Array.isArray(element.geometry)) return null;
+        const coordinates = element.geometry
+          .filter(point => Number.isFinite(point.lon) && Number.isFinite(point.lat))
+          .map(point => [point.lon, point.lat]);
+        if (coordinates.length < 2) return null;
+        return {
+          type: "Feature",
+          properties: { name: tags.name || "Mapped water pipe", osmId: element.id },
+          geometry: { type: "LineString", coordinates }
+        };
+      }
+
       function renderDestinationList() {
         const list = document.getElementById("destinationList");
         list.innerHTML = mapDestinations.map(place => {
@@ -1255,27 +1265,30 @@
           zoom: mapDefaultView.zoom,
           pitch: mapDefaultView.pitch,
           bearing: mapDefaultView.bearing,
-          maxZoom: 19,
+          maxZoom: 22,
           maxPitch: 75,
           antialias: true,
           attributionControl: true
         });
-        mapInstance.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
+        mapInstance.scrollZoom.enable();
+        mapInstance.doubleClickZoom.enable();
+        mapInstance.dragPan.enable();
+        mapInstance.touchZoomRotate.enable();
         mapInstance.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
         mapInstance.getCanvas().addEventListener("contextmenu", event => event.preventDefault());
         mapInstance.on("rotate", () => {
           document.getElementById("compassNeedle").style.transform = `rotate(${-mapInstance.getBearing()}deg)`;
         });
         mapInstance.on("load", () => {
-          initializeMapStyle("3D satellite map ready. Imagery, terrain, and OpenStreetMap context are streamed online.");
+          initializeMapStyle("Interactive street map ready. Use the style selector to switch map views.");
         });
         mapInstance.on("style.load", () => {
           if (!mapInstance.isStyleLoaded()) return;
-          initializeMapStyle("Map style ready. Satellite imagery and terrain are loading online.");
+          initializeMapStyle("Map style ready. Map data is loading online.");
         });
         mapInstance.on("error", event => {
           if (!mapLoaded) setMapStatus("Map tiles could not be loaded. Check your internet connection.", true);
-          else if (event?.sourceId === "basemap") setMapStatus("Satellite or terrain base tiles are unavailable. Check your internet connection; no substitute imagery is fabricated.", true);
+          else if (event?.sourceId === "basemap") setMapStatus("Map base tiles are unavailable. Check your internet connection.", true);
           else if (event?.sourceId === "terrain-dem") setMapStatus("Elevation tiles are unavailable. The map can still be viewed in 2D; terrain is not simulated.", true);
           if (event?.error) console.warn("Map service reported an error.", event.error);
         });
@@ -1353,15 +1366,12 @@
           else await document.exitFullscreen();
           mapInstance.resize();
         });
-        document.getElementById("mapPlay").addEventListener("click", startMapSimulation);
-        document.getElementById("mapPause").addEventListener("click", pauseMapSimulation);
-        document.getElementById("mapReset").addEventListener("click", resetMapSimulation);
         document.querySelectorAll("[data-layer]").forEach(input => input.addEventListener("change", () => {
           const layerIds = {
             boundaries: ["barangay-fills", "barangay-borders", "barangay-labels", "barangay-location-points", "barangay-location-labels"],
             destinations: ["destination-points", "destination-labels"],
             sources: ["water-sources", "water-source-labels"],
-            routes: ["flow-routes", "flow-particles"]
+            routes: ["water-pipes-casing", "water-pipes"]
           }[input.dataset.layer];
           layerIds.forEach(id => {
             if (mapInstance.getLayer(id)) mapInstance.setLayoutProperty(id, "visibility", input.checked ? "visible" : "none");
@@ -1398,8 +1408,7 @@
           ["barangay-locations", { type: "geojson", data: empty }],
           ["destinations", { type: "geojson", data: empty }],
           ["water-sources", { type: "geojson", data: empty }],
-          ["flow-routes", { type: "geojson", data: empty, lineMetrics: true }],
-          ["flow-particles", { type: "geojson", data: empty }]
+          ["water-pipes", { type: "geojson", data: empty }]
         ];
         sources.forEach(([id, source]) => { if (!mapInstance.getSource(id)) mapInstance.addSource(id, source); });
         if (!mapInstance.getLayer("barangay-fills")) mapInstance.addLayer({
@@ -1450,13 +1459,23 @@
           layout: { "text-field": ["get", "name"], "text-size": 10, "text-font": ["Noto Sans Regular"], "text-offset": [0, 1.3], "text-anchor": "top", "text-optional": true },
           paint: { "text-color": "#164f93", "text-halo-color": "#fff", "text-halo-width": 1.5 }
         });
-        if (!mapInstance.getLayer("flow-routes")) mapInstance.addLayer({
-          id: "flow-routes", source: "flow-routes", type: "line",
-          paint: { "line-color": "#168be8", "line-width": 3, "line-opacity": 0.88, "line-dasharray": [1.5, 1.2] }
+        if (!mapInstance.getLayer("water-pipes-casing")) mapInstance.addLayer({
+          id: "water-pipes-casing", source: "water-pipes", type: "line",
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: {
+            "line-color": "#082d50",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 8, 7, 13, 9, 18, 14, 22, 18],
+            "line-opacity": 0.95
+          }
         });
-        if (!mapInstance.getLayer("flow-particles")) mapInstance.addLayer({
-          id: "flow-particles", source: "flow-particles", type: "circle",
-          paint: { "circle-radius": 5, "circle-color": "#20a9ff", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 }
+        if (!mapInstance.getLayer("water-pipes")) mapInstance.addLayer({
+          id: "water-pipes", source: "water-pipes", type: "line",
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: {
+            "line-color": "#009cff",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 8, 3.5, 13, 5.5, 18, 9, 22, 12],
+            "line-opacity": 1
+          }
         });
         const buildingSource = mapInstance.getSource("openmaptiles") ? "openmaptiles" : null;
         if (buildingSource && !mapInstance.getLayer("buildings-3d")) {
@@ -1483,7 +1502,7 @@
             boundaries: ["barangay-fills", "barangay-borders", "barangay-labels", "barangay-location-points", "barangay-location-labels"],
             destinations: ["destination-points", "destination-labels"],
             sources: ["water-sources", "water-source-labels"],
-            routes: ["flow-routes", "flow-particles"]
+            routes: ["water-pipes-casing", "water-pipes"]
           }[input.dataset.layer];
           layerIds.forEach(id => {
             if (mapInstance.getLayer(id)) mapInstance.setLayoutProperty(id, "visibility", input.checked ? "visible" : "none");
@@ -1492,7 +1511,7 @@
       }
 
       async function loadGinatilanFeatures() {
-        const query = '[out:json][timeout:12];rel(17513386);map_to_area->.municipality;(relation["boundary"="administrative"]["admin_level"="8"](area.municipality);nwr["name"~"Inambakan Falls|Dao Falls|Kabutongan Falls|Palanas.*Beach|Stairway to Heaven|Salamanca Campsite|Bamboo Beachhouse",i](area.municipality););out geom center;';
+        const query = '[out:json][timeout:12];rel(17513386);map_to_area->.municipality;(relation["boundary"="administrative"]["admin_level"="8"](area.municipality);nwr["name"~"Inambakan Falls|Dao Falls|Kabutongan Falls|Palanas.*Beach|Stairway to Heaven|Salamanca Campsite|Bamboo Beachhouse",i](area.municipality);way["man_made"="pipeline"]["substance"="water"](area.municipality);way["waterway"="pressurised"](area.municipality););out geom center;';
         const endpoints = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
         let responseData = null;
         for (const endpoint of endpoints) {
@@ -1520,6 +1539,7 @@
           .filter(element => element.type === "relation" && element.tags?.admin_level === "8")
           .map(relationFeature)
           .filter(Boolean);
+        mapPipeFeatures = elements.map(waterPipeFeature).filter(Boolean);
         const mappedPlaces = elements.map(destinationFeature).filter(Boolean);
         for (const place of mappedPlaces) {
           if (!mapDestinations.some(existing => existing.name.toLocaleLowerCase() === place.name.toLocaleLowerCase())) mapDestinations.push(place);
@@ -1533,9 +1553,10 @@
         updateMapTotals();
         const streetViewCount = mapDestinations.filter(place => place.streetViewUrl).length;
         const destinationCount = mapDestinations.length - streetViewCount;
+        const pipeCount = mapPipeFeatures.length;
         setMapStatus(count
-          ? `${count} mapped barangay boundaries, ${destinationCount} destination coordinates, and ${streetViewCount} Street View panorama${streetViewCount === 1 ? "" : "s"} available.`
-          : `No barangay polygons are mapped here in OpenStreetMap. No boundary shapes are fabricated; ${destinationCount} destination coordinates and ${streetViewCount} Street View panorama${streetViewCount === 1 ? "" : "s"} are available.`,
+          ? `${count} mapped barangay boundaries, ${pipeCount} mapped water pipe segment${pipeCount === 1 ? "" : "s"}, ${destinationCount} destination coordinates, and ${streetViewCount} Street View panorama${streetViewCount === 1 ? "" : "s"} available.`
+          : `No barangay polygons are mapped here in OpenStreetMap. ${pipeCount} mapped water pipe segment${pipeCount === 1 ? "" : "s"} and ${destinationCount} destination coordinates are available; no boundary shapes or pipe routes are fabricated.`,
           count === 0);
         if (selectedBarangay) selectBarangay(selectedBarangay, true);
       }
@@ -1607,27 +1628,12 @@
           properties: { id: source.id, name: source.name, type: source.type, available: n(source.available), barangay: source.barangay || "" },
           geometry: { type: "Point", coordinates: [Number(source.longitude), Number(source.latitude)] }
         }));
-        mapRoutes = [];
-        for (const source of state.sources) {
-          if (!hasCoordinates(source) || !source.barangay) continue;
-          const boundary = mapBoundaries.find(feature => feature.properties.name.toLocaleLowerCase() === source.barangay.trim().toLocaleLowerCase());
-          const target = boundary && featureCenter(boundary);
-          if (!target) continue;
-          mapRoutes.push({ name: source.name, from: [Number(source.longitude), Number(source.latitude)], to: target, barangay: source.barangay });
-        }
-        const routes = mapRoutes.map(route => ({
-          type: "Feature",
-          properties: { source: route.name, barangay: route.barangay, routeType: "schematic" },
-          geometry: { type: "LineString", coordinates: [route.from, route.to] }
-        }));
         mapInstance.getSource("barangays").setData({ type: "FeatureCollection", features: boundaries });
         mapInstance.getSource("barangay-locations").setData({ type: "FeatureCollection", features: locationFeatures });
         mapInstance.getSource("destinations").setData({ type: "FeatureCollection", features: destinations });
         mapInstance.getSource("water-sources").setData({ type: "FeatureCollection", features: sources });
-        mapInstance.getSource("flow-routes").setData({ type: "FeatureCollection", features: routes });
-        if (!simulationRunning) setFlowParticles(0);
+        mapInstance.getSource("water-pipes").setData({ type: "FeatureCollection", features: mapPipeFeatures });
         if (selectedBarangay) selectBarangay(selectedBarangay, false);
-        updateSimulationStatus();
       }
 
       function renderBarangayList() {
@@ -1735,59 +1741,6 @@
         else if (mapLoaded && flyTo && location) setMapStatus(`${name} OpenStreetMap ${location.type} point selected. No administrative boundary is mapped.`);
       }
 
-      function setFlowParticles(progress) {
-        if (!mapLoaded || !mapInstance.getSource("flow-particles")) return;
-        const features = mapRoutes.map((route, index) => {
-          const position = (progress + index / Math.max(1, mapRoutes.length)) % 1;
-          return {
-            type: "Feature",
-            properties: { source: route.name, barangay: route.barangay },
-            geometry: { type: "Point", coordinates: [route.from[0] + (route.to[0] - route.from[0]) * position, route.from[1] + (route.to[1] - route.from[1]) * position] }
-          };
-        });
-        mapInstance.getSource("flow-particles").setData({ type: "FeatureCollection", features });
-      }
-
-      function updateSimulationStatus() {
-        const hasRoutes = mapRoutes.length > 0;
-        document.getElementById("mapPlay").disabled = !hasRoutes || simulationRunning;
-        document.getElementById("mapPause").disabled = !simulationRunning;
-        if (!simulationRunning) document.getElementById("mapSimStatus").textContent = hasRoutes
-          ? `${mapRoutes.length} schematic route${mapRoutes.length === 1 ? "" : "s"} · paused`
-          : "Add source coordinates and served barangay to map a flow";
-      }
-
-      function startMapSimulation() {
-        if (!mapRoutes.length) {
-          document.getElementById("mapSimStatus").textContent = "Add a source with coordinates and a mapped served barangay first.";
-          return;
-        }
-        simulationRunning = true;
-        simulationStartedAt = performance.now();
-        document.getElementById("mapPlay").disabled = true;
-        document.getElementById("mapPause").disabled = false;
-        document.getElementById("mapSimStatus").textContent = `Flow simulation running · ${mapRoutes.length} schematic route${mapRoutes.length === 1 ? "" : "s"}`;
-        const animate = now => {
-          if (!simulationRunning) return;
-          setFlowParticles(((now - simulationStartedAt) % 3200) / 3200);
-          simulationFrame = requestAnimationFrame(animate);
-        };
-        simulationFrame = requestAnimationFrame(animate);
-      }
-
-      function pauseMapSimulation() {
-        simulationRunning = false;
-        cancelAnimationFrame(simulationFrame);
-        updateSimulationStatus();
-      }
-
-      function resetMapSimulation() {
-        simulationRunning = false;
-        cancelAnimationFrame(simulationFrame);
-        simulationStartedAt = 0;
-        setFlowParticles(0);
-        updateSimulationStatus();
-      }
 
       function renderSimulation() {
         const t = totals();
