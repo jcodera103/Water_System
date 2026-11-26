@@ -132,44 +132,139 @@
     font-weight: 800; 
 }
 
-.badge.sufficient { color: #147251; background: var(--green-soft); }
+.badge.sufficient { 
+    color: #147251; 
+    background: var(--green-soft); 
+}
 
-.badge.low { color: #94620f; background: var(--orange-soft); }
+.badge.low { 
+    color: #94620f; background: var(--orange-soft); 
+}
 
-.badge.shortage { color: #a53c43; background: var(--red-soft); }
+.badge.shortage { 
+    color: #a53c43; 
+    background: var(--red-soft); 
+}
 
-.badge i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge i { 
+    width: 6px; 
+    height: 6px; 
+    border-radius: 50%; 
+    background: currentColor; 
+}
 
-.status-number { margin-top: 12px; font-size: 28px; font-weight: 800; letter-spacing: -.7px; }
+.status-number { 
+    margin-top: 12px; 
+    font-size: 28px; 
+    font-weight: 800; 
+    letter-spacing: -.7px; 
+}
 
-.status-caption { margin-top: 3px; color: #7f8da0; font-size: 9px; }
+.status-caption { 
+    margin-top: 3px; 
+    color: #7f8da0; 
+    font-size: 9px; 
+}
 
-.status-explain { max-width: 245px; margin: 10px auto 0; color: #677990; font-size: 9px; line-height: 1.5; }
+.status-explain { 
+    max-width: 245px; 
+    margin: 10px auto 0; 
+    color: #677990; 
+    font-size: 9px; 
+    line-height: 1.5; 
+}
 
-.lower-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr); gap: 13px; }
+.lower-grid { 
+    display: grid; 
+    grid-template-columns: 
+    minmax(0, 1.25fr) minmax(250px, .75fr); 
+    gap: 13px; 
+}
 
-.mini-source { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(75px, .7fr) auto; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #eff2f6; }
+.mini-source { 
+    display: grid; 
+    grid-template-columns: minmax(100px, 1fr) minmax(75px, .7fr) auto; 
+    align-items: center; 
+    gap: 10px; 
+    padding: 10px 0; 
+    border-top: 1px solid #eff2f6; 
+}
 
-.source-title { font-size: 10px; font-weight: 700; }
+.source-title { 
+    font-size: 10px; 
+    font-weight: 700; 
+}
 
-.source-sub { margin-top: 3px; color: #8593a6; font-size: 9px; }
+.source-sub { 
+    margin-top: 3px; 
+    color: #8593a6; 
+    font-size: 9px; 
+}
 
-.track { height: 5px; overflow: hidden; border-radius: 99px; background: #edf1f7; }
+.track { height: 5px; 
+    overflow: hidden; 
+    border-radius: 99px;
+     background: #edf1f7; 
+    }
 
-.track span { display: block; height: 100%; border-radius: inherit; background: #5294e9; }
+.track span { 
+    display: block; 
+    height: 100%; 
+    border-radius: inherit; 
+    background: #5294e9; 
+}
 
-.source-number { color: #4a5b72; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.source-number { 
+    color: #4a5b72; 
+    font-size: 9px; 
+    font-weight: 700; 
+    white-space: nowrap;
+}
 
-.quick-list { display: grid; gap: 7px; }
+.quick-list { 
+    display: grid; 
+    gap: 7px; 
+}
 
-.quick-item { display: flex; align-items: center; gap: 9px; padding: 9px; border: 1px solid #edf1f6; border-radius: 8px; color: var(--ink); background: #fff; text-align: left; }
+.quick-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 9px; padding: 9px; 
+    border: 1px solid #edf1f6; 
+    border-radius: 8px; 
+    color: var(--ink); 
+    background: #fff; 
+    text-align: left; 
+}
 
-.quick-item:hover { border-color: #c5d7ee; background: #f9fbff; }
+.quick-item:hover { 
+    border-color: #c5d7ee; 
+    background: #f9fbff; 
+}
 
-.quick-icon { display: grid; width: 28px; height: 28px; flex: none; place-items: center; border-radius: 7px; color: var(--blue); background: var(--blue-soft); }
+.quick-icon { 
+    display: grid; 
+    width: 28px; 
+    height: 28px; 
+    flex: none; 
+    place-items: center; 
+    border-radius: 7px; 
+    color: var(--blue); 
+    background: var(--blue-soft); 
+}
 
-.quick-icon svg { width: 15px; height: 15px; }
+.quick-icon svg { 
+    width: 15px; 
+    height: 15px; 
+}
 
-.quick-title { font-size: 10px; font-weight: 720; }
+.quick-title { 
+    font-size: 10px; 
+    font-weight: 720; 
+}
 
-.quick-sub { margin-top: 2px; color: #8593a6; font-size: 9px; }
+.quick-sub { 
+    margin-top: 2px; 
+    color: #8593a6; 
+    font-size: 9px; 
+}
