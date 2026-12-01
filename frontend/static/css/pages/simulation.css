@@ -1,19 +1,10 @@
 .scenario-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 14px; }
-
 .scenario { padding: 6px 9px; border: 1px solid #dfe7f0; border-radius: 6px; color: #61738b; background: #fff; font-size: 9px; font-weight: 700; }
-
 .scenario.active, .scenario:hover { border-color: #97b7e5; color: #245db0; background: #f0f6ff; }
-
 .sim-result { display: flex; flex-direction: column; justify-content: center; min-height: 260px; }
-
 .result-number { margin-top: 15px; font-size: 34px; font-weight: 800; letter-spacing: -1px; }
-
 .result-text { margin-top: 4px; color: #77869a; font-size: 10px; }
-
 .progress { height: 8px; margin: 17px 0 7px; overflow: hidden; border-radius: 99px; background: #edf1f6; }
-
 .progress span { display: block; height: 100%; border-radius: inherit; }
-
 .progress-meta { display: flex; justify-content: space-between; color: #8491a4; font-size: 9px; }
-
 .result-note { margin-top: 14px; padding: 10px; border-radius: 7px; color: #566a83; background: #f5f8fc; font-size: 9px; line-height: 1.55; }

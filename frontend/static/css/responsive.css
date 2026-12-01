@@ -1,0 +1,51 @@
+@media (max-width: 1050px) {
+      .metric-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .two-up { grid-template-columns: minmax(0,1.3fr) minmax(235px,.8fr); }
+      main { padding-right: 19px; padding-left: 19px; }
+      .topbar { padding-right: 19px; padding-left: 19px; }
+    }
+@media (max-width: 760px) {
+      .sidebar { transform: translateX(-100%); transition: transform .2s; }
+      .sidebar.open { transform: none; }
+      .scrim.open { position: fixed; z-index: 15; inset: 0; display: block; background: rgb(10 27 49 / 40%); }
+      .main { margin-left: 0; }
+      .menu-btn { display: grid; }
+      .two-up, .lower-grid, .map-layout { grid-template-columns: 1fr; }
+      .map-info { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .map-info .map-disclaimer { grid-column: 1 / -1; }
+      .status-wrap { min-height: 160px; }
+    }
+@media (max-width: 520px) {
+      main { padding: 18px 12px 28px; }
+      .topbar { min-height: 56px; padding: 0 12px; }
+      .crumb { font-size: 9px; }
+      .demo-pill { max-width: 120px; padding: 6px 8px; font-size: 9px; }
+      .user-chip > span:not(.avatar) { display: none; }
+      .page-head { flex-direction: column; }
+      .head-actions { width: 100%; }
+      .head-actions .btn { flex: 1; }
+      .metric-grid { gap: 8px; }
+      .metric { min-height: 104px; padding: 11px; }
+      .metric-head { align-items: flex-start; font-size: 9px; }
+      .metric-value { font-size: 20px; }
+      .panel { padding: 12px; }
+      .table-toolbar { align-items: flex-start; flex-direction: column; padding: 11px; }
+      .settings-grid, .report-summary { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .map-info { grid-template-columns: 1fr; }
+      .map-info .map-disclaimer { grid-column: auto; }
+      .map-box { min-height: 375px; }
+      .barangay-panel { min-height: auto; }
+      .barangay-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 200px; }
+      th, td { padding-right: 10px; padding-left: 10px; }
+    }
+@media print {
+      .sidebar, .topbar, .head-actions, .notice, .footer-note, .btn, .actions, .scenario-list, .map-toolbar { display: none !important; }
+      .main { margin: 0; }
+      main { padding: 0; }
+      .view { display: none !important; }
+      .view.active { display: block !important; }
+      .panel, .card { box-shadow: none; break-inside: avoid; }
+      body { background: #fff; }
+    }

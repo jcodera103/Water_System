@@ -1,0 +1,39 @@
+.monitor-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
+    .monitor-tab { min-height: 32px; padding: 0 11px; border: 1px solid #dfe7f0; border-radius: 7px; color: #536780; background: #fff; font-size: 10px; font-weight: 700; }
+    .monitor-tab.active { border-color: #9abbe7; color: #205da8; background: #eef5ff; }
+    .monitor-panel { display: none; }
+    .monitor-panel.active { display: block; }
+    .monitor-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .monitor-tools { display: flex; flex-wrap: wrap; gap: 7px; }
+    .monitor-tools input, .monitor-tools select, .monitor-inline-select { min-height: 32px; padding: 0 8px; border: 1px solid #dce5ef; border-radius: 7px; color: #40536d; background: #fff; font-size: 10px; }
+    .monitor-tools input { width: min(220px, 100%); }
+    .monitor-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    .monitor-summary { padding: 12px; border: 1px solid #e6ecf3; border-radius: 8px; background: #fff; }
+    .monitor-summary span { display: block; color: #74839a; font-size: 9px; }
+    .monitor-summary strong { display: block; margin-top: 6px; color: #263852; font-size: 17px; }
+    .monitor-summary small { color: #8794a7; font-size: 9px; }
+    .monitor-chart { min-height: 210px; padding: 7px 3px; }
+    .monitor-chart svg { display: block; width: 100%; height: auto; }
+    .monitor-chart text { fill: #74839a; font: 10px Inter, "Segoe UI", Arial, sans-serif; }
+    .monitor-chart .monitor-value { fill: #334860; font-weight: 700; }
+    .monitor-chart .monitor-bar { fill: #438ce8; }
+    .monitor-actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .monitor-note { margin: 10px 0; padding: 10px 12px; border: 1px solid #f1dfbf; border-radius: 8px; color: #76591d; background: #fffaf0; font-size: 10px; line-height: 1.5; }
+    .monitor-history { margin: 12px 0; padding: 13px; }
+    .monitor-history-row { padding: 8px 0; border-top: 1px solid #edf1f5; color: #506177; font-size: 10px; }
+    .monitor-missing { color: #9b6b16; font-size: 9px; font-weight: 700; }
+    .monitor-number { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .monitor-report-section { margin: 0 0 16px; }
+    .monitor-report-section h2 { margin: 0 0 8px; color: #263852; font-size: 12px; }
+    .monitor-modal .modal { width: min(100%, 590px); }
+    .monitor-modal .field input, .monitor-modal .field select, .monitor-modal .field textarea { height: 35px; padding: 0 9px; border: 1px solid #dce5ef; border-radius: 7px; color: #263953; background: #fff; font-size: 10px; }
+    .monitor-modal .field textarea { height: auto; min-height: 70px; padding: 8px 9px; }
+    @media (max-width: 760px) { .monitor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media print {
+      #view-monitoring .monitor-tabs, #view-monitoring .monitor-actions, #view-monitoring .monitor-toolbar .btn, #view-monitoring .monitor-toolbar .monitor-tools, #view-monitoring .monitor-inline-select { display: none !important; }
+      #view-monitoring .monitor-panel { display: block !important; margin-bottom: 16px; }
+      #view-monitoring .monitor-panel > .panel { display: block !important; box-shadow: none; break-inside: avoid; }
+      #view-monitoring .monitor-table { font-size: 8px; }
+      #view-monitoring .monitor-table th, #view-monitoring .monitor-table td { padding: 5px; }
+      #view-monitoring .monitor-panel .actions { display: none !important; }
+    }

@@ -1,0 +1,21 @@
+.btn { display: inline-flex; min-height: 35px; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; border: 1px solid #dfe7f0; border-radius: 7px; color: #40536d; background: #fff; font-size: 10px; font-weight: 700; }
+.btn:hover { border-color: #b9cde7; background: #f8fbff; }
+.btn-primary { border-color: var(--blue); color: #fff; background: var(--blue); }
+.btn-primary:hover { border-color: #155bbb; color: #fff; background: #155bbb; }
+.btn-danger { color: var(--red); }
+.btn svg { width: 14px; height: 14px; }
+.notice { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 15px; padding: 11px 12px; border: 1px solid #dbe8f9; border-radius: 8px; color: #506b8a; background: #edf5ff; font-size: 10px; line-height: 1.5; }
+.notice svg { width: 15px; height: 15px; flex: none; color: var(--blue); }
+.notice strong { color: #244b7b; }
+.metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 13px; }
+.card, .panel { border: 1px solid var(--line); border-radius: 10px; background: var(--white); box-shadow: var(--shadow); }
+.metric { min-height: 112px; padding: 13px 14px 11px; }
+.metric-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #65758c; font-size: 10px; font-weight: 650; }
+.metric-icon { display: grid; width: 29px; height: 29px; flex: none; place-items: center; border-radius: 8px; color: var(--blue); background: var(--blue-soft); }
+.metric-icon.green { color: var(--green); background: var(--green-soft); }
+.metric-icon.orange { color: var(--orange); background: var(--orange-soft); }
+.metric-icon.red { color: var(--red); background: var(--red-soft); }
+.metric-icon svg { width: 16px; height: 16px; }
+.metric-value { margin-top: 10px; font-size: clamp(20px, 2vw, 25px); font-weight: 780; letter-spacing: -.7px; }
+.metric-unit { margin-top: 2px; color: #8c99aa; font-size: 9px; }
+.metric-foot { margin-top: 7px; color: #75849a; font-size: 9px; }

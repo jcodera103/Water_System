@@ -1,0 +1,11 @@
+.maplibregl-ctrl-attrib { font-size: 9px; }
+    .maplibregl-popup-content { max-width: 260px; padding: 11px 13px; font: 11px/1.5 Inter, "Segoe UI", Arial, sans-serif; }
+    .maplibregl-popup-content strong { color: #1d2c43; }
+    .maplibregl-ctrl-group button { width: 30px; height: 30px; }
+    .maplibregl-canvas { cursor: grab; }
+    .maplibregl-canvas:active { cursor: grabbing; }
+    @media (max-width: 1050px) and (min-width: 761px) {
+      .map-layout { grid-template-columns: minmax(0, 1fr) 220px; }
+      .barangay-panel { grid-column: 1 / -1; min-height: auto; }
+      .barangay-list { grid-template-columns: repeat(4, minmax(0, 1fr)); max-height: 135px; }
+    }
