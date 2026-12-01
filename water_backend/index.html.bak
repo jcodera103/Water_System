@@ -1,0 +1,2270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b55">
+  <title>Ginatilan Water | Supply &amp; Demand Monitor</title>
+  <style>
+    :root {
+      --navy: #102b55;
+      --navy-2: #193d70;
+      --bdlue: #2874df;
+      --blue-2: #428ce8;
+      --blue-soft: #eaf3ff;
+      --ink: #1d2c43;
+      --muted: #74839a;
+      --line: #e6ecf3;
+      --bg: #f3f6fa;
+      --white: #fff;
+      --green: #15966c;
+      --green-soft: #e8f7f0;
+      --orange: #e58b32;
+      --orange-soft: #fff4e5;
+      --red: #d94f54;
+      --red-soft: #fff0ef;
+      --shadow: 0 5px 18px rgb(22 46 79 / 5%);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--bg); font-size: 13px; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .shell { min-height: 100vh; }
+    .sidebar {
+      position: fixed; z-index: 20; inset: 0 auto 0 0; display: flex; width: 238px;
+      flex-direction: column; padding: 18px 13px 15px; color: #dce8f8; background: var(--navy);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 3px 8px 21px; }
+    .brand-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 10px; color: #fff; background: var(--blue); }
+    .brand-icon svg { width: 23px; height: 23px; }
+    .brand-title { color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .1px; line-height: 1.3; }
+    .brand-sub { margin-top: 3px; color: #a7bddc; font-size: 10px; }
+    .nav-label { padding: 7px 10px 8px; color: #8098b9; font-size: 9px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
+    .nav { display: grid; gap: 3px; }
+    .nav-btn {
+      display: flex; min-height: 39px; align-items: center; gap: 10px; padding: 0 10px;
+      border: 0; border-radius: 7px; color: #c1d0e4; background: transparent; text-align: left;
+      transition: background .15s, color .15s;
+    }
+    .nav-btn:hover { color: #fff; background: rgb(255 255 255 / 8%); }
+    .nav-btn.active { color: #fff; background: #20487f; box-shadow: inset 3px 0 #75b1ff; }
+    .nav-btn svg { width: 17px; height: 17px; flex: none; }
+    .nav-spacer { height: 15px; }
+    .side-note { display: flex; gap: 8px; margin-top: auto; padding: 13px 8px 1px; border-top: 1px solid rgb(255 255 255 / 12%); color: #b6c8df; font-size: 10px; line-height: 1.5; }
+    .side-note svg { width: 15px; height: 15px; flex: none; color: #8db9ff; }
+    .main { min-height: 100vh; margin-left: 238px; }
+    .topbar {
+      position: sticky; z-index: 10; top: 0; display: flex; min-height: 62px; align-items: center;
+      justify-content: space-between; gap: 14px; padding: 0 27px; border-bottom: 1px solid var(--line);
+      background: rgb(255 255 255 / 95%); backdrop-filter: blur(9px);
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .menu-btn { display: none; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fff; }
+    .crumb { color: #8290a4; font-size: 11px; }
+    .crumb strong { color: #31445e; font-weight: 700; }
+    .top-right { display: flex; align-items: center; gap: 12px; }
+    .demo-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #f1dfbf; border-radius: 99px; color: #8a641c; background: #fffaf0; font-size: 10px; font-weight: 700; }
+    .demo-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: #df9b27; }
+    .user-chip { display: flex; align-items: center; gap: 7px; color: #586980; font-size: 10px; font-weight: 650; }
+    .avatar { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; color: #275b9d; background: #e8f1ff; font-weight: 800; }
+    main { max-width: 1600px; margin: auto; padding: 25px 27px 38px; }
+    .view { display: none; }
+    .view.active { display: block; animation: show .16s ease-out; }
+    @keyframes show { from { opacity: .5; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+    .page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
+    h1 { margin: 0; color: #172a46; font-size: clamp(21px, 2.3vw, 27px); font-weight: 760; letter-spacing: -.6px; }
+    .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+    .head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: inline-flex; min-height: 35px; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; border: 1px solid #dfe7f0; border-radius: 7px; color: #40536d; background: #fff; font-size: 10px; font-weight: 700; }
+    .btn:hover { border-color: #b9cde7; background: #f8fbff; }
+    .btn-primary { border-color: var(--blue); color: #fff; background: var(--blue); }
+    .btn-primary:hover { border-color: #155bbb; color: #fff; background: #155bbb; }
+    .btn-danger { color: var(--red); }
+    .btn svg { width: 14px; height: 14px; }
+    .notice { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 15px; padding: 11px 12px; border: 1px solid #dbe8f9; border-radius: 8px; color: #506b8a; background: #edf5ff; font-size: 10px; line-height: 1.5; }
+    .notice svg { width: 15px; height: 15px; flex: none; color: var(--blue); }
+    .notice strong { color: #244b7b; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 13px; }
+    .card, .panel { border: 1px solid var(--line); border-radius: 10px; background: var(--white); box-shadow: var(--shadow); }
+    .metric { min-height: 112px; padding: 13px 14px 11px; }
+    .metric-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #65758c; font-size: 10px; font-weight: 650; }
+    .metric-icon { display: grid; width: 29px; height: 29px; flex: none; place-items: center; border-radius: 8px; color: var(--blue); background: var(--blue-soft); }
+    .metric-icon.green { color: var(--green); background: var(--green-soft); }
+    .metric-icon.orange { color: var(--orange); background: var(--orange-soft); }
+    .metric-icon.red { color: var(--red); background: var(--red-soft); }
+    .metric-icon svg { width: 16px; height: 16px; }
+    .metric-value { margin-top: 10px; font-size: clamp(20px, 2vw, 25px); font-weight: 780; letter-spacing: -.7px; }
+    .metric-unit { margin-top: 2px; color: #8c99aa; font-size: 9px; }
+    .metric-foot { margin-top: 7px; color: #75849a; font-size: 9px; }
+    .two-up { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .85fr); gap: 13px; margin-bottom: 13px; }
+    .panel { padding: 15px; }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 11px; margin-bottom: 12px; }
+    .panel-title { margin: 0; color: #263852; font-size: 12px; font-weight: 750; }
+    .panel-sub { margin: 4px 0 0; color: #8794a7; font-size: 9px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 11px; color: #718198; font-size: 9px; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .legend i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+    .legend i.orange { background: #ef9860; }
+    .chart-box { min-height: 180px; }
+    .chart-svg { display: block; width: 100%; height: 178px; overflow: visible; }
+    .chart-svg text { fill: #8391a4; font-family: inherit; font-size: 9px; }
+    .status-wrap { display: grid; min-height: 177px; place-items: center; text-align: center; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 99px; font-size: 9px; font-weight: 800; }
+    .badge.sufficient { color: #147251; background: var(--green-soft); }
+    .badge.low { color: #94620f; background: var(--orange-soft); }
+    .badge.shortage { color: #a53c43; background: var(--red-soft); }
+    .badge i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .status-number { margin-top: 12px; font-size: 28px; font-weight: 800; letter-spacing: -.7px; }
+    .status-caption { margin-top: 3px; color: #7f8da0; font-size: 9px; }
+    .status-explain { max-width: 245px; margin: 10px auto 0; color: #677990; font-size: 9px; line-height: 1.5; }
+    .lower-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr); gap: 13px; }
+    .mini-source { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(75px, .7fr) auto; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #eff2f6; }
+    .source-title { font-size: 10px; font-weight: 700; }
+    .source-sub { margin-top: 3px; color: #8593a6; font-size: 9px; }
+    .track { height: 5px; overflow: hidden; border-radius: 99px; background: #edf1f7; }
+    .track span { display: block; height: 100%; border-radius: inherit; background: #5294e9; }
+    .source-number { color: #4a5b72; font-size: 9px; font-weight: 700; white-space: nowrap; }
+    .quick-list { display: grid; gap: 7px; }
+    .quick-item { display: flex; align-items: center; gap: 9px; padding: 9px; border: 1px solid #edf1f6; border-radius: 8px; color: var(--ink); background: #fff; text-align: left; }
+    .quick-item:hover { border-color: #c5d7ee; background: #f9fbff; }
+    .quick-icon { display: grid; width: 28px; height: 28px; flex: none; place-items: center; border-radius: 7px; color: var(--blue); background: var(--blue-soft); }
+    .quick-icon svg { width: 15px; height: 15px; }
+    .quick-title { font-size: 10px; font-weight: 720; }
+    .quick-sub { margin-top: 2px; color: #8593a6; font-size: 9px; }
+    .table-panel { padding: 0; overflow: hidden; }
+    .table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 15px; border-bottom: 1px solid var(--line); }
+    .table-toolbar .panel-head { margin: 0; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { padding: 10px 13px; color: #8491a4; background: #f8fafc; font-size: 8px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap; }
+    td { padding: 11px 13px; border-top: 1px solid #edf1f5; color: #506177; font-size: 10px; vertical-align: middle; }
+    td strong { color: #2a3a53; font-weight: 700; }
+    .type-tag { display: inline-flex; padding: 4px 7px; border-radius: 99px; color: #35639a; background: #edf4ff; font-size: 8px; font-weight: 750; white-space: nowrap; }
+    .actions { display: flex; gap: 5px; }
+    .icon-btn { display: grid; width: 26px; height: 26px; place-items: center; border: 1px solid var(--line); border-radius: 6px; color: #718198; background: #fff; }
+    .icon-btn:hover { color: var(--blue); border-color: #bdd0ea; }
+    .icon-btn.delete:hover { color: var(--red); border-color: #efc7c7; }
+    .icon-btn svg { width: 13px; height: 13px; }
+    .empty { padding: 26px; color: #8794a7; text-align: center; }
+    .map-layout { display: grid; grid-template-columns: 178px minmax(0, 1fr) 230px; gap: 10px; }
+    .map-box { position: relative; min-height: 560px; overflow: hidden; border: 1px solid #cfdfec; border-radius: 10px; background: #dce8e7; }
+    .map-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .map-canvas { position: absolute; inset: 0; }
+    #mapCanvas { position: absolute; inset: 0; }
+    .map-status { position: absolute; z-index: 2; top: 57px; left: 12px; max-width: min(390px, calc(100% - 24px)); padding: 8px 10px; border: 1px solid #dce5ec; border-radius: 7px; color: #53647b; background: rgb(255 255 255 / 96%); font-size: 9px; line-height: 1.5; }
+    .map-status.error { color: #8a4c26; border-color: #f0d7ba; background: #fff9f0; }
+    .barangay-panel { min-height: 560px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .barangay-list { display: grid; gap: 3px; max-height: 450px; margin-top: 9px; overflow: auto; }
+    .barangay-item { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 5px; padding: 7px 6px; border: 0; border-radius: 6px; color: #44566d; background: transparent; font-size: 9px; text-align: left; }
+    .barangay-item:hover, .barangay-item.active { color: #164f93; background: #edf5ff; }
+    .barangay-item small { color: #a0a9b5; font-size: 8px; white-space: nowrap; }
+    .map-select { min-height: 29px; padding: 0 7px; border: 1px solid #d9e3eb; border-radius: 7px; color: #445871; background: #fff; font-size: 9px; }
+    .map-info .map-supply-status { margin-top: 8px; font-size: 10px; font-weight: 700; }
+    .map-destination { color: #586980; font-size: 9px; line-height: 1.55; }
+    .map-destination a { color: #2874df; font-weight: 700; text-decoration: none; }
+    .map-destination a:hover { text-decoration: underline; }
+    .map-toolbar { position: absolute; inset: 12px 12px auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .map-search { display: flex; width: min(250px, 65%); align-items: center; gap: 7px; padding: 8px 9px; border: 1px solid #dce5ec; border-radius: 7px; background: rgb(255 255 255 / 96%); }
+    .map-search svg { width: 14px; height: 14px; color: #8492a5; }
+    .map-search input { width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 10px; }
+    .map-controls { display: flex; gap: 5px; }
+    .map-controls button { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid #d9e3eb; border-radius: 7px; color: #445871; background: #fff; font-weight: 800; }
+    .map-controls .compass-arrow { width: 15px; height: 15px; fill: #d94f54; transition: transform 160ms ease; }
+    .map-legend { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 7px; min-width: 142px; padding: 10px; border: 1px solid #e3e9ee; border-radius: 8px; background: rgb(255 255 255 / 95%); }
+    .map-legend strong { margin-bottom: 2px; font-size: 9px; }
+    .map-legend label { display: flex; align-items: center; gap: 7px; color: #53647b; font-size: 9px; }
+    .map-legend input { accent-color: var(--blue); }
+    .map-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2778dc; }
+    .map-dot.reservoir { background: #e98732; }
+    .map-dot.house { border-radius: 2px; background: #344f70; }
+    .map-info { display: grid; align-content: start; gap: 11px; }
+    .map-info .panel { padding: 14px; }
+    .info-value { margin-top: 6px; color: #263953; font-size: 13px; font-weight: 750; }
+    .info-label { color: #8592a4; font-size: 9px; }
+    .map-disclaimer { margin: 0; color: #8291a3; font-size: 9px; line-height: 1.5; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #465970; font-size: 10px; font-weight: 700; }
+    .field input, .field select { width: 100%; height: 35px; padding: 0 9px; border: 1px solid #dce5ef; border-radius: 7px; outline: none; color: #263953; background: #fff; font-size: 10px; }
+    .field input:focus, .field select:focus { border-color: #74a3e6; box-shadow: 0 0 0 3px rgb(40 116 223 / 10%); }
+    .hint { color: #8794a6; font-size: 9px; line-height: 1.45; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 7px; margin-top: 14px; }
+    .scenario-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 14px; }
+    .scenario { padding: 6px 9px; border: 1px solid #dfe7f0; border-radius: 6px; color: #61738b; background: #fff; font-size: 9px; font-weight: 700; }
+    .scenario.active, .scenario:hover { border-color: #97b7e5; color: #245db0; background: #f0f6ff; }
+    .sim-result { display: flex; flex-direction: column; justify-content: center; min-height: 260px; }
+    .result-number { margin-top: 15px; font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+    .result-text { margin-top: 4px; color: #77869a; font-size: 10px; }
+    .progress { height: 8px; margin: 17px 0 7px; overflow: hidden; border-radius: 99px; background: #edf1f6; }
+    .progress span { display: block; height: 100%; border-radius: inherit; }
+    .progress-meta { display: flex; justify-content: space-between; color: #8491a4; font-size: 9px; }
+    .result-note { margin-top: 14px; padding: 10px; border-radius: 7px; color: #566a83; background: #f5f8fc; font-size: 9px; line-height: 1.55; }
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .setting-card { padding: 15px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+    .setting-card h2 { margin: 0 0 6px; font-size: 12px; }
+    .setting-card p { margin: 0 0 12px; color: #78889d; font-size: 10px; line-height: 1.55; }
+    .forecast-table td:not(:first-child), .forecast-table th:not(:first-child) { text-align: right; }
+    .report-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .report-box { padding: 13px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .report-box span { color: #7c8ba0; font-size: 9px; }
+    .report-box strong { display: block; margin-top: 6px; font-size: 17px; }
+    .report-copy { color: #566a83; font-size: 10px; line-height: 1.65; }
+    .report-copy h3 { margin: 15px 0 4px; color: #293d59; font-size: 11px; }
+    .report-copy p { margin: 6px 0; }
+    .modal-backdrop { position: fixed; z-index: 60; inset: 0; display: none; align-items: center; justify-content: center; padding: 16px; background: rgb(10 27 49 / 48%); }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(100%, 480px); max-height: 90vh; overflow-y: auto; padding: 19px; border-radius: 12px; background: #fff; box-shadow: 0 20px 60px rgb(9 30 55 / 25%); }
+    .modal-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 17px; }
+    .modal-head h2 { margin: 0; font-size: 15px; }
+    .modal-head p { margin: 4px 0 0; color: #8290a4; font-size: 10px; }
+    .close-btn { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid var(--line); border-radius: 6px; color: #718198; background: #fff; }
+    .close-btn svg { width: 14px; height: 14px; }
+    .toast { position: fixed; z-index: 80; right: 20px; bottom: 20px; max-width: min(360px, calc(100vw - 30px)); padding: 11px 14px; border: 1px solid #cce8d8; border-radius: 8px; color: #176444; background: #f0fbf4; box-shadow: var(--shadow); font-size: 10px; opacity: 0; pointer-events: none; transform: translateY(6px); transition: .2s; }
+    .toast.show { opacity: 1; transform: none; }
+    .footer-note { margin-top: 15px; color: #91a0b2; font-size: 9px; text-align: center; }
+    .scrim { display: none; }
+    @media (max-width: 1050px) {
+      .metric-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .two-up { grid-template-columns: minmax(0,1.3fr) minmax(235px,.8fr); }
+      main { padding-right: 19px; padding-left: 19px; }
+      .topbar { padding-right: 19px; padding-left: 19px; }
+    }
+    @media (max-width: 760px) {
+      .sidebar { transform: translateX(-100%); transition: transform .2s; }
+      .sidebar.open { transform: none; }
+      .scrim.open { position: fixed; z-index: 15; inset: 0; display: block; background: rgb(10 27 49 / 40%); }
+      .main { margin-left: 0; }
+      .menu-btn { display: grid; }
+      .two-up, .lower-grid, .map-layout { grid-template-columns: 1fr; }
+      .map-info { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .map-info .map-disclaimer { grid-column: 1 / -1; }
+      .status-wrap { min-height: 160px; }
+    }
+    @media (max-width: 520px) {
+      main { padding: 18px 12px 28px; }
+      .topbar { min-height: 56px; padding: 0 12px; }
+      .crumb { font-size: 9px; }
+      .demo-pill { max-width: 120px; padding: 6px 8px; font-size: 9px; }
+      .user-chip > span:not(.avatar) { display: none; }
+      .page-head { flex-direction: column; }
+      .head-actions { width: 100%; }
+      .head-actions .btn { flex: 1; }
+      .metric-grid { gap: 8px; }
+      .metric { min-height: 104px; padding: 11px; }
+      .metric-head { align-items: flex-start; font-size: 9px; }
+      .metric-value { font-size: 20px; }
+      .panel { padding: 12px; }
+      .table-toolbar { align-items: flex-start; flex-direction: column; padding: 11px; }
+      .settings-grid, .report-summary { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .map-info { grid-template-columns: 1fr; }
+      .map-info .map-disclaimer { grid-column: auto; }
+      .map-box { min-height: 375px; }
+      .barangay-panel { min-height: auto; }
+      .barangay-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 200px; }
+      th, td { padding-right: 10px; padding-left: 10px; }
+    }
+    @media print {
+      .sidebar, .topbar, .head-actions, .notice, .footer-note, .btn, .actions, .scenario-list, .map-toolbar { display: none !important; }
+      .main { margin: 0; }
+      main { padding: 0; }
+      .view { display: none !important; }
+      .view.active { display: block !important; }
+      .panel, .card { box-shadow: none; break-inside: avoid; }
+      body { background: #fff; }
+    }
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <style>
+    .maplibregl-ctrl-attrib { font-size: 9px; }
+    .maplibregl-popup-content { max-width: 260px; padding: 11px 13px; font: 11px/1.5 Inter, "Segoe UI", Arial, sans-serif; }
+    .maplibregl-popup-content strong { color: #1d2c43; }
+    .maplibregl-ctrl-group button { width: 30px; height: 30px; }
+    .maplibregl-canvas { cursor: grab; }
+    .maplibregl-canvas:active { cursor: grabbing; }
+    @media (max-width: 1050px) and (min-width: 761px) {
+      .map-layout { grid-template-columns: minmax(0, 1fr) 220px; }
+      .barangay-panel { grid-column: 1 / -1; min-height: auto; }
+      .barangay-list { grid-template-columns: repeat(4, minmax(0, 1fr)); max-height: 135px; }
+    }
+  </style>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    .monitor-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
+    .monitor-tab { min-height: 32px; padding: 0 11px; border: 1px solid #dfe7f0; border-radius: 7px; color: #536780; background: #fff; font-size: 10px; font-weight: 700; }
+    .monitor-tab.active { border-color: #9abbe7; color: #205da8; background: #eef5ff; }
+    .monitor-panel { display: none; }
+    .monitor-panel.active { display: block; }
+    .monitor-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .monitor-tools { display: flex; flex-wrap: wrap; gap: 7px; }
+    .monitor-tools input, .monitor-tools select, .monitor-inline-select { min-height: 32px; padding: 0 8px; border: 1px solid #dce5ef; border-radius: 7px; color: #40536d; background: #fff; font-size: 10px; }
+    .monitor-tools input { width: min(220px, 100%); }
+    .monitor-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    .monitor-summary { padding: 12px; border: 1px solid #e6ecf3; border-radius: 8px; background: #fff; }
+    .monitor-summary span { display: block; color: #74839a; font-size: 9px; }
+    .monitor-summary strong { display: block; margin-top: 6px; color: #263852; font-size: 17px; }
+    .monitor-summary small { color: #8794a7; font-size: 9px; }
+    .monitor-chart { min-height: 210px; padding: 7px 3px; }
+    .monitor-chart svg { display: block; width: 100%; height: auto; }
+    .monitor-chart text { fill: #74839a; font: 10px Inter, "Segoe UI", Arial, sans-serif; }
+    .monitor-chart .monitor-value { fill: #334860; font-weight: 700; }
+    .monitor-chart .monitor-bar { fill: #438ce8; }
+    .monitor-actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .monitor-note { margin: 10px 0; padding: 10px 12px; border: 1px solid #f1dfbf; border-radius: 8px; color: #76591d; background: #fffaf0; font-size: 10px; line-height: 1.5; }
+    .monitor-history { margin: 12px 0; padding: 13px; }
+    .monitor-history-row { padding: 8px 0; border-top: 1px solid #edf1f5; color: #506177; font-size: 10px; }
+    .monitor-missing { color: #9b6b16; font-size: 9px; font-weight: 700; }
+    .monitor-number { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .monitor-report-section { margin: 0 0 16px; }
+    .monitor-report-section h2 { margin: 0 0 8px; color: #263852; font-size: 12px; }
+    .monitor-modal .modal { width: min(100%, 590px); }
+    .monitor-modal .field input, .monitor-modal .field select, .monitor-modal .field textarea { height: 35px; padding: 0 9px; border: 1px solid #dce5ef; border-radius: 7px; color: #263953; background: #fff; font-size: 10px; }
+    .monitor-modal .field textarea { height: auto; min-height: 70px; padding: 8px 9px; }
+    @media (max-width: 760px) { .monitor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media print {
+      #view-monitoring .monitor-tabs, #view-monitoring .monitor-actions, #view-monitoring .monitor-toolbar .btn, #view-monitoring .monitor-toolbar .monitor-tools, #view-monitoring .monitor-inline-select { display: none !important; }
+      #view-monitoring .monitor-panel { display: block !important; margin-bottom: 16px; }
+      #view-monitoring .monitor-panel > .panel { display: block !important; box-shadow: none; break-inside: avoid; }
+      #view-monitoring .monitor-table { font-size: 8px; }
+      #view-monitoring .monitor-table th, #view-monitoring .monitor-table td { padding: 5px; }
+      #view-monitoring .monitor-panel .actions { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.8S5.8 9.7 5.8 14.2a6.2 6.2 0 0 0 12.4 0C18.2 9.7 12 2.8 12 2.8Z"/><path d="M8.8 14.7c.8 1.4 2 2.1 3.5 2.1 1.2 0 2.2-.4 3-1.3"/></svg></div>
+        <div><div class="brand-title">WATER SUPPLY &amp; DEMAND</div><div class="brand-sub">Ginatilan, Cebu · Monitor</div></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="8" rx="1.3"/><rect x="14" y="3" width="7" height="5" rx="1.3"/><rect x="14" y="11" width="7" height="10" rx="1.3"/><rect x="3" y="14" width="8" height="7" rx="1.3"/></svg>Dashboard</button>
+        <button class="nav-btn" data-view="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/><circle cx="12" cy="10" r="1.5"/></svg>System map</button>
+        <button class="nav-btn" data-view="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20h18M5 20v-6l7-10 7 10v6M9 20v-4h6v4"/></svg>Water sources</button>
+        <button class="nav-btn" data-view="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h5"/><path d="M8 2v4M16 2v4"/></svg>Data &amp; records</button>
+        <button class="nav-btn" data-view="monitoring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>Barangay monitoring</button>
+        <button class="nav-btn" data-view="simulation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V5M4 20h17M8 16l4-5 3 2 5-8"/><path d="M16 5h4v4"/></svg>Simulation</button>
+        <button class="nav-btn" data-view="forecast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 17 6-6 4 4 8-9M16 6h5v5M3 21h18"/></svg>Forecasting</button>
+        <button class="nav-btn" data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg>Reports</button>
+        <div class="nav-spacer"></div><div class="nav-label">Administration</div>
+        <button class="nav-btn" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8.6 8.6 0 0 1-1.7 1l-.3 1.8H10l-.3-1.8a8.6 8.6 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8.6 8.6 0 0 1 1.7-1L10 7.5h5.8l.3 1.8a8.6 8.6 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 2Z" transform="translate(-1 -1) scale(.96)"/></svg>Settings</button>
+      </nav>
+      <div class="side-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Demonstration workspace.<br>Sample values are not official municipal data.</span></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <div class="top-left"><button class="menu-btn" id="menuBtn" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="crumb">Municipality of Ginatilan <span aria-hidden="true">/</span> <strong id="breadcrumb">Dashboard</strong></div></div>
+        <div class="top-right"><div class="demo-pill"><i class="dot"></i><span id="dataLabel">Illustrative sample data</span></div><div class="user-chip"><span>Administrator</span><span class="avatar">AD</span></div></div>
+      </header>
+      <main>
+        <section class="view active" id="view-dashboard">
+          <div class="page-head"><div><h1>Dashboard overview</h1><p class="subtitle">A clear view of modeled water availability and community requirements.</p></div><div class="head-actions"><button class="btn" data-goto="reports">View reports</button><button class="btn btn-primary" data-goto="simulation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V5M4 20h17M8 16l4-5 3 2 5-8"/></svg>Run simulation</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Illustrative demonstration data — not verified municipal measurements.</strong> Starting values are fictional examples for exploring the system. Replace them with verified local records before making planning decisions.</div></div>
+          <div class="metric-grid" id="dashboardMetrics"></div>
+          <div class="two-up">
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply vs. daily demand</h2><p class="panel-sub">Illustrative modeled volumes by category · liters per day</p></div><div class="legend"><span><i></i>Available supply</span><span><i class="orange"></i>Demand</span></div></div><div class="chart-box" id="supplyChart"></div></section>
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply status</h2><p class="panel-sub">Based on the configured low-supply buffer</p></div></div><div class="status-wrap" id="dashboardStatus"></div></section>
+          </div>
+          <div class="lower-grid">
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Water source overview</h2><p class="panel-sub">Daily available volume by modeled source</p></div><button class="btn" data-goto="sources">Manage sources</button></div><div id="sourceOverview"></div></section>
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Quick actions</h2><p class="panel-sub">Update the assumptions behind this view</p></div></div><div class="quick-list">
+              <button class="quick-item" data-goto="sources"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 20v-6l7-10 7 10v6"/></svg></span><span><span class="quick-title">Update water sources</span><span class="quick-sub">Edit production and available volumes</span></span></button>
+              <button class="quick-item" data-goto="records"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10H3zM9 20v-8h6v8"/></svg></span><span><span class="quick-title">Update population</span><span class="quick-sub">Manage household-area records</span></span></button>
+              <button class="quick-item" data-goto="settings"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7a5 5 0 0 0-.5-1.2l.9-1.9-2.1-2.1-1.9.9a5 5 0 0 0-1.2-.5l-.7-2h-3l-.7 2a5 5 0 0 0-1.2.5l-1.9-.9-2.1 2.1.9 1.9a5 5 0 0 0-.5 1.2l-2 .7v3l2 .7a5 5 0 0 0 .5 1.2l-.9 1.9 2.1 2.1 1.9-.9a5 5 0 0 0 1.2.5l.7 2h3l.7-2a5 5 0 0 0 1.2-.5l1.9.9 2.1-2.1-.9-1.9a5 5 0 0 0 .5-1.2l2-.7Z" transform="translate(2 2) scale(.83)"/></svg></span><span><span class="quick-title">Adjust status threshold</span><span class="quick-sub">Configure the low-supply buffer</span></span></button>
+            </div></section>
+          </div>
+          <section class="panel" style="margin-top:13px">
+            <div class="panel-head"><div><h2 class="panel-title">Barangay consumption &amp; consumer records</h2><p class="panel-sub">Reference data · m³ (cb/m) · consumer counts as of September 2026</p></div><button class="btn" data-goto="monitoring">Open barangay monitoring</button></div>
+            <div class="monitor-grid" id="monitorDashboardMetrics"></div>
+            <div class="panel-head"><div><h2 class="panel-title">Consumption by period</h2><p class="panel-sub">Totals calculated from the provided barangay values · January–August 2026</p></div><select class="monitor-inline-select" id="monitorDashboardPeriod" aria-label="Barangay comparison period"></select></div>
+            <div class="monitor-chart" id="monitorDashboardChart"></div>
+            <p class="panel-sub" id="monitorDashboardRank"></p>
+            <div class="monitor-note" id="monitorDataNotice"></div>
+          </section>
+          <div class="footer-note">Estimates only. Verify local supply, population, and consumption records before operational use.</div>
+        </section>
+
+        <section class="view" id="view-map">
+          <div class="page-head"><div><h1>Ginatilan 3D water system map</h1><p class="subtitle">Explore streets, terrain, mapped boundaries, and verified water-system locations.</p></div><div class="head-actions"><button class="btn" data-goto="sources">Manage source records</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Geographic data and demonstration data are distinct.</strong> Barangay place points and available administrative boundaries use OpenStreetMap records. When no boundary is mapped, search focuses the named place point rather than drawing a boundary. The Street View marker links to the shared Google Maps panorama. Missing boundaries, unlocated water sources, and unverified attractions are not fabricated. Existing water totals remain illustrative until replaced with verified records.</div></div>
+          <div class="map-layout">
+            <aside class="barangay-panel">
+              <div class="panel-sub">BARANGAYS</div><div class="info-label" id="barangayCoverage">Waiting for mapped boundaries…</div>
+              <div class="barangay-list" id="barangayList" aria-label="Barangays"></div>
+            </aside>
+            <section class="map-box">
+              <div class="map-canvas" id="mapCanvas" role="application" aria-label="Interactive map of Ginatilan, Cebu"></div>
+              <div class="map-toolbar">
+                <label class="map-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="mapSearch" list="barangaySearchOptions" placeholder="Search places or barangays" aria-label="Search places or barangays"></label>
+                <datalist id="barangaySearchOptions"></datalist>
+                <select class="map-select" id="mapStyle" aria-label="Map style"><option value="street" selected>Street</option><option value="satellite">Satellite</option><option value="terrain">Terrain</option></select>
+                <div class="map-controls"><button aria-label="Zoom in" id="zoomIn">＋</button><button aria-label="Zoom out" id="zoomOut">−</button><button aria-label="Reset north orientation" id="compassMap"><svg class="compass-arrow" id="compassNeedle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 17 21 12 17 7 21 12 2Z"/></svg></button><button aria-label="Reset camera" id="resetMap">⌂</button><button aria-label="Toggle fullscreen" id="fullscreenMap">⛶</button><button aria-label="Switch between 2D and 3D" id="toggle3d">2D</button></div>
+              </div>
+              <div class="map-status" id="mapStatus" role="status">Loading map…</div>
+              <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="boundaries"> Barangay boundaries &amp; locations</label><label><input type="checkbox" checked data-layer="destinations"> Destinations &amp; Street View</label><label><input type="checkbox" checked data-layer="sources"> Geolocated water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="routes"> Mapped water pipes <i class="map-dot" style="background:#009cff"></i></label></div>
+            </section>
+            <aside class="map-info">
+              <div class="panel"><div class="panel-sub">SELECTED BARANGAY</div><div class="info-value" id="mapSelected">Select a mapped barangay</div><div class="info-label" id="mapSelectedType">Click a boundary or barangay name</div><div class="map-supply-status" id="mapSelectedStatus"></div><div class="map-destination" id="mapSelectedAmount"></div></div>
+              <div class="panel"><div class="panel-sub">MODEL TOTALS</div><div class="info-value" id="mapSupply">—</div><div class="info-label">Illustrative available L/day</div><div class="info-value" id="mapDemand">—</div><div class="info-label">Illustrative demand L/day</div><div class="info-value" id="mapDeficit">—</div><div class="info-label">Modeled balance L/day</div><div class="info-value" id="mapBarangayCount">0 / 14</div><div class="info-label">Mapped barangay boundaries</div><div class="info-value" id="mapShortageCount">—</div><div class="info-label">Barangay statuses with linked records</div></div>
+              <div class="panel"><div class="panel-sub">MAPPED PLACES &amp; STREET VIEW</div><div class="map-destination" id="destinationList">Loading OpenStreetMap places…</div></div>
+              <p class="map-disclaimer">Water-pipe lines show only mapped OpenStreetMap pipe geometry; no routes are inferred from water-source locations. Boundaries, places, imagery, terrain, and map tiles depend on online map data.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-sources">
+          <div class="page-head"><div><h1>Water sources</h1><p class="subtitle">Track modeled source production, available daily volume, storage, and distribution.</p></div><div class="head-actions"><button class="btn btn-primary" id="addSource">＋ Add water source</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Available supply is summed from each record's <strong>daily available</strong> value. Storage capacity is informational and is not added to daily supply; avoid double counting source production and reservoir storage.</div></div>
+          <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Source records</h2><p class="panel-sub" id="sourceCount"></p></div></div><button class="btn" id="exportSources">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Source name</th><th>Type</th><th>Daily production</th><th>Available L/day</th><th>Storage m³</th><th>Daily distribution</th><th>Location note</th><th>Coordinates</th><th>Served barangay</th><th>Actions</th></tr></thead><tbody id="sourcesTable"></tbody></table></div></section>
+        </section>
+
+        <section class="view" id="view-records">
+          <div class="page-head"><div><h1>Data &amp; records</h1><p class="subtitle">Manage household-area population and optional daily non-residential demand estimates.</p></div><div class="head-actions"><button class="btn btn-primary" id="addArea">＋ Add area record</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Area names and counts below are fictional examples, not official barangay statistics. Enter distinct records; totals are summed from this table.</div></div>
+          <div class="metric-grid" id="populationMetrics"></div>
+          <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Population by area</h2><p class="panel-sub" id="areaCount"></p></div></div><button class="btn" id="exportAreas">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Area / barangay</th><th>Households</th><th>Residents</th><th>Avg. residents / household</th><th>Actions</th></tr></thead><tbody id="areasTable"></tbody></table></div></section>
+          <section class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 class="panel-title">Non-residential demand assumptions</h2><p class="panel-sub">Enter separate daily estimates for commercial establishments and public facilities.</p></div></div><div class="form-grid"><div class="field"><label for="commercial">Commercial demand (L/day)</label><input id="commercial" type="number" min="0" max="100000000" step="100" required></div><div class="field"><label for="publicDemand">Public facilities demand (L/day)</label><input id="publicDemand" type="number" min="0" max="100000000" step="100" required></div></div><div class="form-actions"><button class="btn btn-primary" id="saveOtherDemand">Save other demand</button></div></section>
+          <section class="panel table-panel" style="margin-top:13px"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">School facilities</h2><p class="panel-sub">Reference list · names and order transcribed from the provided image</p></div></div></div><div class="table-wrap"><table><thead><tr><th>No.</th><th>School name</th></tr></thead><tbody>
+            <tr><td>1</td><td>GINATILAN INTEGRATED SCHOOL (ELEMENTARY)</td></tr>
+            <tr><td>2</td><td>GINATILAN INTEGRATED SCHOOL 2 ( ELEMENTARY)</td></tr>
+            <tr><td>3</td><td>CAÑORONG ELEMENTARY SCHOOL</td></tr>
+            <tr><td>4</td><td>GUIWANON ELEMENTARY SCHOOL</td></tr>
+            <tr><td>5</td><td>GUIWANON HIGH SCHOOL</td></tr>
+            <tr><td>6</td><td>KABATUAN ELEMENTARY SCHOOL</td></tr>
+            <tr><td>7</td><td>KABATUAN ELEMENTARY SCHOOL 2</td></tr>
+            <tr><td>8</td><td>PALANAS DAY CARE CENTER</td></tr>
+            <tr><td>9</td><td>PALANAS ELEMENTARY SCHOOL</td></tr>
+            <tr><td>10</td><td>SALAMANCA ELEMENTARY SCHOOL</td></tr>
+            <tr><td>11</td><td>SALAMANCA NATIONAL HIGH SCHOOL</td></tr>
+            <tr><td>12</td><td>ANTONIO SINGCO SENIOR HIGH SCHOOL</td></tr>
+            <tr><td>13</td><td>MANGACO INTEGRATED SCHOOL</td></tr>
+          </tbody></table></div></section>
+        </section>
+
+        <section class="view" id="view-simulation">
+          <div class="page-head"><div><h1>Supply &amp; demand simulation</h1><p class="subtitle">Explore how drought, population growth, and changing use can affect modeled service adequacy.</p></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Scenario changes are temporary; they do not overwrite the saved source or population records. Results are modeled estimates.</div></div>
+          <div class="two-up">
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Simulation setup</h2><p class="panel-sub">Choose a preset, then adjust inputs as needed</p></div></div><div class="scenario-list"><button class="scenario active" data-scenario="normal">Current baseline</button><button class="scenario" data-scenario="drought">Reduced supply</button><button class="scenario" data-scenario="growth">Population growth</button><button class="scenario" data-scenario="combined">Drought + growth</button></div><div class="form-grid">
+            <div class="field"><label for="simSupply">Available supply (L/day)</label><input id="simSupply" type="number" min="0" max="1000000000" step="1000" required></div>
+            <div class="field"><label for="simHouseholds">Households</label><input id="simHouseholds" type="number" min="0" max="10000000" step="1" required></div>
+            <div class="field"><label for="simPopulation">Population (residents)</label><input id="simPopulation" type="number" min="0" max="10000000" step="1" required></div>
+            <div class="field"><label for="simPerPerson">Consumption (L/person/day)</label><input id="simPerPerson" type="number" min="0" max="2000" step="1" required></div>
+            <div class="field"><label for="simOther">Other demand (L/day)</label><input id="simOther" type="number" min="0" max="100000000" step="100" required></div>
+          </div><p class="hint" style="margin:10px 0 0">Changing households adjusts residents using the baseline average residents per household. You can also edit population directly. Residential demand = population × average daily use; total demand includes commercial and public-facility estimates.</p></section>
+            <section class="panel sim-result"><div class="panel-head"><div><h2 class="panel-title">Simulation results</h2><p class="panel-sub">Supply coverage and demand balance</p></div></div><div id="simResult"></div></section>
+          </div>
+          <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Demand formula</h2><p class="panel-sub">Shown for transparency and review</p></div></div><div class="report-copy" id="simFormula"></div></section>
+        </section>
+
+        <section class="view" id="view-forecast">
+          <div class="page-head"><div><h1>Forecasting</h1><p class="subtitle">Estimate future water requirements from adjustable annual growth assumptions.</p></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Forecasts are estimates, not predictions of actual future conditions.</strong> This simple model applies annual assumptions to the current baseline. Real outcomes depend on local conditions and verified data.</div></div>
+          <section class="panel" style="margin-bottom:13px"><div class="panel-head"><div><h2 class="panel-title">Forecast assumptions</h2><p class="panel-sub">Applied as compounded annual rates</p></div></div><div class="form-grid"><div class="field"><label for="popGrowth">Annual population growth (%)</label><input id="popGrowth" type="number" min="-50" max="100" step="0.1" required></div><div class="field"><label for="useGrowth">Annual per-person use change (%)</label><input id="useGrowth" type="number" min="-50" max="100" step="0.1" required></div><div class="field"><label for="supplyChange">Annual supply change (%)</label><input id="supplyChange" type="number" min="-50" max="100" step="0.1" required></div></div><div class="form-actions"><button class="btn btn-primary" id="saveForecast">Update forecast</button></div></section>
+          <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Estimated requirements</h2><p class="panel-sub">Daily volumes at 1-, 5-, and 10-year horizons</p></div></div><span class="type-tag">ESTIMATE ONLY</span></div><div class="table-wrap"><table class="forecast-table"><thead><tr><th>Horizon</th><th>Estimated residents</th><th>Daily demand</th><th>Daily supply</th><th>Balance</th><th>Status</th></tr></thead><tbody id="forecastTable"></tbody></table></div></section>
+          <p class="report-copy" id="forecastSummary" style="margin-top:12px"></p>
+        </section>
+
+        <section class="view" id="view-reports">
+          <div class="page-head"><div><h1>Reports &amp; analysis</h1><p class="subtitle">Current modeled supply, demand, projected requirements, and planning notes.</p></div><div class="head-actions"><button class="btn" id="printReport">Print report</button><button class="btn btn-primary" id="downloadReport">Download report CSV</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>No observed daily, monthly, or annual consumption history is included. Period summaries are <strong>modeled estimates extrapolated from current daily assumptions</strong>, not measured records.</div></div>
+          <div id="reportBody"></div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-head"><div><h1>Settings</h1><p class="subtitle">Configure status thresholds and manage locally saved demonstration data.</p></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>This standalone demonstration saves data in this browser only. It has no login, backend, shared database, or connection to municipal systems.</div></div>
+          <div class="settings-grid">
+            <section class="setting-card"><h2>Low-supply threshold</h2><p>When supply exceeds demand, classify the status as low when supply is at or below demand multiplied by this buffer. Demand above supply is always a shortage.</p><div class="field"><label for="threshold">Buffer above demand (%)</label><input id="threshold" type="number" min="0" max="500" step="1" required><span class="hint" id="thresholdHint"></span></div><div class="form-actions"><button class="btn btn-primary" id="saveThreshold">Save threshold</button></div></section>
+            <section class="setting-card"><h2>Consumption assumptions</h2><p>Residential demand is population × daily liters per person. Other demand is added separately.</p><div class="field"><label for="perPerson">Average daily use (L/person/day)</label><input id="perPerson" type="number" min="0" max="2000" step="1" required></div><div class="form-actions"><button class="btn btn-primary" id="savePerPerson">Save consumption</button></div></section>
+            <section class="setting-card"><h2>Data backup and restore</h2><p>Download a JSON copy of current browser records or restore the original fictional values.</p><div style="display:grid;gap:8px"><button class="btn" id="backupData">Download JSON backup</button><button class="btn btn-danger" id="resetData">Restore illustrative demo data</button></div></section>
+            <section class="setting-card"><h2>Data and model definitions</h2><p><strong>Available supply</strong> = sum of source daily available volumes. <strong>Total demand</strong> = residential + commercial + public facility demand. <strong>Balance</strong> = supply − total demand.</p><p style="margin-bottom:0">Storage capacity is not included in daily flow totals. The model does not simulate treatment loss, network leakage, storage dynamics, or daily seasonality.</p></section>
+          </div>
+        </section>
+
+        <section class="view" id="view-monitoring">
+          <div class="page-head"><div><h1>Barangay water monitoring</h1><p class="subtitle">Consumption records, September 2026 consumer counts, and verified source assignments.</p></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Reference dataset kept separate from the supply-model demo.</strong> Consumption is displayed in m³ (cb/m). The 2026 figure covers January–August only. Consumer counts are as of September 2026. Blank source types, statuses, and remarks were not in the supplied reference.</div></div>
+          <div class="monitor-tabs" role="tablist" aria-label="Barangay data sections">
+            <button class="monitor-tab active" data-monitor-tab="consumption" role="tab" aria-selected="true">Consumption</button>
+            <button class="monitor-tab" data-monitor-tab="consumers" role="tab" aria-selected="false">Consumers</button>
+            <button class="monitor-tab" data-monitor-tab="assignedSources" role="tab" aria-selected="false">Assigned water sources</button>
+            <button class="monitor-tab" data-monitor-tab="monitorReports" role="tab" aria-selected="false">Reports &amp; exports</button>
+          </div>
+          <section class="monitor-panel active" data-monitor-panel="consumption">
+            <div class="monitor-grid" id="monitorPeriodMetrics"></div>
+            <section class="panel table-panel">
+              <div class="monitor-toolbar"><div><h2 class="panel-title">Water consumption by barangay</h2><p class="panel-sub" id="monitorConsumptionCount"></p></div><div class="monitor-tools"><input id="monitorConsumptionSearch" type="search" placeholder="Search barangay..." aria-label="Search consumption barangays"><select id="monitorYearFilter" aria-label="Filter consumption records by year"></select><button class="btn btn-primary" data-monitor-add="consumption">＋ Add record</button><button class="btn" data-monitor-export="consumption">Export CSV</button></div></div>
+              <div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay name</th><th class="monitor-number">2023 (cb/m)</th><th class="monitor-number">2024 (cb/m)</th><th class="monitor-number">2025 (cb/m)</th><th class="monitor-number">Jan–Aug 2026 (cb/m)</th><th class="monitor-number">Total (cb/m)</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="monitorConsumptionRows"></tbody><tfoot id="monitorConsumptionTotals"></tfoot></table></div>
+            </section>
+            <section class="panel monitor-history"><div class="panel-head"><div><h2 class="panel-title">Consumption history by barangay</h2><p class="panel-sub">Review all reported periods for one barangay</p></div><select class="monitor-inline-select" id="monitorHistorySelect" aria-label="Select barangay consumption history"></select></div><div id="monitorHistory"></div></section>
+            <section class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 class="panel-title">Compare periods</h2><p class="panel-sub">Overall consumption · m³ (cb/m)</p></div></div><div class="monitor-chart" id="monitorCompareChart"></div></section>
+          </section>
+          <section class="monitor-panel" data-monitor-panel="consumers">
+            <div class="monitor-grid" id="monitorConsumerMetrics"></div>
+            <section class="panel table-panel"><div class="monitor-toolbar"><div><h2 class="panel-title">Consumers per barangay · as of September 2026</h2><p class="panel-sub">Totals are calculated from the records shown.</p></div><div class="monitor-tools"><input id="monitorConsumerSearch" type="search" placeholder="Search barangay..." aria-label="Search consumer records"><button class="btn btn-primary" data-monitor-add="consumers">＋ Add record</button><button class="btn" data-monitor-export="consumers">Export CSV</button></div></div><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay name</th><th class="monitor-number">Number of consumers</th><th>Reference date</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="monitorConsumerRows"></tbody><tfoot id="monitorConsumerTotals"></tfoot></table></div></section>
+          </section>
+          <section class="monitor-panel" data-monitor-panel="assignedSources">
+            <section class="panel table-panel"><div class="monitor-toolbar"><div><h2 class="panel-title">Water sources assigned to each barangay</h2><p class="panel-sub" id="monitorSourceCount"></p></div><div class="monitor-tools"><input id="monitorSourceSearch" type="search" placeholder="Search source or barangay..." aria-label="Search water sources"><select id="monitorSourceFilter" aria-label="Filter sources by barangay"></select><button class="btn btn-primary" data-monitor-add="assignedSources">＋ Add source</button><button class="btn" data-monitor-export="assignedSources">Export CSV</button></div></div><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay name</th><th>Water source name</th><th>Type</th><th>Status</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="monitorSourceRows"></tbody></table></div></section>
+            <section class="panel monitor-history"><div class="panel-head"><div><h2 class="panel-title">Sources by selected barangay</h2><p class="panel-sub">Only reference-listed assignments are shown.</p></div><select class="monitor-inline-select" id="monitorSourceHistorySelect" aria-label="Select barangay sources"></select></div><div id="monitorSourceHistory"></div></section>
+          </section>
+          <section class="monitor-panel" data-monitor-panel="monitorReports">
+            <div class="page-head"><div><h2 class="panel-title">Barangay data reports</h2><p class="panel-sub">Print this page or export the records to CSV or Excel.</p></div><div class="head-actions monitor-actions"><button class="btn" id="monitorPrint">Print / Save PDF</button><button class="btn" id="monitorExportAllCsv">Export all CSV</button><button class="btn btn-primary" id="monitorExportExcel">Export Excel</button></div></div>
+            <div class="monitor-note" id="monitorReportDataNotice"></div>
+            <section class="monitor-report-section"><h2>Water consumption totals · m³ (cb/m)</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Period</th><th class="monitor-number">Total consumption</th></tr></thead><tbody id="monitorReportPeriodTotals"></tbody></table></div></section>
+            <section class="monitor-report-section"><h2>Water consumption per barangay</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay</th><th>2023 (cb/m)</th><th>2024 (cb/m)</th><th>2025 (cb/m)</th><th>Jan–Aug 2026 (cb/m)</th><th>Total (cb/m)</th><th>Remarks</th></tr></thead><tbody id="monitorReportConsumption"></tbody></table></div></section>
+            <section class="monitor-report-section"><h2>Consumers · as of September 2026</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay</th><th>Consumers</th><th>Reference date</th><th>Remarks</th></tr></thead><tbody id="monitorReportConsumers"></tbody></table></div></section>
+            <section class="monitor-report-section"><h2>Water sources assigned by barangay</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay</th><th>Water source</th><th>Type</th><th>Status</th><th>Remarks</th></tr></thead><tbody id="monitorReportSources"></tbody></table></div></section>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal"><div class="modal-head"><div><h2 id="modalTitle">Add record</h2><p id="modalSub">Enter values for this demonstration model.</p></div><button class="close-btn" id="modalClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><form id="recordForm"><div id="modalFields"></div><div class="form-actions"><button type="button" class="btn" id="modalCancel">Cancel</button><button type="submit" class="btn btn-primary" id="modalSave">Save record</button></div></form></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop monitor-modal" id="monitorModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="monitorModalTitle">
+    <div class="modal"><div class="modal-head"><div><h2 id="monitorModalTitle">Add record</h2><p id="monitorModalSub">Enter verified reference data.</p></div><button class="close-btn" id="monitorModalClose" aria-label="Close">×</button></div><form id="monitorRecordForm"><div id="monitorModalFields"></div><div class="form-actions"><button type="button" class="btn" id="monitorModalCancel">Cancel</button><button type="submit" class="btn btn-primary">Save record</button></div></form></div>
+  </div>
+  <script>
+    (() => {
+      "use strict";
+      const KEY = "ginatilan-water-demo-v1";
+      const MONITOR_KEY = "ginatilan-barangay-water-records-v1";
+      const MONITOR_PERIODS = [
+        { key: "2023", label: "2023" },
+        { key: "2024", label: "2024" },
+        { key: "2025", label: "2025" },
+        { key: "2026", label: "January–August 2026" }
+      ];
+      const MONITOR_REPORTED_TOTALS = { "2023": 460535, "2024": 758690, "2025": 698067, "2026": 525358 };
+      const monitorInitial = {
+        nextId: 1,
+        consumption: [
+          { id: "mc1", name: "Calabawan", "2023": 23250, "2024": 26984, "2025": 25509, "2026": 16529, remarks: "" },
+          { id: "mc2", name: "Cambagte", "2023": 76, "2024": 49, "2025": 107, "2026": 38, remarks: "" },
+          { id: "mc3", name: "Cañorong", "2023": 3446, "2024": 5821, "2025": 6697, "2026": 5739, remarks: "" },
+          { id: "mc4", name: "Guiwanon", "2023": 38956, "2024": 115172, "2025": 94955, "2026": 66493, remarks: "" },
+          { id: "mc5", name: "Looc", "2023": 33458, "2024": 61443, "2025": 63681, "2026": 49034, remarks: "" },
+          { id: "mc6", name: "Malatbo", "2023": 10463, "2024": 17795, "2025": 15677, "2026": 9996, remarks: "" },
+          { id: "mc7", name: "Mangaco", "2023": 12580, "2024": 9643, "2025": 13696, "2026": 5861, remarks: "" },
+          { id: "mc8", name: "Palanas", "2023": 70167, "2024": 91556, "2025": 92213, "2026": 84716, remarks: "" },
+          { id: "mc9", name: "Poblacion", "2023": 230911, "2024": 289736, "2025": 288579, "2026": 193522, remarks: "" },
+          { id: "mc10", name: "Salamanca", "2023": 1438, "2024": 2069, "2025": 46887, "2026": 1724, remarks: "" },
+          { id: "mc11", name: "San Roque", "2023": 35032, "2024": 136675, "2025": 13332, "2026": 90605, remarks: "" },
+          { id: "mc12", name: "Looc, Malabuyoc", "2023": 758, "2024": 1747, "2025": 1734, "2026": 1101, remarks: "" }
+        ],
+        consumers: [
+          { id: "mu1", name: "Calabawan", count: 87, date: "As of September 2026", remarks: "" },
+          { id: "mu2", name: "Cambagte", count: 1, date: "As of September 2026", remarks: "" },
+          { id: "mu3", name: "Cañorong", count: 39, date: "As of September 2026", remarks: "" },
+          { id: "mu4", name: "Guiwanon", count: 207, date: "As of September 2026", remarks: "" },
+          { id: "mu5", name: "Looc", count: 193, date: "As of September 2026", remarks: "" },
+          { id: "mu6", name: "Malatbo", count: 95, date: "As of September 2026", remarks: "" },
+          { id: "mu7", name: "Mangaco", count: 85, date: "As of September 2026", remarks: "" },
+          { id: "mu8", name: "Palanas", count: 378, date: "As of September 2026", remarks: "" },
+          { id: "mu9", name: "Poblacion", count: 702, date: "As of September 2026", remarks: "" },
+          { id: "mu10", name: "Salamanca", count: 26, date: "As of September 2026", remarks: "" },
+          { id: "mu11", name: "San Roque", count: 437, date: "As of September 2026", remarks: "" },
+          { id: "mu12", name: "Looc, Malabuyoc", count: 17, date: "As of September 2026", remarks: "" }
+        ],
+        assignedSources: [
+          ["Calabawan", "Inambakan Source"], ["Calabawan", "Kasaksakan Source 1"], ["Calabawan", "Kasaksakan Source 2"], ["Calabawan", "Kasaksakan Source 3"], ["Calabawan", "Kampooc Source"], ["Calabawan", "Bulo-Bulo Spring 1"], ["Calabawan", "Bulo-Bulo Spring 2"], ["Calabawan", "Bulo-Bulo Spring 3"],
+          ["Cambagte", "Huyong-Huyong Spring 1"], ["Cambagte", "Huyong-Huyong Spring 2"], ["Cambagte", "Tambakan Spring 1"], ["Cambagte", "Tambakan Spring 2"], ["Cambagte", "Tambakan Spring 3"],
+          ["Cañorong", "Upper Cantias Spring"], ["Cañorong", "Cantias Spring 2"], ["Cañorong", "Bulo-Bulo Spring"],
+          ["Guiwanon", "Tinundan Spring"], ["Looc", "Hilog Spring"],
+          ["Malatbo", "Kangalsi Spring"], ["Malatbo", "Ka-Botoy Spring"], ["Malatbo", "Kasaksakan Spring"], ["Malatbo", "Sima Spring"],
+          ["Mangaco", "Navy Spring"], ["Mangaco", "Kamongco Spring"], ["Mangaco", "Kabalingkong Spring"], ["Mangaco", "Talawagan Spring"],
+          ["Palanas", "Banahaw Spring"], ["Palanas", "Ka-Ading Spring"], ["Palanas", "Ka-Meyon Spring"], ["Palanas", "Tamba Spring"], ["Palanas", "Makupa Spring"], ["Palanas", "Ka-Ipilan Spring"], ["Palanas", "Linao Spring"],
+          ["Poblacion", "Banahaw-San Roque Spring"],
+          ["Salamanca", "Bayabas Spring"], ["Salamanca", "Bandera Spring"], ["Salamanca", "Semie 1 Spring"], ["Salamanca", "Bamboo Spring"]
+        ].map((item, index) => ({ id: `ms${index + 1}`, barangay: item[0], name: item[1], type: "", status: "", remarks: "" }))
+      };
+      const barangayNames = ["Anao", "Cagsing", "Calabawan", "Cañorong", "Cambagte", "Campisong", "Guiwanon", "Looc", "Malatbo", "Mangaco", "Poblacion", "Salamanca", "San Roque", "Palanas"];
+      const barangayLocationRecords = [
+        ["Anao", "village", 9.6045713, 123.3494431, 3674533926],
+        ["Cagsing", "village", 9.5827103, 123.3432215, 8869459959],
+        ["Calabawan", "village", 9.5674270, 123.3334039, 10125275658],
+        ["Cañorong", "village", 9.5474936, 123.3456833, 8870817963],
+        ["Cambagte", "village", 9.5810045, 123.3603072, 8869440991],
+        ["Campisong", "village", 9.6070666, 123.3341221, 8870729657],
+        ["Guiwanon", "village", 9.5884660, 123.3166789, 8870822749],
+        ["Looc", "village", 9.6036615, 123.3186873, 8870822754],
+        ["Malatbo", "village", 9.5746101, 123.3291962, 10125284550],
+        ["Mangaco", "village", 9.5606257, 123.3459842, 8870875823],
+        ["Poblacion", "quarter", 9.5709393, 123.3139456, 9641893768],
+        ["Salamanca", "village", 9.5917769, 123.3581125, 8870891165],
+        ["San Roque", "quarter", 9.5664498, 123.3120006, 8870711903],
+        ["Palanas", "village", 9.5529050, 123.3159247, 8870818033]
+      ];
+      const verifiedDestinations = [
+        { name: "Inambakan Falls", lat: 9.5685884, lon: 123.3384531, osmId: 1913636049, osmType: "node", kind: "Waterfall" },
+        { name: "Kabutongan Falls", lat: 9.6137334, lon: 123.3301924, osmId: 6780443286, osmType: "node", kind: "Waterfall" },
+        {
+          name: "Ginatilan town center · Street View",
+          lat: 9.5692142,
+          lon: 123.3176995,
+          kind: "Street View panorama",
+          streetViewUrl: "https://www.google.com/maps/@9.5692142,123.3176995,26a,75y,94.47h,77.08t/data=!3m7!1e1!3m5!1sKNmYmdmXf_rAC-10oVRdpw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D12.922028156414385%26panoid%3DKNmYmdmXf_rAC-10oVRdpw%26yaw%3D94.47213209277051!7i16384!8i8192?entry=ttu",
+          streetViewImageUrl: "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=900&h=600&pitch=12.922028156414385&panoid=KNmYmdmXf_rAC-10oVRdpw&yaw=94.47213209277051"
+        }
+      ];
+      const ginatilanCenter = [123.3176995, 9.5692142];
+      const mapDefaultView = { zoom: 13, pitch: 55, bearing: -18 };
+      let mapInstance = null;
+      let mapLoaded = false;
+      let mapFeaturesRequested = false;
+      let map3dEnabled = false;
+      let mapBoundaries = [];
+      let mapPipeFeatures = [];
+      let mapDestinations = verifiedDestinations.map(place => ({ ...place }));
+      const barangayLocations = new Map(barangayLocationRecords.map(([name, type, lat, lon, osmId]) => [
+        normalizeMapName(name),
+        { name, type, lat, lon, osmUrl: `https://www.openstreetmap.org/node/${osmId}` }
+      ]));
+      let selectedBarangay = "";
+      const initial = {
+        sample: true,
+        sources: [
+          { id: "s1", name: "Sample Spring A", type: "Spring", production: 96000, available: 84000, storage: 0, distribution: 76000, location: "Illustrative upland site" },
+          { id: "s2", name: "Sample Deep Well A", type: "Deep well", production: 72000, available: 68000, storage: 0, distribution: 61000, location: "Illustrative service area" },
+          { id: "s3", name: "Sample Reservoir A", type: "Reservoir", production: 58000, available: 54000, storage: 180, distribution: 49000, location: "Illustrative central zone" },
+          { id: "s4", name: "Sample Spring B", type: "Spring", production: 51000, available: 46000, storage: 0, distribution: 41000, location: "Illustrative upland site" },
+          { id: "s5", name: "Sample Storage Tank A", type: "Storage tank", production: 0, available: 32000, storage: 95, distribution: 29000, location: "Illustrative distribution point" }
+        ],
+        areas: [
+          { id: "a1", name: "Sample Area A", households: 275, population: 1100 },
+          { id: "a2", name: "Sample Area B", households: 240, population: 960 },
+          { id: "a3", name: "Sample Area C", households: 315, population: 1260 }
+        ],
+        perPerson: 68,
+        commercial: 10000,
+        public: 7000,
+        threshold: 10,
+        popGrowth: 1.2,
+        useGrowth: 0.4,
+        supplyChange: -0.5
+      };
+      const copy = value => JSON.parse(JSON.stringify(value));
+      const n = value => Number.isFinite(Number(value)) ? Number(value) : 0;
+      const html = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      const num = value => Math.round(n(value)).toLocaleString("en-PH");
+      const short = value => {
+        const x = n(value);
+        if (Math.abs(x) >= 1e6) return `${(x / 1e6).toFixed(1)}M`;
+        if (Math.abs(x) >= 1e4) return `${(x / 1e3).toFixed(0)}k`;
+        if (Math.abs(x) >= 1e3) return `${(x / 1e3).toFixed(1)}k`;
+        return num(x);
+      };
+      const balanceText = value => `${n(value) < 0 ? "−" : ""}${num(Math.abs(n(value)))}`;
+      const sum = (arr, key) => arr.reduce((acc, item) => acc + n(item[key]), 0);
+      let state = load();
+      let view = "dashboard";
+      let modalType = "";
+      let editId = "";
+      let toastTimer;
+      let simulationLabel = "Current baseline";
+      let lastSimulation = null;
+      let monitorData = loadMonitorData();
+      let monitorEditing = { type: "", id: "" };
+      let monitorTab = "consumption";
+
+      function load() {
+        try {
+          const saved = localStorage.getItem(KEY);
+          if (!saved) return copy(initial);
+          const data = JSON.parse(saved);
+          const sources = Array.isArray(data.sources) ? data.sources.map(source => ({
+            ...source,
+            production: source.production ?? source.supply ?? 0,
+            available: source.available ?? source.supply ?? 0,
+            storage: source.storage ?? 0,
+            distribution: source.distribution ?? 0,
+            location: source.location ?? source.notes ?? ""
+          })) : copy(initial.sources);
+          return {
+            ...copy(initial), ...data,
+            sample: data.sample ?? data.illustrative ?? initial.sample,
+            perPerson: data.perPerson ?? data.consumption ?? initial.perPerson,
+            public: data.public ?? data.publicDemand ?? initial.public,
+            sources,
+            areas: Array.isArray(data.areas) ? data.areas : copy(initial.areas)
+          };
+        } catch (error) {
+          console.error("Could not load saved demonstration data.", error);
+          return copy(initial);
+        }
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+          return true;
+        } catch (error) {
+          console.error("Could not save demonstration data.", error);
+          toast("Could not save data in browser storage.");
+          return false;
+        }
+      }
+
+      function loadMonitorData() {
+        try {
+          const saved = localStorage.getItem(MONITOR_KEY);
+          if (!saved) return copy(monitorInitial);
+          const data = JSON.parse(saved);
+          if (!data || !Array.isArray(data.consumption) || !Array.isArray(data.consumers) || !Array.isArray(data.assignedSources)) {
+            throw new Error("Saved barangay monitoring records have an invalid structure.");
+          }
+          return { ...copy(monitorInitial), ...data };
+        } catch (error) {
+          console.error("Could not load barangay monitoring records.", error);
+          setTimeout(() => toast("Saved barangay records could not be read; supplied reference records were loaded."), 0);
+          return copy(monitorInitial);
+        }
+      }
+
+      function saveMonitorData() {
+        try {
+          localStorage.setItem(MONITOR_KEY, JSON.stringify(monitorData));
+          return true;
+        } catch (error) {
+          console.error("Could not save barangay monitoring records.", error);
+          toast("Could not save barangay records in this browser.");
+          return false;
+        }
+      }
+
+      function monitorTotal(rows, key) {
+        return rows.reduce((total, row) => total + (row[key] === "" || row[key] === null || row[key] === undefined ? 0 : n(row[key])), 0);
+      }
+
+      function monitorRowTotal(row) {
+        return MONITOR_PERIODS.reduce((total, period) => total + (row[period.key] === "" || row[period.key] === null || row[period.key] === undefined ? 0 : n(row[period.key])), 0);
+      }
+
+      function monitorBarangays() {
+        return [...new Set([...monitorData.consumption.map(row => row.name), ...monitorData.consumers.map(row => row.name), ...monitorData.assignedSources.map(row => row.barangay)])];
+      }
+
+      function monitorTotalMismatch() {
+        return MONITOR_PERIODS.filter(period => monitorTotal(monitorInitial.consumption, period.key) !== MONITOR_REPORTED_TOTALS[period.key]);
+      }
+
+      function totals() {
+        const supply = sum(state.sources, "available");
+        const population = sum(state.areas, "population");
+        const households = sum(state.areas, "households");
+        const residential = population * n(state.perPerson);
+        const other = n(state.commercial) + n(state.public);
+        const demand = residential + other;
+        const balance = supply - demand;
+        const threshold = 1 + Math.max(0, n(state.threshold)) / 100;
+        const status = demand > supply ? "shortage" : supply <= demand * threshold ? "low" : "sufficient";
+        return { supply, population, households, residential, other, demand, balance, threshold, status };
+      }
+
+      function labelStatus(status) {
+        return status === "sufficient" ? "Sufficient" : status === "low" ? "Low supply" : "Shortage";
+      }
+
+      function icon(name) {
+        const paths = {
+          droplet: '<path d="M12 3S5.8 9.8 5.8 14.3a6.2 6.2 0 0 0 12.4 0C18.2 9.8 12 3 12 3Z"/><path d="M9 14.8a3 3 0 0 0 3 2.4"/>',
+          demand: '<path d="M12 3v18M17 7c0-1.7-2.2-3-5-3S7 5.3 7 7s2.2 3 5 3 5 1.3 5 3-2.2 3-5 3-5-1.3-5-3"/>',
+          balance: '<path d="M4 7h16M4 17h16M7 4 4 7l3 3M17 14l3 3-3 3"/>',
+          people: '<circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1a5.5 5.5 0 0 1 11 0v1M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 3.5 4.8v1"/>',
+          homes: '<path d="m3 10 9-7 9 7v10H3zM9 20v-8h6v8"/>'
+        };
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${paths[name]}</svg>`;
+      }
+
+      function metric(title, value, unit, foot, iconName, tone) {
+        return `<article class="card metric"><div class="metric-head"><span>${title}</span><span class="metric-icon ${tone || ""}">${icon(iconName)}</span></div><div class="metric-value">${value}</div><div class="metric-unit">${unit}</div><div class="metric-foot">${foot}</div></article>`;
+      }
+
+      function badge(status) {
+        return `<span class="badge ${status}"><i></i>${labelStatus(status)}</span>`;
+      }
+
+      function statusExplanation(t) {
+        if (t.status === "shortage") return `Modeled demand exceeds available supply by ${num(Math.abs(t.balance))} L/day. Verify inputs and consider conservation or additional verified supply.`;
+        if (t.status === "low") return `Supply is within the configured ${num(state.threshold)}% buffer above demand; small changes could create a shortfall.`;
+        return `Modeled supply is above demand outside the ${num(state.threshold)}% low-supply buffer. This is not a service guarantee.`;
+      }
+
+      function renderDashboard() {
+        const t = totals();
+        document.getElementById("dashboardMetrics").innerHTML =
+          metric("Total water supply", short(t.supply), "available liters per day", `${state.sources.length} modeled source records`, "droplet", "") +
+          metric("Total water demand", short(t.demand), "estimated liters per day", `${short(t.residential)} residential · ${short(t.other)} other`, "demand", "orange") +
+          metric("Water balance", `${t.balance < 0 ? "−" : ""}${short(Math.abs(t.balance))}`, "liters per day", t.balance < 0 ? "Estimated daily shortfall" : "Supply remaining after demand", "balance", t.balance < 0 ? "red" : "green") +
+          metric("Households & average use", num(t.households), "households · residents/day basis", `${num(t.population)} residents · ${num(state.perPerson)} L/person/day average`, "people", "");
+        const color = t.status === "shortage" ? "var(--red)" : t.status === "low" ? "var(--orange)" : "var(--green)";
+        document.getElementById("dashboardStatus").innerHTML = `<div>${badge(t.status)}<div class="status-number" style="color:${color}">${t.balance < 0 ? "−" : ""}${short(Math.abs(t.balance))}</div><div class="status-caption">L/day ${t.balance < 0 ? "estimated shortfall" : "remaining balance"}</div><p class="status-explain">${statusExplanation(t)}</p></div>`;
+        renderSupplyChart(t);
+        const max = Math.max(1, ...state.sources.map(s => n(s.available)));
+        document.getElementById("sourceOverview").innerHTML = state.sources.length ? state.sources.slice(0, 5).map(source =>
+          `<div class="mini-source"><div><div class="source-title">${html(source.name)}</div><div class="source-sub">${html(source.type)}</div></div><div class="track"><span style="width:${Math.max(1, n(source.available) / max * 100)}%"></span></div><div class="source-number">${short(source.available)} L/day</div></div>`).join("") : '<div class="empty">No source records. Add a source to get started.</div>';
+        renderMonitorDashboard();
+      }
+
+      function renderSupplyChart(t) {
+        const categories = [
+          { name: "Spring sources", value: sum(state.sources.filter(s => s.type === "Spring"), "available"), type: "supply" },
+          { name: "Deep wells", value: sum(state.sources.filter(s => s.type === "Deep well"), "available"), type: "supply" },
+          { name: "Reservoirs / tanks", value: sum(state.sources.filter(s => ["Reservoir", "Storage tank"].includes(s.type)), "available"), type: "supply" },
+          { name: "Residential demand", value: t.residential, type: "demand" },
+          { name: "Other demand", value: t.other, type: "demand" }
+        ];
+        const max = Math.max(1, ...categories.map(c => c.value));
+        const width = 620, left = 139, right = 54, span = width - left - right;
+        const rows = categories.map((item, index) => {
+          const y = 17 + index * 31, w = item.value ? Math.max(2, item.value / max * span) : 0;
+          const fill = item.type === "supply" ? "#438be3" : "#ee9860";
+          return `<text x="0" y="${y + 11}">${html(item.name)}</text><rect x="${left}" y="${y}" width="${span}" height="13" rx="4" fill="#f0f3f7"/><rect x="${left}" y="${y}" width="${w}" height="13" rx="4" fill="${fill}"/><text x="${Math.min(width - 1, left + w + 6)}" y="${y + 11}">${short(item.value)}</text>`;
+        }).join("");
+        document.getElementById("supplyChart").innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} 178" role="img" aria-label="Bar chart comparing modeled supply categories and estimated demand in liters per day">${rows}<text x="${left}" y="177">L/day · rounded for display</text></svg>`;
+      }
+
+      function renderMonitorDashboard() {
+        const periodSelect = document.getElementById("monitorDashboardPeriod");
+        const selectedPeriod = periodSelect.value || "2026";
+        const totalsByPeriod = MONITOR_PERIODS.map(period => monitorTotal(monitorData.consumption, period.key));
+        const metrics = [
+          ...MONITOR_PERIODS.map((period, index) => `<article class="card monitor-summary"><span>${html(period.label)} consumption</span><strong>${num(totalsByPeriod[index])}</strong><small>m³ (cb/m)</small></article>`),
+          `<article class="card monitor-summary"><span>Total consumers</span><strong>${num(monitorTotal(monitorData.consumers, "count"))}</strong><small>As of September 2026</small></article>`,
+          `<article class="card monitor-summary"><span>Barangays covered</span><strong>${monitorBarangays().length}</strong><small>Distinct names in reference records</small></article>`,
+          `<article class="card monitor-summary"><span>Recorded water sources</span><strong>${monitorData.assignedSources.length}</strong><small>Reference-listed assignments</small></article>`
+        ];
+        document.getElementById("monitorDashboardMetrics").innerHTML = metrics.join("");
+        periodSelect.innerHTML = MONITOR_PERIODS.map(period => `<option value="${html(period.key)}">${html(period.label)}</option>`).join("");
+        periodSelect.value = selectedPeriod;
+        const max = Math.max(1, ...totalsByPeriod);
+        const bars = totalsByPeriod.map((value, index) => {
+          const x = 70 + index * 130;
+          const height = value / max * 145;
+          return `<rect class="monitor-bar" x="${x}" y="${170 - height}" width="62" height="${height}" rx="4"/><text class="monitor-value" x="${x + 31}" y="${160 - height}" text-anchor="middle">${num(value)}</text><text x="${x + 31}" y="192" text-anchor="middle">${["2023", "2024", "2025", "Jan–Aug 2026"][index]}</text>`;
+        }).join("");
+        document.getElementById("monitorDashboardChart").innerHTML = `<svg viewBox="0 0 600 215" role="img" aria-label="Comparison of reported water consumption totals for 2023, 2024, 2025 and January to August 2026"><line x1="38" y1="170" x2="568" y2="170" stroke="#e6ecf3"/>${bars}</svg>`;
+        const rankRows = monitorData.consumption.filter(row => row[selectedPeriod] !== "" && row[selectedPeriod] !== null && row[selectedPeriod] !== undefined).slice().sort((a, b) => n(b[selectedPeriod]) - n(a[selectedPeriod]));
+        document.getElementById("monitorDashboardRank").textContent = rankRows.length
+          ? `${MONITOR_PERIODS.find(period => period.key === selectedPeriod).label}: highest ${rankRows[0].name} (${num(rankRows[0][selectedPeriod])} m³); lowest ${rankRows[rankRows.length - 1].name} (${num(rankRows[rankRows.length - 1][selectedPeriod])} m³).`
+          : "No recorded values for this period.";
+        const mismatch = monitorTotalMismatch();
+        document.getElementById("monitorDataNotice").textContent = mismatch.length
+          ? `Verification needed: the provided sheet's printed ${mismatch.map(period => `${period.label} total of ${num(MONITOR_REPORTED_TOTALS[period.key])}`).join(", ")} does not match the sum of its listed barangay values (${mismatch.map(period => `${period.label}: ${num(monitorTotal(monitorInitial.consumption, period.key))}`).join(", ")}). Totals shown above are calculated from the individual listed records; please verify the reference sheet.`
+          : "The calculated totals match the totals printed in the provided reference sheet.";
+      }
+
+      function renderMonitorModule() {
+        const periodValue = document.getElementById("monitorYearFilter").value;
+        document.getElementById("monitorYearFilter").innerHTML = `<option value="">All periods</option>${MONITOR_PERIODS.map(period => `<option value="${html(period.key)}">${html(period.label)}</option>`).join("")}`;
+        document.getElementById("monitorYearFilter").value = periodValue;
+        const selectedHistory = document.getElementById("monitorHistorySelect").value;
+        const selectedSource = document.getElementById("monitorSourceHistorySelect").value;
+        const selectedSourceFilter = document.getElementById("monitorSourceFilter").value;
+        const names = monitorBarangays();
+        const options = names.map(name => `<option value="${html(name)}">${html(name)}</option>`).join("");
+        document.getElementById("monitorHistorySelect").innerHTML = `<option value="">Select barangay</option>${options}`;
+        document.getElementById("monitorHistorySelect").value = selectedHistory;
+        document.getElementById("monitorSourceHistorySelect").innerHTML = `<option value="">Select barangay</option>${options}`;
+        document.getElementById("monitorSourceHistorySelect").value = selectedSource;
+        document.getElementById("monitorSourceFilter").innerHTML = `<option value="">All barangays</option>${options}`;
+        document.getElementById("monitorSourceFilter").value = selectedSourceFilter;
+        document.querySelectorAll("[data-monitor-tab]").forEach(button => {
+          const active = button.dataset.monitorTab === monitorTab;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll("[data-monitor-panel]").forEach(panel => panel.classList.toggle("active", panel.dataset.monitorPanel === monitorTab));
+        renderMonitorConsumption();
+        renderMonitorConsumers();
+        renderMonitorSources();
+        renderMonitorReports();
+      }
+
+      function renderMonitorConsumption() {
+        const query = document.getElementById("monitorConsumptionSearch").value.trim().toLocaleLowerCase();
+        const year = document.getElementById("monitorYearFilter").value;
+        const rows = monitorData.consumption.filter(row => {
+          const matchesQuery = !query || `${row.name} ${row.remarks || ""}`.toLocaleLowerCase().includes(query);
+          const hasPeriod = !year || (row[year] !== "" && row[year] !== null && row[year] !== undefined);
+          return matchesQuery && hasPeriod;
+        });
+        document.getElementById("monitorConsumptionCount").textContent = `${rows.length} of ${monitorData.consumption.length} barangays shown · m³ (cb/m)`;
+        document.getElementById("monitorConsumptionRows").innerHTML = rows.length ? rows.map(row => {
+          const hasMissing = MONITOR_PERIODS.some(period => row[period.key] === "" || row[period.key] === null || row[period.key] === undefined);
+          return `<tr><td><strong>${html(row.name)}</strong></td>${MONITOR_PERIODS.map(period => `<td class="monitor-number">${row[period.key] === "" || row[period.key] === null || row[period.key] === undefined ? '<span class="monitor-missing">Verify</span>' : num(row[period.key])}</td>`).join("")}<td class="monitor-number">${num(monitorRowTotal(row))}${hasMissing ? ' <span class="monitor-missing">Partial</span>' : ""}</td><td>${html(row.remarks || "—")}</td><td><div class="actions"><button class="icon-btn" data-monitor-edit="consumption" data-id="${html(row.id)}" aria-label="Edit ${html(row.name)}">✎</button><button class="icon-btn delete" data-monitor-delete="consumption" data-id="${html(row.id)}" aria-label="Delete ${html(row.name)}">×</button></div></td></tr>`;
+        }).join("") : '<tr><td class="empty" colspan="8">No matching consumption records.</td></tr>';
+        document.getElementById("monitorConsumptionTotals").innerHTML = `<tr><th>Calculated totals shown</th>${MONITOR_PERIODS.map(period => `<th class="monitor-number">${num(monitorTotal(rows, period.key))}</th>`).join("")}<th class="monitor-number">${num(rows.reduce((total, row) => total + monitorRowTotal(row), 0))}</th><th colspan="2">m³ (cb/m)</th></tr>`;
+        const name = document.getElementById("monitorHistorySelect").value;
+        const row = monitorData.consumption.find(item => item.name === name);
+        document.getElementById("monitorHistory").innerHTML = row
+          ? `<div class="monitor-history-row"><strong>${html(row.name)}</strong> · ${MONITOR_PERIODS.map(period => `${html(period.label)}: ${row[period.key] === "" || row[period.key] === null || row[period.key] === undefined ? '<span class="monitor-missing">Verify</span>' : `${num(row[period.key])} m³`}`).join(" · ")} · Total ${num(monitorRowTotal(row))} m³</div>`
+          : '<div class="empty">Select a barangay to view its consumption history.</div>';
+        renderMonitorDashboard();
+        renderMonitorComparisonChart("monitorCompareChart");
+      }
+
+      function renderMonitorConsumers() {
+        const query = document.getElementById("monitorConsumerSearch").value.trim().toLocaleLowerCase();
+        const rows = monitorData.consumers.filter(row => !query || `${row.name} ${row.remarks || ""}`.toLocaleLowerCase().includes(query));
+        document.getElementById("monitorConsumerRows").innerHTML = rows.length ? rows.map(row =>
+          `<tr><td><strong>${html(row.name)}</strong></td><td class="monitor-number">${row.count === "" || row.count === null || row.count === undefined ? '<span class="monitor-missing">Verify</span>' : num(row.count)}</td><td>${html(row.date || "—")}</td><td>${html(row.remarks || "—")}</td><td><div class="actions"><button class="icon-btn" data-monitor-edit="consumers" data-id="${html(row.id)}" aria-label="Edit ${html(row.name)}">✎</button><button class="icon-btn delete" data-monitor-delete="consumers" data-id="${html(row.id)}" aria-label="Delete ${html(row.name)}">×</button></div></td></tr>`).join("") : '<tr><td class="empty" colspan="5">No matching consumer records.</td></tr>';
+        document.getElementById("monitorConsumerTotals").innerHTML = `<tr><th>${query ? "Consumers shown" : "Total consumers"}</th><th class="monitor-number">${num(monitorTotal(rows, "count"))}</th><th colspan="3">As of September 2026</th></tr>`;
+        document.getElementById("monitorConsumerMetrics").innerHTML = `<article class="card monitor-summary"><span>Total consumers</span><strong>${num(monitorTotal(monitorData.consumers, "count"))}</strong><small>As of September 2026</small></article><article class="card monitor-summary"><span>Barangay consumer records</span><strong>${monitorData.consumers.length}</strong><small>Per-barangay records</small></article>`;
+      }
+
+      function renderMonitorSources() {
+        const query = document.getElementById("monitorSourceSearch").value.trim().toLocaleLowerCase();
+        const barangay = document.getElementById("monitorSourceFilter").value;
+        const rows = monitorData.assignedSources.filter(row =>
+          (!barangay || row.barangay === barangay) &&
+          (!query || `${row.barangay} ${row.name} ${row.type || ""} ${row.status || ""} ${row.remarks || ""}`.toLocaleLowerCase().includes(query)));
+        document.getElementById("monitorSourceCount").textContent = `${rows.length} of ${monitorData.assignedSources.length} reference-listed sources`;
+        document.getElementById("monitorSourceRows").innerHTML = rows.length ? rows.map(row =>
+          `<tr><td><strong>${html(row.barangay)}</strong></td><td>${html(row.name)}</td><td>${html(row.type || "—")}</td><td>${html(row.status || "—")}</td><td>${html(row.remarks || "—")}</td><td><div class="actions"><button class="icon-btn" data-monitor-edit="assignedSources" data-id="${html(row.id)}" aria-label="Edit ${html(row.name)}">✎</button><button class="icon-btn delete" data-monitor-delete="assignedSources" data-id="${html(row.id)}" aria-label="Delete ${html(row.name)}">×</button></div></td></tr>`).join("")
+          : `<tr><td class="empty" colspan="6">${barangay ? "No source is assigned to this barangay in the provided reference." : "No matching water source records."}</td></tr>`;
+        const selected = document.getElementById("monitorSourceHistorySelect").value;
+        const selectedRows = monitorData.assignedSources.filter(row => row.barangay === selected);
+        document.getElementById("monitorSourceHistory").innerHTML = selected
+          ? selectedRows.length ? `<div class="monitor-history-row"><strong>${html(selected)}</strong> · ${selectedRows.map(row => html(row.name)).join(", ")}</div>` : `<div class="monitor-history-row"><strong>${html(selected)}</strong>: no source assigned in the provided reference.</div>`
+          : '<div class="empty">Select a barangay to view assigned water sources.</div>';
+      }
+
+      function renderMonitorComparisonChart(targetId) {
+        const totalsByPeriod = MONITOR_PERIODS.map(period => monitorTotal(monitorData.consumption, period.key));
+        const max = Math.max(1, ...totalsByPeriod);
+        const bars = totalsByPeriod.map((value, index) => {
+          const x = 65 + index * 125;
+          const height = value / max * 138;
+          return `<rect class="monitor-bar" x="${x}" y="${158 - height}" width="58" height="${height}" rx="4"/><text class="monitor-value" x="${x + 29}" y="${148 - height}" text-anchor="middle">${num(value)}</text><text x="${x + 29}" y="180" text-anchor="middle">${["2023", "2024", "2025", "Jan–Aug 2026"][index]}</text>`;
+        }).join("");
+        document.getElementById(targetId).innerHTML = `<svg viewBox="0 0 570 200" role="img" aria-label="Water consumption comparison across four recorded periods"><line x1="35" y1="158" x2="540" y2="158" stroke="#e6ecf3"/>${bars}</svg>`;
+      }
+
+      function renderMonitorReports() {
+        const periodTotals = MONITOR_PERIODS.map(period => `<tr><td>${html(period.label)}</td><td class="monitor-number">${num(monitorTotal(monitorData.consumption, period.key))} m³ (cb/m)</td></tr>`).join("");
+        document.getElementById("monitorReportPeriodTotals").innerHTML = periodTotals;
+        document.getElementById("monitorReportConsumption").innerHTML = monitorData.consumption.map(row =>
+          `<tr><td>${html(row.name)}</td>${MONITOR_PERIODS.map(period => `<td class="monitor-number">${row[period.key] === "" || row[period.key] === null || row[period.key] === undefined ? "Verify" : num(row[period.key])}</td>`).join("")}<td class="monitor-number">${num(monitorRowTotal(row))}</td><td>${html(row.remarks || "—")}</td></tr>`).join("");
+        document.getElementById("monitorReportConsumers").innerHTML = monitorData.consumers.map(row =>
+          `<tr><td>${html(row.name)}</td><td class="monitor-number">${row.count === "" || row.count === null || row.count === undefined ? "Verify" : num(row.count)}</td><td>${html(row.date || "—")}</td><td>${html(row.remarks || "—")}</td></tr>`).join("");
+        document.getElementById("monitorReportSources").innerHTML = monitorData.assignedSources.map(row =>
+          `<tr><td>${html(row.barangay)}</td><td>${html(row.name)}</td><td>${html(row.type || "—")}</td><td>${html(row.status || "—")}</td><td>${html(row.remarks || "—")}</td></tr>`).join("");
+        const mismatch = monitorTotalMismatch();
+        document.getElementById("monitorReportDataNotice").textContent = mismatch.length
+          ? `Verification needed: the provided sheet's printed ${mismatch.map(period => `${period.label} total of ${num(MONITOR_REPORTED_TOTALS[period.key])}`).join(", ")} does not match the sum of its listed barangay values. The report totals above are recalculated from those individual records.`
+          : "Calculated totals match the totals printed in the provided reference sheet.";
+      }
+
+      function setView(name) {
+        if (!document.getElementById(`view-${name}`)) return;
+        view = name;
+        document.querySelectorAll(".view").forEach(section => section.classList.toggle("active", section.id === `view-${name}`));
+        document.querySelectorAll(".nav-btn").forEach(button => button.classList.toggle("active", button.dataset.view === name));
+        const selected = document.querySelector(`.nav-btn[data-view="${name}"]`);
+        document.getElementById("breadcrumb").textContent = selected ? selected.textContent.trim() : "Dashboard";
+        closeSidebar();
+        renderView(name);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderView(name) {
+        if (name === "dashboard") renderDashboard();
+        if (name === "monitoring") renderMonitorModule();
+        if (name === "map") renderMap();
+        if (name === "sources") renderSources();
+        if (name === "records") renderRecords();
+        if (name === "simulation") renderSimulation();
+        if (name === "forecast") renderForecast();
+        if (name === "reports") renderReports();
+        if (name === "settings") renderSettings();
+        document.getElementById("dataLabel").textContent = state.sample ? "Illustrative sample data" : "User-entered data";
+      }
+
+      function renderSources() {
+        document.getElementById("sourceCount").textContent = `${state.sources.length} record${state.sources.length === 1 ? "" : "s"} · ${num(sum(state.sources, "available"))} L/day available`;
+        document.getElementById("sourcesTable").innerHTML = state.sources.length ? state.sources.map(source =>
+          `<tr><td><strong>${html(source.name)}</strong></td><td><span class="type-tag">${html(source.type)}</span></td><td>${num(source.production)} L/day</td><td>${num(source.available)} L/day</td><td>${num(source.storage)} m³</td><td>${num(source.distribution)} L/day</td><td>${html(source.location || "—")}</td><td>${source.latitude !== "" && source.latitude !== null && source.latitude !== undefined && source.longitude !== "" && source.longitude !== null && source.longitude !== undefined ? html(`${source.latitude}, ${source.longitude}`) : "—"}</td><td>${html(source.barangay || "—")}</td><td><div class="actions"><button class="icon-btn" aria-label="Edit ${html(source.name)}" data-edit-source="${html(source.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg></button><button class="icon-btn delete" aria-label="Delete ${html(source.name)}" data-delete-source="${html(source.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></td></tr>`).join("") : '<tr><td colspan="10" class="empty">No source records. Add a source to get started.</td></tr>';
+      }
+
+      function renderRecords() {
+        const t = totals();
+        document.getElementById("populationMetrics").innerHTML =
+          metric("Total households", num(t.households), "modeled households", `${state.areas.length} area records`, "homes", "") +
+          metric("Total population", num(t.population), "estimated residents", `${t.households ? (t.population / t.households).toFixed(1) : "0.0"} average per household`, "people", "green") +
+          metric("Residential demand", short(t.residential), "estimated liters per day", `${num(t.population)} × ${num(state.perPerson)} L/person/day`, "demand", "orange") +
+          metric("Average daily consumption", `${num(state.perPerson)} L`, "per person per day", "User-configurable assumption", "droplet", "");
+        document.getElementById("areaCount").textContent = `${state.areas.length} area record${state.areas.length === 1 ? "" : "s"} · totals summed from records`;
+        document.getElementById("areasTable").innerHTML = state.areas.length ? state.areas.map(area =>
+          `<tr><td><strong>${html(area.name)}</strong></td><td>${num(area.households)}</td><td>${num(area.population)}</td><td>${area.households ? (n(area.population) / n(area.households)).toFixed(1) : "—"}</td><td><div class="actions"><button class="icon-btn" aria-label="Edit ${html(area.name)}" data-edit-area="${html(area.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg></button><button class="icon-btn delete" aria-label="Delete ${html(area.name)}" data-delete-area="${html(area.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></td></tr>`).join("") : '<tr><td colspan="5" class="empty">No area records. Add one to get started.</td></tr>';
+        document.getElementById("commercial").value = n(state.commercial);
+        document.getElementById("publicDemand").value = n(state.public);
+      }
+
+      function renderMap() {
+        renderBarangayList();
+        renderDestinationList();
+        updateMapTotals();
+        if (!mapInstance) initializeMap();
+        if (mapLoaded) {
+          mapInstance.resize();
+          refreshMapData();
+        }
+      }
+
+      function normalizeMapName(value) {
+        return String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLocaleLowerCase();
+      }
+
+      function filterMarkers(query) {
+        const text = query.trim().toLocaleLowerCase();
+        const normalizedText = normalizeMapName(text);
+        document.querySelectorAll(".barangay-item").forEach(item => {
+          item.hidden = !normalizeMapName(item.dataset.name).includes(normalizedText);
+        });
+        const matchingPlaces = mapDestinations.filter(place => place.name.toLocaleLowerCase().includes(text));
+        if (mapLoaded && mapInstance.getLayer("destination-points")) {
+          mapInstance.setFilter("destination-points", ["match", ["get", "name"], matchingPlaces.map(place => place.name), true, false]);
+        }
+        const boundary = mapBoundaries.find(feature => normalizeMapName(feature.properties.name) === normalizedText);
+        const barangay = barangayNames.find(name => normalizeMapName(name) === normalizedText);
+        if (!text) return;
+        if (boundary || barangay) {
+          selectBarangay(boundary ? boundary.properties.name : barangay, true);
+          return;
+        }
+        const place = matchingPlaces.find(item => item.name.toLocaleLowerCase() === text);
+        if (place && mapLoaded) mapInstance.flyTo({ center: [place.lon, place.lat], zoom: 15 });
+      }
+
+      function mapStyleDefinition(style) {
+        if (style === "street") return "https://tiles.openfreemap.org/styles/liberty";
+        const satellite = style === "satellite";
+        const tiles = satellite
+          ? ["https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"]
+          : ["https://a.tile.opentopomap.org/{z}/{x}/{y}.png", "https://b.tile.opentopomap.org/{z}/{x}/{y}.png", "https://c.tile.opentopomap.org/{z}/{x}/{y}.png"];
+        const sources = {
+          basemap: {
+            type: "raster",
+            tiles,
+            tileSize: 256,
+            attribution: satellite
+              ? "Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community"
+              : "Map data © OpenStreetMap contributors, SRTM | Map style © OpenTopoMap (CC-BY-SA)"
+          }
+        };
+        const layers = [{ id: "basemap", type: "raster", source: "basemap" }];
+        if (satellite) {
+          sources.openmaptiles = { type: "vector", url: "https://tiles.openfreemap.org/planet" };
+          layers.push(
+            {
+              id: "satellite-roads",
+              type: "line",
+              source: "openmaptiles",
+              "source-layer": "transportation",
+              minzoom: 10,
+              filter: ["match", ["get", "class"], ["motorway", "trunk", "primary", "secondary", "tertiary", "minor", "service", "track"], true, false],
+              layout: { "line-cap": "round", "line-join": "round" },
+              paint: {
+                "line-color": "#ffffff",
+                "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.35, 16, 1.4],
+                "line-opacity": 0.55
+              }
+            },
+            {
+              id: "satellite-road-labels",
+              type: "symbol",
+              source: "openmaptiles",
+              "source-layer": "transportation_name",
+              minzoom: 12,
+              layout: {
+                "symbol-placement": "line",
+                "text-field": ["get", "name"],
+                "text-font": ["Noto Sans Regular"],
+                "text-size": 10,
+                "text-optional": true
+              },
+              paint: { "text-color": "#ffffff", "text-halo-color": "#26323d", "text-halo-width": 1.5 }
+            },
+            {
+              id: "satellite-place-labels",
+              type: "symbol",
+              source: "openmaptiles",
+              "source-layer": "place",
+              layout: {
+                "text-field": ["get", "name"],
+                "text-font": ["Noto Sans Regular"],
+                "text-size": ["interpolate", ["linear"], ["zoom"], 8, 10, 14, 14],
+                "text-optional": true
+              },
+              paint: { "text-color": "#ffffff", "text-halo-color": "#26323d", "text-halo-width": 1.8 }
+            }
+          );
+        }
+        return {
+          version: 8,
+          glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+          sources,
+          layers
+        };
+      }
+
+      function applyMapTerrain() {
+        if (!mapInstance.getSource("terrain-dem")) mapInstance.addSource("terrain-dem", {
+          type: "raster-dem",
+          tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+          tileSize: 256,
+          maxzoom: 15,
+          encoding: "terrarium",
+          attribution: "Elevation © AWS Terrain Tiles / Mapzen / OpenStreetMap contributors"
+        });
+        mapInstance.setTerrain({ source: "terrain-dem", exaggeration: 1.25 });
+      }
+
+      function setMap3dEnabled(enabled, animate) {
+        map3dEnabled = enabled;
+        document.getElementById("toggle3d").textContent = enabled ? "2D" : "3D";
+        if (!mapInstance || !mapInstance.isStyleLoaded()) return;
+        try {
+          if (enabled) applyMapTerrain();
+          else mapInstance.setTerrain(null);
+          if (animate) mapInstance.easeTo({ pitch: enabled ? mapDefaultView.pitch : 0, duration: 450 });
+          else mapInstance.setPitch(enabled ? mapDefaultView.pitch : 0);
+        } catch (error) {
+          map3dEnabled = false;
+          document.getElementById("toggle3d").textContent = "3D";
+          mapInstance.setTerrain(null);
+          mapInstance.setPitch(0);
+          console.error("Could not change the terrain view.", error);
+          setMapStatus("3D elevation is unavailable. Satellite imagery remains available in 2D; check terrain tile access.", true);
+        }
+      }
+
+      function setMapStatus(message, error) {
+        const status = document.getElementById("mapStatus");
+        status.textContent = message;
+        status.classList.toggle("error", Boolean(error));
+      }
+
+      function samePoint(a, b) {
+        return a[0] === b[0] && a[1] === b[1];
+      }
+
+      function joinOsmRings(members, role) {
+        const remaining = members
+          .filter(member => member.type === "way" && member.role === role && Array.isArray(member.geometry) && member.geometry.length > 1)
+          .map(member => member.geometry.map(point => [point.lon, point.lat]));
+        const rings = [];
+        while (remaining.length) {
+          const ring = remaining.shift();
+          let joined = true;
+          while (!samePoint(ring[0], ring[ring.length - 1]) && joined) {
+            joined = false;
+            for (let index = 0; index < remaining.length; index += 1) {
+              const next = remaining[index];
+              if (samePoint(ring[ring.length - 1], next[0])) ring.push(...next.slice(1));
+              else if (samePoint(ring[ring.length - 1], next[next.length - 1])) ring.push(...next.slice(0, -1).reverse());
+              else if (samePoint(ring[0], next[next.length - 1])) ring.unshift(...next.slice(0, -1));
+              else if (samePoint(ring[0], next[0])) ring.unshift(...next.slice(1).reverse());
+              else continue;
+              remaining.splice(index, 1);
+              joined = true;
+              break;
+            }
+          }
+          if (ring.length >= 4 && samePoint(ring[0], ring[ring.length - 1])) rings.push(ring);
+        }
+        return rings;
+      }
+
+      function relationFeature(element) {
+        if (!element.tags?.name || !Array.isArray(element.members)) return null;
+        const outer = joinOsmRings(element.members, "outer");
+        if (!outer.length) return null;
+        const inner = joinOsmRings(element.members, "inner");
+        const polygons = outer.map(ring => [ring]);
+        for (const hole of inner) {
+          const polygon = polygons.find(candidate => {
+            const xs = candidate[0].map(point => point[0]), ys = candidate[0].map(point => point[1]);
+            return hole[0][0] >= Math.min(...xs) && hole[0][0] <= Math.max(...xs) && hole[0][1] >= Math.min(...ys) && hole[0][1] <= Math.max(...ys);
+          });
+          if (polygon) polygon.push(hole);
+        }
+        return {
+          type: "Feature",
+          id: element.id,
+          properties: { ...element.tags, osmId: element.id, featureId: `relation-${element.id}` },
+          geometry: { type: "MultiPolygon", coordinates: polygons }
+        };
+      }
+
+      function destinationFeature(element) {
+        const point = element.lat !== undefined ? element : element.center;
+        if (!element.tags?.name || !point || !Number.isFinite(point.lat) || !Number.isFinite(point.lon)) return null;
+        return {
+          name: element.tags.name,
+          lat: point.lat,
+          lon: point.lon,
+          osmId: element.id,
+          osmType: element.type,
+          kind: element.tags.waterway === "waterfall" ? "Waterfall" : "Tourist destination"
+        };
+      }
+
+      function waterPipeFeature(element) {
+        const tags = element.tags || {};
+        const isWaterPipeline = tags.man_made === "pipeline" && tags.substance === "water";
+        const isPressurisedWaterway = tags.waterway === "pressurised" && (!tags.substance || tags.substance === "water");
+        if (element.type !== "way" || (!isWaterPipeline && !isPressurisedWaterway) || !Array.isArray(element.geometry)) return null;
+        const coordinates = element.geometry
+          .filter(point => Number.isFinite(point.lon) && Number.isFinite(point.lat))
+          .map(point => [point.lon, point.lat]);
+        if (coordinates.length < 2) return null;
+        return {
+          type: "Feature",
+          properties: { name: tags.name || "Mapped water pipe", osmId: element.id },
+          geometry: { type: "LineString", coordinates }
+        };
+      }
+
+      function renderDestinationList() {
+        const list = document.getElementById("destinationList");
+        list.innerHTML = mapDestinations.map(place => {
+          const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lon}`;
+          if (place.streetViewUrl) {
+            return `<div><strong>${html(place.name)}</strong> · ${html(place.kind)}<br><a href="${html(place.streetViewUrl)}" target="_blank" rel="noopener">Open Street View</a> · <a href="${directionsUrl}" target="_blank" rel="noopener">Directions</a></div>`;
+          }
+          const sourceUrl = `https://www.openstreetmap.org/${encodeURIComponent(place.osmType || "node")}/${encodeURIComponent(place.osmId)}`;
+          return `<div><strong>${html(place.name)}</strong> · ${html(place.kind)}<br><a href="${sourceUrl}" target="_blank" rel="noopener">OSM source</a> · <a href="${directionsUrl}" target="_blank" rel="noopener">Directions</a></div>`;
+        }).join("");
+      }
+
+      function initializeMap() {
+        if (!window.maplibregl) {
+          setMapStatus("The map library could not load. Check the internet connection and reload the page.", true);
+          return;
+        }
+        map3dEnabled = true;
+        mapInstance = new maplibregl.Map({
+          container: "mapCanvas",
+          style: mapStyleDefinition(document.getElementById("mapStyle").value),
+          center: ginatilanCenter,
+          zoom: mapDefaultView.zoom,
+          pitch: mapDefaultView.pitch,
+          bearing: mapDefaultView.bearing,
+          maxZoom: 22,
+          maxPitch: 75,
+          antialias: true,
+          attributionControl: true
+        });
+        mapInstance.scrollZoom.enable();
+        mapInstance.doubleClickZoom.enable();
+        mapInstance.dragPan.enable();
+        mapInstance.touchZoomRotate.enable();
+        mapInstance.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
+        mapInstance.getCanvas().addEventListener("contextmenu", event => event.preventDefault());
+        mapInstance.on("rotate", () => {
+          document.getElementById("compassNeedle").style.transform = `rotate(${-mapInstance.getBearing()}deg)`;
+        });
+        mapInstance.on("load", () => {
+          initializeMapStyle("Interactive street map ready. Use the style selector to switch map views.");
+        });
+        mapInstance.on("style.load", () => {
+          if (!mapInstance.isStyleLoaded()) return;
+          initializeMapStyle("Map style ready. Map data is loading online.");
+        });
+        mapInstance.on("error", event => {
+          if (!mapLoaded) setMapStatus("Map tiles could not be loaded. Check your internet connection.", true);
+          else if (event?.sourceId === "basemap") setMapStatus("Map base tiles are unavailable. Check your internet connection.", true);
+          else if (event?.sourceId === "terrain-dem") setMapStatus("Elevation tiles are unavailable. The map can still be viewed in 2D; terrain is not simulated.", true);
+          if (event?.error) console.warn("Map service reported an error.", event.error);
+        });
+        mapInstance.on("click", "barangay-fills", event => {
+          const feature = event.features?.[0];
+          if (feature) selectBarangay(feature.properties.name, true);
+        });
+        mapInstance.on("click", "barangay-location-points", event => {
+          const feature = event.features?.[0];
+          if (feature) selectBarangay(feature.properties.name, true);
+        });
+        mapInstance.on("click", "destination-points", event => {
+          const feature = event.features?.[0];
+          if (!feature) return;
+          const coordinates = feature.geometry.coordinates;
+          const name = html(feature.properties.name);
+          if (feature.properties.streetViewUrl) {
+            const imageUrl = html(feature.properties.streetViewImageUrl);
+            const streetViewUrl = html(feature.properties.streetViewUrl);
+            new maplibregl.Popup({ closeButton: true, maxWidth: "320px" })
+              .setLngLat(coordinates)
+              .setHTML(`<strong>${name}</strong><br>Google Street View panorama${imageUrl ? `<a href="${streetViewUrl}" target="_blank" rel="noopener"><img src="${imageUrl}" alt="Street View panorama at Ginatilan town center" style="display:block;width:100%;height:auto;margin:8px 0;border-radius:4px"></a>` : ""}<a href="${streetViewUrl}" target="_blank" rel="noopener">Open Street View</a>`)
+              .addTo(mapInstance);
+            return;
+          }
+          const osmUrl = `https://www.openstreetmap.org/${encodeURIComponent(feature.properties.osmType)}/${encodeURIComponent(feature.properties.osmId)}`;
+          const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${coordinates[1]},${coordinates[0]}`;
+          new maplibregl.Popup({ closeButton: true, maxWidth: "260px" }).setLngLat(coordinates).setHTML(`<strong>${name}</strong><br>${html(feature.properties.kind)} · OpenStreetMap<br><a href="${osmUrl}" target="_blank" rel="noopener">View source</a> · <a href="${directionsUrl}" target="_blank" rel="noopener">Directions</a>`).addTo(mapInstance);
+        });
+        mapInstance.on("click", "water-sources", event => {
+          const feature = event.features?.[0];
+          if (!feature) return;
+          const point = feature.geometry.coordinates;
+          const properties = feature.properties;
+          new maplibregl.Popup({ closeButton: true }).setLngLat(point).setHTML(`<strong>${html(properties.name)}</strong><br>${html(properties.type)} · ${num(properties.available)} L/day available<br>${html(properties.barangay || "No served barangay assigned")}`).addTo(mapInstance);
+        });
+        mapInstance.on("mouseenter", "barangay-fills", () => { mapInstance.getCanvas().style.cursor = "pointer"; });
+        mapInstance.on("mouseleave", "barangay-fills", () => { mapInstance.getCanvas().style.cursor = "grab"; });
+        mapInstance.on("mouseenter", "barangay-location-points", () => { mapInstance.getCanvas().style.cursor = "pointer"; });
+        mapInstance.on("mouseleave", "barangay-location-points", () => { mapInstance.getCanvas().style.cursor = "grab"; });
+        let hoveredFeatureId = null;
+        mapInstance.on("mousemove", "barangay-fills", event => {
+          const feature = event.features?.[0];
+          if (!feature) return;
+          if (hoveredFeatureId !== null) mapInstance.setFeatureState({ source: "barangays", id: hoveredFeatureId }, { hover: false });
+          hoveredFeatureId = feature.properties.featureId;
+          mapInstance.setFeatureState({ source: "barangays", id: hoveredFeatureId }, { hover: true });
+        });
+        mapInstance.on("mouseleave", "barangay-fills", () => {
+          if (hoveredFeatureId !== null) mapInstance.setFeatureState({ source: "barangays", id: hoveredFeatureId }, { hover: false });
+          hoveredFeatureId = null;
+        });
+        document.getElementById("mapStyle").addEventListener("change", event => {
+          mapInstance.setStyle(mapStyleDefinition(event.target.value), { diff: false });
+        });
+        document.getElementById("zoomIn").addEventListener("click", () => mapInstance.zoomIn({ duration: 250 }));
+        document.getElementById("zoomOut").addEventListener("click", () => mapInstance.zoomOut({ duration: 250 }));
+        document.getElementById("resetMap").addEventListener("click", () => {
+          setMap3dEnabled(true, false);
+          mapInstance.easeTo({
+            center: ginatilanCenter,
+            zoom: mapDefaultView.zoom,
+            pitch: mapDefaultView.pitch,
+            bearing: mapDefaultView.bearing,
+            duration: 650
+          });
+        });
+        document.getElementById("compassMap").addEventListener("click", () => mapInstance.easeTo({ bearing: 0, duration: 450 }));
+        document.getElementById("toggle3d").addEventListener("click", event => {
+          setMap3dEnabled(!map3dEnabled, true);
+        });
+        document.getElementById("fullscreenMap").addEventListener("click", async () => {
+          const box = document.querySelector(".map-box");
+          if (!document.fullscreenElement) await box.requestFullscreen();
+          else await document.exitFullscreen();
+          mapInstance.resize();
+        });
+        document.querySelectorAll("[data-layer]").forEach(input => input.addEventListener("change", () => {
+          const layerIds = {
+            boundaries: ["barangay-fills", "barangay-borders", "barangay-labels", "barangay-location-points", "barangay-location-labels"],
+            destinations: ["destination-points", "destination-labels"],
+            sources: ["water-sources", "water-source-labels"],
+            routes: ["water-pipes-casing", "water-pipes"]
+          }[input.dataset.layer];
+          layerIds.forEach(id => {
+            if (mapInstance.getLayer(id)) mapInstance.setLayoutProperty(id, "visibility", input.checked ? "visible" : "none");
+          });
+        }));
+        document.getElementById("mapSearch").addEventListener("input", event => filterMarkers(event.target.value));
+      }
+
+      function initializeMapStyle(status) {
+        const wasMapLoaded = mapLoaded;
+        try {
+          if (map3dEnabled) applyMapTerrain();
+          else mapInstance.setPitch(0);
+          installMapLayers();
+          mapLoaded = true;
+          refreshMapData();
+          if (!mapFeaturesRequested) {
+            mapFeaturesRequested = true;
+            loadGinatilanFeatures();
+          }
+          if (selectedBarangay) selectBarangay(selectedBarangay, !wasMapLoaded);
+          setMapStatus(status);
+        } catch (error) {
+          console.error("Could not initialize or restore map layers.", error);
+          setMapStatus(`Map layer initialization failed: ${error.message}`, true);
+        }
+      }
+
+      function installMapLayers() {
+        if (!mapInstance || !mapInstance.isStyleLoaded()) return;
+        const empty = { type: "FeatureCollection", features: [] };
+        const sources = [
+          ["barangays", { type: "geojson", data: empty, promoteId: "featureId" }],
+          ["barangay-locations", { type: "geojson", data: empty }],
+          ["destinations", { type: "geojson", data: empty }],
+          ["water-sources", { type: "geojson", data: empty }],
+          ["water-pipes", { type: "geojson", data: empty }]
+        ];
+        sources.forEach(([id, source]) => { if (!mapInstance.getSource(id)) mapInstance.addSource(id, source); });
+        if (!mapInstance.getLayer("barangay-fills")) mapInstance.addLayer({
+          id: "barangay-fills", source: "barangays", type: "fill",
+          paint: {
+            "fill-color": ["case", ["boolean", ["feature-state", "selected"], false], "#2874df", ["==", ["get", "waterStatus"], "shortage"], "#d94f54", ["==", ["get", "waterStatus"], "low"], "#e6a32d", ["==", ["get", "waterStatus"], "sufficient"], "#15966c", ["boolean", ["feature-state", "hover"], false], "#54a67a", ["get", "boundaryColor"]],
+            "fill-opacity": ["case", ["boolean", ["feature-state", "selected"], false], 0.38, 0.18]
+          }
+        });
+        if (!mapInstance.getLayer("barangay-borders")) mapInstance.addLayer({
+          id: "barangay-borders", source: "barangays", type: "line",
+          paint: { "line-color": ["case", ["boolean", ["feature-state", "selected"], false], "#155bbb", "#315e80"], "line-width": ["case", ["boolean", ["feature-state", "selected"], false], 3, 1.7], "line-opacity": 0.9 }
+        });
+        if (!mapInstance.getLayer("barangay-labels")) mapInstance.addLayer({
+          id: "barangay-labels", source: "barangays", type: "symbol",
+          layout: { "text-field": ["get", "name"], "text-size": ["interpolate", ["linear"], ["zoom"], 10, 10, 14, 13], "text-font": ["Noto Sans Regular"], "text-allow-overlap": false },
+          paint: { "text-color": "#24384e", "text-halo-color": "#ffffff", "text-halo-width": 1.6 }
+        });
+        if (!mapInstance.getLayer("barangay-location-points")) mapInstance.addLayer({
+          id: "barangay-location-points", source: "barangay-locations", type: "circle",
+          paint: {
+            "circle-radius": 10,
+            "circle-color": ["case", ["boolean", ["get", "selected"], false], "#d94f54", "#2874df"],
+            "circle-stroke-color": "#fff",
+            "circle-stroke-width": 3
+          }
+        });
+        if (!mapInstance.getLayer("barangay-location-labels")) mapInstance.addLayer({
+          id: "barangay-location-labels", source: "barangay-locations", type: "symbol",
+          layout: { "text-field": ["get", "name"], "text-size": 12, "text-font": ["Noto Sans Regular"], "text-offset": [0, 1.4], "text-anchor": "top", "text-allow-overlap": true },
+          paint: { "text-color": "#a8323c", "text-halo-color": "#fff", "text-halo-width": 2 }
+        });
+        if (!mapInstance.getLayer("destination-points")) mapInstance.addLayer({
+          id: "destination-points", source: "destinations", type: "circle",
+          paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 5, 15, 8], "circle-color": ["case", ["==", ["get", "kind"], "Street View panorama"], "#e98732", "#8f57d7"], "circle-stroke-color": "#fff", "circle-stroke-width": 2 }
+        });
+        if (!mapInstance.getLayer("destination-labels")) mapInstance.addLayer({
+          id: "destination-labels", source: "destinations", type: "symbol",
+          layout: { "text-field": ["get", "name"], "text-size": 10, "text-font": ["Noto Sans Regular"], "text-offset": [0, 1.3], "text-anchor": "top", "text-optional": true },
+          paint: { "text-color": ["case", ["==", ["get", "kind"], "Street View panorama"], "#8a4c26", "#613a9c"], "text-halo-color": "#fff", "text-halo-width": 1.5 }
+        });
+        if (!mapInstance.getLayer("water-sources")) mapInstance.addLayer({
+          id: "water-sources", source: "water-sources", type: "circle",
+          paint: { "circle-radius": 7, "circle-color": ["case", ["==", ["get", "type"], "Storage tank"], "#e98732", ["==", ["get", "type"], "Reservoir"], "#e98732", "#2778dc"], "circle-stroke-color": "#fff", "circle-stroke-width": 2 }
+        });
+        if (!mapInstance.getLayer("water-source-labels")) mapInstance.addLayer({
+          id: "water-source-labels", source: "water-sources", type: "symbol",
+          layout: { "text-field": ["get", "name"], "text-size": 10, "text-font": ["Noto Sans Regular"], "text-offset": [0, 1.3], "text-anchor": "top", "text-optional": true },
+          paint: { "text-color": "#164f93", "text-halo-color": "#fff", "text-halo-width": 1.5 }
+        });
+        if (!mapInstance.getLayer("water-pipes-casing")) mapInstance.addLayer({
+          id: "water-pipes-casing", source: "water-pipes", type: "line",
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: {
+            "line-color": "#082d50",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 8, 7, 13, 9, 18, 14, 22, 18],
+            "line-opacity": 0.95
+          }
+        });
+        if (!mapInstance.getLayer("water-pipes")) mapInstance.addLayer({
+          id: "water-pipes", source: "water-pipes", type: "line",
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: {
+            "line-color": "#009cff",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 8, 3.5, 13, 5.5, 18, 9, 22, 12],
+            "line-opacity": 1
+          }
+        });
+        const buildingSource = mapInstance.getSource("openmaptiles") ? "openmaptiles" : null;
+        if (buildingSource && !mapInstance.getLayer("buildings-3d")) {
+          const before = mapInstance.getStyle().layers.find(layer => layer.type === "symbol" && layer.layout?.["text-field"]);
+          try {
+            mapInstance.addLayer({
+              id: "buildings-3d",
+              source: buildingSource,
+              "source-layer": "building",
+              type: "fill-extrusion",
+              minzoom: 14,
+              filter: ["any", ["has", "render_height"], ["has", "height"]],
+              paint: {
+                "fill-extrusion-color": "#aebac7",
+                "fill-extrusion-height": ["to-number", ["coalesce", ["get", "render_height"], ["get", "height"]], 0],
+                "fill-extrusion-base": ["to-number", ["coalesce", ["get", "render_min_height"], ["get", "min_height"]], 0],
+                "fill-extrusion-opacity": 0.72
+              }
+            }, before?.id);
+          } catch (error) { console.warn("3D building layer is unavailable in this street style.", error); }
+        }
+        document.querySelectorAll("[data-layer]").forEach(input => {
+          const layerIds = {
+            boundaries: ["barangay-fills", "barangay-borders", "barangay-labels", "barangay-location-points", "barangay-location-labels"],
+            destinations: ["destination-points", "destination-labels"],
+            sources: ["water-sources", "water-source-labels"],
+            routes: ["water-pipes-casing", "water-pipes"]
+          }[input.dataset.layer];
+          layerIds.forEach(id => {
+            if (mapInstance.getLayer(id)) mapInstance.setLayoutProperty(id, "visibility", input.checked ? "visible" : "none");
+          });
+        });
+      }
+
+      async function loadGinatilanFeatures() {
+        const query = '[out:json][timeout:12];rel(17513386);map_to_area->.municipality;(relation["boundary"="administrative"]["admin_level"="8"](area.municipality);nwr["name"~"Inambakan Falls|Dao Falls|Kabutongan Falls|Palanas.*Beach|Stairway to Heaven|Salamanca Campsite|Bamboo Beachhouse",i](area.municipality);way["man_made"="pipeline"]["substance"="water"](area.municipality);way["waterway"="pressurised"](area.municipality););out geom center;';
+        const endpoints = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+        let responseData = null;
+        for (const endpoint of endpoints) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 15000);
+          try {
+            const response = await fetch(`${endpoint}?data=${encodeURIComponent(query)}`, { signal: controller.signal });
+            if (!response.ok) throw new Error(`OpenStreetMap query returned HTTP ${response.status}.`);
+            responseData = await response.json();
+            break;
+          } catch (error) {
+            console.warn(`Could not load mapped Ginatilan boundaries from ${endpoint}.`, error);
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+        if (!responseData) {
+          renderBarangayList();
+          document.getElementById("barangayCoverage").textContent = "Boundary service unavailable; no boundary coordinates are fabricated.";
+          setMapStatus("OpenStreetMap boundary service is unavailable. The base map remains usable; boundaries are not guessed.", true);
+          return;
+        }
+        const elements = Array.isArray(responseData.elements) ? responseData.elements : [];
+        mapBoundaries = elements
+          .filter(element => element.type === "relation" && element.tags?.admin_level === "8")
+          .map(relationFeature)
+          .filter(Boolean);
+        mapPipeFeatures = elements.map(waterPipeFeature).filter(Boolean);
+        const mappedPlaces = elements.map(destinationFeature).filter(Boolean);
+        for (const place of mappedPlaces) {
+          if (!mapDestinations.some(existing => existing.name.toLocaleLowerCase() === place.name.toLocaleLowerCase())) mapDestinations.push(place);
+        }
+        mapDestinations.sort((a, b) => a.name.localeCompare(b.name));
+        renderDestinationList();
+        renderBarangayList();
+        refreshMapData();
+        const count = mapBoundaries.length;
+        document.getElementById("barangayCoverage").textContent = `${count} mapped boundary${count === 1 ? "" : "ies"} found in OpenStreetMap`;
+        updateMapTotals();
+        const streetViewCount = mapDestinations.filter(place => place.streetViewUrl).length;
+        const destinationCount = mapDestinations.length - streetViewCount;
+        const pipeCount = mapPipeFeatures.length;
+        setMapStatus(count
+          ? `${count} mapped barangay boundaries, ${pipeCount} mapped water pipe segment${pipeCount === 1 ? "" : "s"}, ${destinationCount} destination coordinates, and ${streetViewCount} Street View panorama${streetViewCount === 1 ? "" : "s"} available.`
+          : `No barangay polygons are mapped here in OpenStreetMap. ${pipeCount} mapped water pipe segment${pipeCount === 1 ? "" : "s"} and ${destinationCount} destination coordinates are available; no boundary shapes or pipe routes are fabricated.`,
+          count === 0);
+        if (selectedBarangay) selectBarangay(selectedBarangay, true);
+      }
+
+      function featureCenter(feature) {
+        const polygons = feature.geometry.type === "Polygon" ? [feature.geometry.coordinates] : feature.geometry.coordinates;
+        let areaTotal = 0, xTotal = 0, yTotal = 0;
+        for (const polygon of polygons) {
+          const ring = polygon[0];
+          let twiceArea = 0, x = 0, y = 0;
+          for (let index = 0; index < ring.length - 1; index += 1) {
+            const cross = ring[index][0] * ring[index + 1][1] - ring[index + 1][0] * ring[index][1];
+            twiceArea += cross;
+            x += (ring[index][0] + ring[index + 1][0]) * cross;
+            y += (ring[index][1] + ring[index + 1][1]) * cross;
+          }
+          if (Math.abs(twiceArea) > 1e-12) {
+            const area = Math.abs(twiceArea / 2);
+            areaTotal += area;
+            xTotal += x / (3 * twiceArea) * area;
+            yTotal += y / (3 * twiceArea) * area;
+          }
+        }
+        if (areaTotal) return [xTotal / areaTotal, yTotal / areaTotal];
+        const points = polygons.flat(2);
+        return points.length ? [points.reduce((total, point) => total + point[0], 0) / points.length, points.reduce((total, point) => total + point[1], 0) / points.length] : null;
+      }
+
+      function waterStatusFor(name) {
+        const area = state.areas.find(item => item.name.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
+        const assigned = state.sources.filter(source => source.barangay?.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
+        if (!area || !assigned.length) return "";
+        const demand = n(area.population) * n(state.perPerson);
+        const supply = sum(assigned, "available");
+        return demand > supply ? "shortage" : supply <= demand * (1 + n(state.threshold) / 100) ? "low" : "sufficient";
+      }
+
+      function refreshMapData() {
+        if (!mapLoaded || !mapInstance.getSource("barangays")) return;
+        const boundaryColors = ["#9ab8d2", "#9ac5ae", "#d4b28b", "#9ba6d1", "#c5a0be", "#8fbfc1", "#d5a39a", "#a9bd83", "#d6c07e", "#8eaac2", "#b3a5d0", "#95b899", "#d1a888", "#91b8cb"];
+        const boundaries = mapBoundaries.map((feature, index) => ({
+          ...feature,
+          properties: { ...feature.properties, featureId: `barangay-${index}`, boundaryColor: boundaryColors[index % boundaryColors.length], waterStatus: waterStatusFor(feature.properties.name) }
+        }));
+        const destinations = mapDestinations.map(place => ({
+          type: "Feature",
+          properties: {
+            name: place.name,
+            kind: place.kind,
+            osmId: place.osmId,
+            osmType: place.osmType || "node",
+            streetViewUrl: place.streetViewUrl || "",
+            streetViewImageUrl: place.streetViewImageUrl || ""
+          },
+          geometry: { type: "Point", coordinates: [place.lon, place.lat] }
+        }));
+        const selectedLocation = barangayLocations.get(normalizeMapName(selectedBarangay));
+        const hasBoundary = mapBoundaries.some(feature => normalizeMapName(feature.properties.name) === normalizeMapName(selectedBarangay));
+        const locationFeatures = selectedLocation && !hasBoundary ? [{
+          type: "Feature",
+          properties: { name: selectedLocation.name, selected: true },
+          geometry: { type: "Point", coordinates: [selectedLocation.lon, selectedLocation.lat] }
+        }] : [];
+        const hasCoordinates = source => source.latitude !== "" && source.latitude !== null && source.latitude !== undefined &&
+          source.longitude !== "" && source.longitude !== null && source.longitude !== undefined &&
+          Number.isFinite(Number(source.latitude)) && Number.isFinite(Number(source.longitude));
+        const sources = state.sources.filter(hasCoordinates).map(source => ({
+          type: "Feature",
+          properties: { id: source.id, name: source.name, type: source.type, available: n(source.available), barangay: source.barangay || "" },
+          geometry: { type: "Point", coordinates: [Number(source.longitude), Number(source.latitude)] }
+        }));
+        mapInstance.getSource("barangays").setData({ type: "FeatureCollection", features: boundaries });
+        mapInstance.getSource("barangay-locations").setData({ type: "FeatureCollection", features: locationFeatures });
+        mapInstance.getSource("destinations").setData({ type: "FeatureCollection", features: destinations });
+        mapInstance.getSource("water-sources").setData({ type: "FeatureCollection", features: sources });
+        mapInstance.getSource("water-pipes").setData({ type: "FeatureCollection", features: mapPipeFeatures });
+        if (selectedBarangay) selectBarangay(selectedBarangay, false);
+      }
+
+      function renderBarangayList() {
+        const list = document.getElementById("barangayList");
+        const names = [...new Set([...barangayNames, ...mapBoundaries.map(feature => feature.properties.name)])].sort((a, b) => a.localeCompare(b));
+        document.getElementById("barangaySearchOptions").innerHTML = names.map(name => `<option value="${html(name)}"></option>`).join("");
+        list.innerHTML = names.map(name => {
+          const mapped = mapBoundaries.some(feature => normalizeMapName(feature.properties.name) === normalizeMapName(name));
+          const located = barangayLocations.has(normalizeMapName(name));
+          const status = mapped ? "Boundary" : located ? "Located" : "Searchable";
+          return `<button class="barangay-item${normalizeMapName(selectedBarangay) === normalizeMapName(name) ? " active" : ""}" type="button" data-name="${html(name)}"><span>${html(name)}</span><small>${status}</small></button>`;
+        }).join("");
+        list.querySelectorAll(".barangay-item").forEach(button => button.addEventListener("click", () => selectBarangay(button.dataset.name, true)));
+      }
+
+      function updateMapTotals() {
+        const totalsNow = lastSimulation || totals();
+        document.getElementById("mapSupply").textContent = `${num(totalsNow.supply)} L/day`;
+        document.getElementById("mapDemand").textContent = `${num(totalsNow.demand)} L/day`;
+        document.getElementById("mapDeficit").textContent = `${balanceText(totalsNow.balance)} L/day`;
+        document.getElementById("mapBarangayCount").textContent = `${mapBoundaries.length} / ${barangayNames.length}`;
+        const statuses = mapBoundaries.map(feature => waterStatusFor(feature.properties.name)).filter(Boolean);
+        document.getElementById("mapShortageCount").textContent = `${statuses.filter(status => status === "sufficient").length} sufficient · ${statuses.filter(status => status === "low").length} warning · ${statuses.filter(status => status === "shortage").length} shortage`;
+      }
+
+      function featureBounds(feature) {
+        const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+        const visit = coordinates => {
+          if (!Array.isArray(coordinates)) return;
+          if (typeof coordinates[0] === "number" && typeof coordinates[1] === "number") {
+            bounds[0] = Math.min(bounds[0], coordinates[0]);
+            bounds[1] = Math.min(bounds[1], coordinates[1]);
+            bounds[2] = Math.max(bounds[2], coordinates[0]);
+            bounds[3] = Math.max(bounds[3], coordinates[1]);
+            return;
+          }
+          coordinates.forEach(visit);
+        };
+        visit(feature.geometry?.coordinates);
+        return Number.isFinite(bounds[0]) ? [[bounds[0], bounds[1]], [bounds[2], bounds[3]]] : null;
+      }
+
+      function flyToBarangay(feature, location) {
+        if (!mapInstance) return;
+        const camera = { duration: 900, bearing: mapInstance.getBearing(), pitch: mapInstance.getPitch() };
+        if (feature) {
+          const bounds = featureBounds(feature);
+          if (bounds) {
+            mapInstance.fitBounds(bounds, { ...camera, padding: 55, maxZoom: 15.5 });
+            return;
+          }
+          const center = featureCenter(feature);
+          if (center) mapInstance.flyTo({ ...camera, center, zoom: Math.max(mapInstance.getZoom(), 14) });
+          return;
+        }
+        if (location) {
+          mapInstance.flyTo({ ...camera, center: [location.lon, location.lat], zoom: Math.max(mapInstance.getZoom(), 15) });
+        }
+      }
+
+      function selectBarangay(name, flyTo) {
+        selectedBarangay = name;
+        if (flyTo) document.getElementById("mapSearch").value = name;
+        renderBarangayList();
+        const feature = mapBoundaries.find(item => normalizeMapName(item.properties.name) === normalizeMapName(name));
+        const location = barangayLocations.get(normalizeMapName(name));
+        document.getElementById("mapSelected").textContent = name;
+        document.getElementById("mapSelectedType").textContent = feature
+          ? "OpenStreetMap administrative boundary"
+          : location ? `OpenStreetMap ${location.type} place point · no boundary mapped`
+            : "No verified OpenStreetMap location is available";
+        const area = state.areas.find(item => item.name.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
+        const assigned = state.sources.filter(source => source.barangay?.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
+        const demand = area ? n(area.population) * n(state.perPerson) : null;
+        const supply = assigned.length ? sum(assigned, "available") : null;
+        const status = demand !== null && supply !== null
+          ? demand > supply ? "shortage" : supply <= demand * (1 + n(state.threshold) / 100) ? "low" : "sufficient"
+          : "";
+        const statusLabel = status === "shortage" ? "Critical modeled shortage" : status === "low" ? "Modeled warning" : status === "sufficient" ? "Modeled sufficient supply" : "Insufficient barangay-level records";
+        const statusNode = document.getElementById("mapSelectedStatus");
+        statusNode.textContent = statusLabel;
+        statusNode.style.color = status === "shortage" ? "var(--red)" : status === "low" ? "var(--orange)" : status === "sufficient" ? "var(--green)" : "var(--muted)";
+        const locationDetails = location
+          && !feature ? `<br>OpenStreetMap ${html(location.type)} point: ${location.lat.toFixed(6)}, ${location.lon.toFixed(6)} · <a href="${html(location.osmUrl)}" target="_blank" rel="noopener">Source</a>`
+          : feature ? "" : "<br>Boundary polygon is not available in OpenStreetMap.";
+        document.getElementById("mapSelectedAmount").innerHTML = `${area ? `${num(area.households)} households · ${num(area.population)} residents<br>Estimated residential demand: ${num(demand)} L/day` : "No matching population record"}<br>${supply !== null ? `Assigned source supply: ${num(supply)} L/day` : "No source supply allocated"}${locationDetails}<br><span class="hint">Commercial and public demand are not allocated by barangay.</span>`;
+        if (mapLoaded) {
+          mapBoundaries.forEach(item => {
+            if (mapInstance.getSource("barangays") && mapInstance.getSource("barangays").type === "geojson") {
+              mapInstance.setFeatureState({ source: "barangays", id: `barangay-${mapBoundaries.indexOf(item)}` }, { selected: normalizeMapName(item.properties.name) === normalizeMapName(name) });
+            }
+          });
+          const locationFeatures = location && !feature ? [{
+            type: "Feature",
+            properties: { name, selected: true },
+            geometry: { type: "Point", coordinates: [location.lon, location.lat] }
+          }] : [];
+          mapInstance.getSource("barangay-locations").setData({ type: "FeatureCollection", features: locationFeatures });
+        }
+        if (flyTo) {
+          if (feature) flyToBarangay(feature, null);
+          else if (location) flyToBarangay(null, location);
+        }
+        if (mapLoaded && flyTo && feature) setMapStatus(`${name} administrative boundary selected from OpenStreetMap.`);
+        else if (mapLoaded && flyTo && location) setMapStatus(`${name} OpenStreetMap ${location.type} point selected. No administrative boundary is mapped.`);
+      }
+
+
+      function renderSimulation() {
+        const t = totals();
+        simulationLabel = "Current baseline";
+        document.getElementById("simSupply").value = t.supply;
+        document.getElementById("simHouseholds").value = t.households;
+        document.getElementById("simPopulation").value = t.population;
+        document.getElementById("simPerPerson").value = state.perPerson;
+        document.getElementById("simOther").value = t.other;
+        document.querySelectorAll(".scenario").forEach(button => button.classList.toggle("active", button.dataset.scenario === "normal"));
+        updateSimulation();
+      }
+
+      function updateSimulation() {
+        const ids = ["simSupply", "simHouseholds", "simPopulation", "simPerPerson", "simOther"];
+        const vals = ids.map(id => {
+          const input = document.getElementById(id);
+          const value = Number(input.value);
+          if (input.value.trim() === "" || !Number.isFinite(value) || value < Number(input.min) || value > Number(input.max) || (["simPopulation", "simHouseholds"].includes(id) && !Number.isInteger(value))) return null;
+          return value;
+        });
+        if (vals.some(value => value === null)) {
+          lastSimulation = null;
+          document.getElementById("simResult").innerHTML = '<div class="result-note" role="alert">Enter valid non-negative values within each field’s stated limits. Household and population values must be whole numbers.</div>';
+          document.getElementById("simFormula").textContent = "Correct the simulation inputs to display the demand calculation.";
+          return;
+        }
+        const [supply, households, population, perPerson, other] = vals;
+        const residential = population * perPerson, demand = residential + other, balance = supply - demand;
+        const status = demand > supply ? "shortage" : supply <= demand * totals().threshold ? "low" : "sufficient";
+        const coverage = demand > 0 ? supply / demand * 100 : supply > 0 ? 100 : 0;
+        lastSimulation = { label: simulationLabel, supply, households, population, perPerson, other, residential, demand, balance, status, coverage };
+        const color = status === "shortage" ? "var(--red)" : status === "low" ? "var(--orange)" : "var(--green)";
+        document.getElementById("simResult").innerHTML = `${badge(status)}<div class="result-number" style="color:${color}">${balanceText(balance)}</div><div class="result-text">L/day ${balance < 0 ? "estimated shortfall" : "estimated remaining supply"}</div><div class="progress"><span style="width:${Math.min(100, Math.max(0, coverage))}%;background:${color}"></span></div><div class="progress-meta"><span>Supply coverage</span><strong>${coverage.toFixed(1)}%</strong></div><div class="result-note"><strong>Scenario population:</strong> ${num(households)} households · ${num(population)} residents.<br><strong>Demand:</strong> ${num(demand)} L/day (${num(residential)} residential + ${num(other)} other). ${status === "shortage" ? `This scenario requires ${num(Math.abs(balance))} additional L/day to meet modeled demand.` : status === "low" ? "Supply is within the configured low-supply buffer." : "Modeled supply exceeds demand outside the low-supply buffer."}</div>`;
+        document.getElementById("simFormula").innerHTML = `<p>Residential demand = ${num(population)} residents × ${num(perPerson)} L/person/day = <strong>${num(residential)} L/day</strong>.</p><p>Total demand = ${num(residential)} residential + ${num(other)} other = <strong>${num(demand)} L/day</strong>. Balance = ${num(supply)} supply − ${num(demand)} demand = <strong>${balanceText(balance)} L/day</strong>.</p>`;
+      }
+
+      function forecastRows() {
+        const t = totals();
+        return [1,5,10].map(years => {
+          const popFactor = Math.pow(1 + n(state.popGrowth) / 100, years);
+          const useFactor = Math.pow(1 + n(state.useGrowth) / 100, years);
+          const supplyFactor = Math.pow(1 + n(state.supplyChange) / 100, years);
+          const population = t.population * popFactor;
+          const demand = (t.residential + t.other) * popFactor * useFactor;
+          const supply = t.supply * supplyFactor;
+          const balance = supply - demand;
+          const status = demand > supply ? "shortage" : supply <= demand * t.threshold ? "low" : "sufficient";
+          return { years, population, demand, supply, balance, status };
+        });
+      }
+
+      function renderForecast() {
+        document.getElementById("popGrowth").value = n(state.popGrowth);
+        document.getElementById("useGrowth").value = n(state.useGrowth);
+        document.getElementById("supplyChange").value = n(state.supplyChange);
+        const rows = forecastRows();
+        document.getElementById("forecastTable").innerHTML = rows.map(row =>
+          `<tr><td><strong>${row.years} year${row.years === 1 ? "" : "s"}</strong></td><td>${num(row.population)}</td><td>${num(row.demand)} L/day</td><td>${num(row.supply)} L/day</td><td style="color:${row.balance < 0 ? "var(--red)" : "inherit"}">${balanceText(row.balance)} L/day</td><td>${badge(row.status)}</td></tr>`).join("");
+        const ten = rows[2];
+        document.getElementById("forecastSummary").innerHTML = `Under the current assumptions, the 10-year estimate is <strong>${num(ten.demand)} L/day demand</strong> against <strong>${num(ten.supply)} L/day supply</strong>. ${ten.balance < 0 ? `This scenario shows a potential modeled gap of ${num(Math.abs(ten.balance))} L/day.` : "Modeled supply remains above projected demand."} This simplified projection is an estimate, not a measured statistic.`;
+      }
+
+      function renderReports() {
+        const t = totals(), rows = forecastRows(), ten = rows[2];
+        const sim = lastSimulation || {
+          label: "Current baseline",
+          supply: t.supply,
+          households: t.households,
+          population: t.population,
+          residential: t.residential,
+          other: t.other,
+          demand: t.demand,
+          balance: t.balance,
+          status: t.status,
+          coverage: t.demand > 0 ? t.supply / t.demand * 100 : 100
+        };
+        const advice = t.status === "shortage"
+          ? "Verify production and consumption inputs, review distribution losses, prioritize essential services, and evaluate conservation measures or additional verified supply."
+          : t.status === "low"
+            ? "Monitor seasonal source performance, validate consumption assumptions, and prepare conservation measures for reduced-supply periods."
+            : "Continue validating source reliability and demand records; test reduced-supply and higher-growth scenarios for contingency planning.";
+        const date = new Date().toLocaleDateString("en-PH", { year: "numeric", month: "long", day: "numeric" });
+        document.getElementById("reportBody").innerHTML = `<div class="report-summary"><div class="report-box"><span>Available daily supply</span><strong>${num(t.supply)} L/day</strong></div><div class="report-box"><span>Estimated daily demand</span><strong>${num(t.demand)} L/day</strong></div><div class="report-box"><span>Current modeled status</span><strong style="color:${t.status === "shortage" ? "var(--red)" : t.status === "low" ? "var(--orange)" : "var(--green)"}">${labelStatus(t.status)}</strong></div></div><section class="panel"><div class="panel-head"><div><h2 class="panel-title">Water supply and demand report</h2><p class="panel-sub">Generated ${date}</p></div></div><div class="report-copy"><p><strong>Data classification:</strong> ${state.sample ? "Illustrative sample data; not verified municipal statistics." : "User-entered data; not independently verified."} This summary describes the current model assumptions.</p><h3>Daily water supply and demand</h3><p>Available supply is ${num(t.supply)} L/day across ${state.sources.length} source records. Total estimated demand is ${num(t.demand)} L/day: ${num(t.residential)} residential, ${num(state.commercial)} commercial, and ${num(state.public)} public-facility demand. Daily balance is <strong>${balanceText(t.balance)} L/day</strong>.</p><h3>Monthly and annual consumption estimates</h3><p>At a constant daily-demand assumption, 30-day demand is <strong>${num(t.demand * 30)} liters</strong>; 365-day demand is <strong>${num(t.demand * 365)} liters</strong>. These are extrapolated estimates, not observed monthly or annual consumption records.</p><h3>Simulation results · ${html(sim.label)}</h3><p>Scenario inputs: ${num(sim.households)} households, ${num(sim.population)} residents, and ${num(sim.supply)} L/day available supply. Estimated demand is ${num(sim.demand)} L/day (${num(sim.residential)} residential + ${num(sim.other)} other); balance is <strong>${balanceText(sim.balance)} L/day</strong> with <strong>${labelStatus(sim.status)}</strong> status and ${sim.coverage.toFixed(1)}% supply coverage.</p><h3>Shortage analysis and forecast</h3><p>Current modeled status is <strong>${labelStatus(t.status)}</strong> using a ${num(state.threshold)}% low-supply buffer. The 10-year scenario estimates ${num(ten.demand)} L/day demand and ${num(ten.supply)} L/day supply; balance ${balanceText(ten.balance)} L/day.</p><h3>Planning recommendations</h3><p>${advice}</p><p>Replace sample assumptions with verified production, household/population, metering, and facility data before decisions. The model does not account for treatment losses, network leakage, storage dynamics, or daily seasonality.</p></div></section>`;
+      }
+
+      function renderSettings() {
+        document.getElementById("threshold").value = n(state.threshold);
+        document.getElementById("perPerson").value = n(state.perPerson);
+        document.getElementById("thresholdHint").textContent = `A ${num(state.threshold)}% buffer classifies supply up to ${num(100 + n(state.threshold))}% of demand as low.`;
+      }
+
+      function monitorField(label, name, value, type, attributes, full) {
+        const id = `monitor-field-${name}`;
+        const input = type === "textarea"
+          ? `<textarea id="${id}" name="${name}">${html(value || "")}</textarea>`
+          : `<input id="${id}" name="${name}" type="${type || "text"}" value="${html(value ?? "")}" ${attributes || ""}>`;
+        return `<div class="field${full ? " full" : ""}"><label for="${id}">${html(label)}</label>${input}</div>`;
+      }
+
+      function openMonitorModal(type, id) {
+        const collection = monitorData[type];
+        const record = collection.find(item => item.id === id);
+        monitorEditing = { type, id: id || "" };
+        const title = type === "consumption" ? "consumption record" : type === "consumers" ? "consumer record" : "assigned water source";
+        document.getElementById("monitorModalTitle").textContent = `${record ? "Edit" : "Add"} ${title}`;
+        document.getElementById("monitorModalSub").textContent = type === "assignedSources"
+          ? "Preserve the exact barangay assignment; only enter provided details."
+          : "Enter verified information. Leave missing values blank.";
+        let fields;
+        if (type === "consumption") {
+          fields = `<div class="form-grid">${monitorField("Barangay name", "name", record?.name || "", "text", "required")}${MONITOR_PERIODS.map(period => monitorField(`${period.label} consumption (m³ / cb/m)`, period.key, record?.[period.key] ?? "", "number", 'min="0" step="any"')).join("")}${monitorField("Remarks", "remarks", record?.remarks || "", "textarea", "", true)}</div>`;
+        } else if (type === "consumers") {
+          fields = `<div class="form-grid">${monitorField("Barangay name", "name", record?.name || "", "text", "required")}${monitorField("Number of consumers", "count", record?.count ?? "", "number", 'min="0" step="1"')}${monitorField("Reference date", "date", record?.date || "As of September 2026")}${monitorField("Remarks", "remarks", record?.remarks || "", "textarea", "", true)}</div>`;
+        } else {
+          const names = monitorBarangays();
+          const locked = record ? "readonly" : "";
+          fields = `<datalist id="monitorBarangayOptions">${names.map(name => `<option value="${html(name)}"></option>`).join("")}</datalist><div class="form-grid">${monitorField("Barangay name", "barangay", record?.barangay || "", "text", `${locked} list="monitorBarangayOptions" required`)}${monitorField("Water source name", "name", record?.name || "", "text", "required")}${monitorField("Type of water source (if provided)", "type", record?.type || "")}${monitorField("Status (if provided)", "status", record?.status || "")}${monitorField("Remarks", "remarks", record?.remarks || "", "textarea", "", true)}</div>`;
+        }
+        document.getElementById("monitorModalFields").innerHTML = fields;
+        document.getElementById("monitorModalBackdrop").classList.add("open");
+        setTimeout(() => document.querySelector("#monitorModalFields input")?.focus(), 0);
+      }
+
+      function closeMonitorModal() {
+        document.getElementById("monitorModalBackdrop").classList.remove("open");
+        document.getElementById("monitorRecordForm").reset();
+        monitorEditing = { type: "", id: "" };
+      }
+
+      function monitorFormNumber(data, key, whole) {
+        const raw = String(data.get(key) || "").trim();
+        if (!raw) return "";
+        const value = Number(raw);
+        if (!Number.isFinite(value) || value < 0 || (whole && !Number.isInteger(value))) {
+          throw new Error(`${key} must be a non-negative ${whole ? "whole number" : "number"}, or blank if not provided.`);
+        }
+        return value;
+      }
+
+      function saveMonitorForm(event) {
+        event.preventDefault();
+        const { type, id } = monitorEditing;
+        const data = new FormData(event.currentTarget);
+        const value = key => String(data.get(key) || "").trim();
+        const collection = monitorData[type];
+        const existing = collection.find(item => item.id === id);
+        const name = value("name");
+        try {
+          let record;
+          if (type === "consumption") {
+            if (!name) throw new Error("Enter a barangay name.");
+            if (collection.some(item => item.id !== id && item.name.toLocaleLowerCase() === name.toLocaleLowerCase())) throw new Error("A consumption record for this barangay already exists.");
+            record = { id: id || `mc-${Date.now()}-${monitorData.nextId++}`, name, remarks: value("remarks") };
+            MONITOR_PERIODS.forEach(period => { record[period.key] = monitorFormNumber(data, period.key, false); });
+          } else if (type === "consumers") {
+            if (!name) throw new Error("Enter a barangay name.");
+            if (collection.some(item => item.id !== id && item.name.toLocaleLowerCase() === name.toLocaleLowerCase())) throw new Error("A consumer record for this barangay already exists.");
+            record = { id: id || `mu-${Date.now()}-${monitorData.nextId++}`, name, count: monitorFormNumber(data, "count", true), date: value("date"), remarks: value("remarks") };
+          } else {
+            const barangay = value("barangay");
+            if (!barangay || !name) throw new Error("Enter both the barangay and water source name.");
+            if (collection.some(item => item.id !== id && item.barangay.toLocaleLowerCase() === barangay.toLocaleLowerCase() && item.name.toLocaleLowerCase() === name.toLocaleLowerCase())) throw new Error("This water source is already listed under that barangay.");
+            record = { id: id || `ms-${Date.now()}-${monitorData.nextId++}`, barangay, name, type: value("type"), status: value("status"), remarks: value("remarks") };
+          }
+          const previous = copy(monitorData);
+          if (id) collection[collection.findIndex(item => item.id === id)] = record;
+          else collection.push(record);
+          if (!saveMonitorData()) { monitorData = previous; return; }
+          closeMonitorModal();
+          renderMonitorDashboard();
+          renderMonitorModule();
+          toast(existing ? "Barangay record updated." : "Barangay record added.");
+        } catch (error) {
+          toast(error.message);
+        }
+      }
+
+      function deleteMonitorRecord(type, id) {
+        const record = monitorData[type].find(item => item.id === id);
+        if (!record) return;
+        const name = record.name || `${record.barangay} source`;
+        if (!confirm(`Delete "${name}" from the barangay monitoring records?`)) return;
+        const previous = copy(monitorData);
+        monitorData[type] = monitorData[type].filter(item => item.id !== id);
+        if (!saveMonitorData()) { monitorData = previous; return; }
+        renderMonitorDashboard();
+        renderMonitorModule();
+        toast("Barangay record deleted.");
+      }
+
+      function monitorCsvCell(value) { return `"${String(value ?? "").replace(/"/g, '""')}"`; }
+
+      function monitorCsvRows(type) {
+        if (type === "consumption") return [
+          ["Barangay Name", ...MONITOR_PERIODS.map(period => `${period.label} (m³ / cb/m)`), "Total Consumption (m³)", "Remarks"],
+          ...monitorData.consumption.map(row => [row.name, ...MONITOR_PERIODS.map(period => row[period.key]), monitorRowTotal(row), row.remarks])
+        ];
+        if (type === "consumers") return [
+          ["Barangay Name", "Number of Consumers", "Reference Date", "Remarks"],
+          ...monitorData.consumers.map(row => [row.name, row.count, row.date, row.remarks])
+        ];
+        return [
+          ["Barangay Name", "Water Source Name", "Type", "Status", "Remarks"],
+          ...monitorData.assignedSources.map(row => [row.barangay, row.name, row.type, row.status, row.remarks])
+        ];
+      }
+
+      function exportMonitorCsv(type) {
+        const rows = monitorCsvRows(type);
+        download(`ginatilan-${type}-records.csv`, "\uFEFF" + rows.map(row => row.map(monitorCsvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
+      }
+
+      function exportAllMonitorCsv() {
+        const sections = [
+          ["WATER CONSUMPTION RECORDS", ...monitorCsvRows("consumption")],
+          ["CONSUMERS AS OF SEPTEMBER 2026", ...monitorCsvRows("consumers")],
+          ["ASSIGNED WATER SOURCES", ...monitorCsvRows("assignedSources")]
+        ];
+        const contents = sections.map(section => section.map(row => row.map(monitorCsvCell).join(",")).join("\r\n")).join("\r\n\r\n");
+        download("ginatilan-barangay-monitoring.csv", "\uFEFF" + contents, "text/csv;charset=utf-8");
+      }
+
+      function monitorXmlEscape(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[character]);
+      }
+
+      function monitorExcelSheet(name, rows) {
+        const content = rows.map(row => `<Row>${row.map(value => {
+          const type = typeof value === "number" && Number.isFinite(value) ? "Number" : "String";
+          return `<Cell><Data ss:Type="${type}">${monitorXmlEscape(value)}</Data></Cell>`;
+        }).join("")}</Row>`).join("");
+        return `<Worksheet ss:Name="${monitorXmlEscape(name)}"><Table>${content}</Table></Worksheet>`;
+      }
+
+      function exportMonitorExcel() {
+        const sheets = [
+          monitorExcelSheet("Consumption", monitorCsvRows("consumption")),
+          monitorExcelSheet("Consumers", monitorCsvRows("consumers")),
+          monitorExcelSheet("Water Sources", monitorCsvRows("assignedSources"))
+        ].join("");
+        const workbook = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">${sheets}</Workbook>`;
+        download("ginatilan-barangay-monitoring.xls", workbook, "application/vnd.ms-excel;charset=utf-8");
+      }
+
+      function renderAll() {
+        renderDashboard();
+        document.getElementById("dataLabel").textContent = state.sample ? "Illustrative sample data" : "User-entered data";
+        renderView(view);
+      }
+
+      function toast(message) {
+        const element = document.getElementById("toast");
+        element.textContent = message;
+        element.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => element.classList.remove("show"), 2600);
+      }
+
+      function touchData() {
+        state.sample = false;
+        simulationLabel = "Current baseline";
+        lastSimulation = null;
+        const saved = save();
+        renderAll();
+        return saved;
+      }
+
+      function field(label, name, value, type, attrs) {
+        const required = ["location", "latitude", "longitude", "barangay"].includes(name) ? "" : "required";
+        return `<div class="field"><label for="record-${name}">${label}</label><input id="record-${name}" name="${name}" type="${type || "text"}" value="${html(value ?? "")}" ${attrs || ""} ${required}></div>`;
+      }
+
+      function selectField(label, name, value, options) {
+        return `<div class="field"><label for="record-${name}">${label}</label><select id="record-${name}" name="${name}" required>${options.map(option => `<option ${option === value ? "selected" : ""}>${html(option)}</option>`).join("")}</select></div>`;
+      }
+
+      function openModal(type, id) {
+        modalType = type;
+        editId = id || "";
+        const existing = id ? (type === "source" ? state.sources : state.areas).find(row => row.id === id) : null;
+        const title = `${existing ? "Edit" : "Add"} ${type === "source" ? "water source" : "area record"}`;
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalSub").textContent = type === "source" ? "Enter the daily production, available volume, storage, and distribution. Coordinates and a served barangay are optional and only used for map placement." : "Enter an area's household and resident totals.";
+        document.getElementById("modalSave").textContent = existing ? "Save changes" : "Add record";
+        document.getElementById("modalFields").innerHTML = type === "source"
+          ? `<div class="form-grid">${field("Source name", "name", existing?.name || "")}${selectField("Source type", "type", existing?.type || "Spring", ["Spring", "Deep well", "Reservoir", "Storage tank", "Other"])}${field("Daily production (L/day)", "production", existing?.production ?? "", "number", 'min="0" max="1000000000" step="1"')}${field("Daily available supply (L/day)", "available", existing?.available ?? "", "number", 'min="0" max="1000000000" step="1"')}${field("Storage capacity (m³)", "storage", existing?.storage ?? "0", "number", 'min="0" max="1000000000" step="0.1"')}${field("Daily distribution (L/day)", "distribution", existing?.distribution ?? "0", "number", 'min="0" max="1000000000" step="1"')}${field("Location note (optional)", "location", existing?.location || "")}${field("Latitude (optional)", "latitude", existing?.latitude ?? "", "number", 'min="-90" max="90" step="any"')}${field("Longitude (optional)", "longitude", existing?.longitude ?? "", "number", 'min="-180" max="180" step="any"')}${field("Served barangay (optional)", "barangay", existing?.barangay || "", "text", 'list="barangayOptions" placeholder="Use a mapped barangay name"')}<datalist id="barangayOptions">${barangayNames.map(name => `<option value="${html(name)}"></option>`).join("")}</datalist></div>`
+          : `<div class="form-grid">${field("Area / barangay name", "name", existing?.name || "")}${field("Number of households", "households", existing?.households ?? "", "number", 'min="0" max="10000000" step="1"')}${field("Number of residents", "population", existing?.population ?? "", "number", 'min="0" max="100000000" step="1"')}</div>`;
+        document.getElementById("modalBackdrop").classList.add("open");
+        setTimeout(() => document.querySelector("#modalFields input, #modalFields select")?.focus(), 0);
+      }
+
+      function closeModal() {
+        document.getElementById("modalBackdrop").classList.remove("open");
+        document.getElementById("recordForm").reset();
+        editId = "";
+      }
+
+      function closeSidebar() {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("scrim").classList.remove("open");
+      }
+
+      function csvCell(value) { return `"${String(value ?? "").replace(/"/g, '""')}"`; }
+      function download(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url; anchor.download = filename;
+        document.body.appendChild(anchor); anchor.click(); anchor.remove();
+        URL.revokeObjectURL(url);
+      }
+      function exportSourceCsv() {
+        const rows = [["Source", "Type", "Production L/day", "Available L/day", "Storage m3", "Distribution L/day", "Location", "Latitude", "Longitude", "Served barangay"], ...state.sources.map(s => [s.name, s.type, s.production, s.available, s.storage, s.distribution, s.location, s.latitude, s.longitude, s.barangay])];
+        download("ginatilan-water-sources.csv", rows.map(r => r.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
+      }
+      function exportAreaCsv() {
+        const rows = [["Area", "Households", "Residents"], ...state.areas.map(a => [a.name, a.households, a.population])];
+        download("ginatilan-water-households.csv", rows.map(r => r.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
+      }
+      function exportReportCsv() {
+        const t = totals();
+        const sim = lastSimulation || {
+          label: "Current baseline",
+          supply: t.supply,
+          households: t.households,
+          population: t.population,
+          demand: t.demand,
+          balance: t.balance,
+          status: t.status
+        };
+        const rows = [
+          ["Ginatilan water supply and demand report"], ["Data classification", state.sample ? "Illustrative sample; not verified" : "User-entered; not independently verified"],
+          ["Generated", new Date().toISOString()], ["Supply L/day", t.supply], ["Residential demand L/day", t.residential],
+          ["Commercial demand estimate L/day", state.commercial], ["Public facility demand estimate L/day", state.public],
+          ["Total demand L/day", t.demand], ["Balance L/day", t.balance], ["Supply status", labelStatus(t.status)],
+          ["Households", t.households], ["Population", t.population], ["Average use L/person/day", state.perPerson],
+          ["Monthly demand estimate, 30 days (liters)", t.demand * 30], ["Annual demand estimate, 365 days (liters)", t.demand * 365],
+          ["Low-supply buffer (%)", state.threshold], [],
+          ["Simulation scenario", sim.label], ["Simulation households", sim.households],
+          ["Simulation population", sim.population], ["Simulation supply L/day", Math.round(sim.supply)],
+          ["Simulation demand L/day", Math.round(sim.demand)], ["Simulation balance L/day", Math.round(sim.balance)],
+          ["Simulation status", labelStatus(sim.status)], [],
+          ["Horizon years", "Estimated population", "Estimated demand L/day", "Estimated supply L/day", "Balance L/day", "Status"],
+          ...forecastRows().map(r => [r.years, Math.round(r.population), Math.round(r.demand), Math.round(r.supply), Math.round(r.balance), labelStatus(r.status)])
+        ];
+        download("ginatilan-water-report.csv", rows.map(r => r.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(button => button.addEventListener("click", () => setView(button.dataset.view)));
+      document.querySelectorAll("[data-goto]").forEach(button => button.addEventListener("click", () => setView(button.dataset.goto)));
+      document.getElementById("menuBtn").addEventListener("click", () => {
+        document.getElementById("sidebar").classList.toggle("open");
+        document.getElementById("scrim").classList.toggle("open");
+      });
+      document.getElementById("scrim").addEventListener("click", closeSidebar);
+      document.getElementById("addSource").addEventListener("click", () => openModal("source"));
+      document.getElementById("addArea").addEventListener("click", () => openModal("area"));
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      document.getElementById("modalCancel").addEventListener("click", closeModal);
+      document.getElementById("modalBackdrop").addEventListener("click", event => { if (event.target.id === "modalBackdrop") closeModal(); });
+
+      document.getElementById("recordForm").addEventListener("submit", event => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const name = String(data.get("name") || "").trim();
+        if (!name) return toast("A record name is required.");
+        const read = key => Number(data.get(key));
+        const fields = modalType === "source"
+          ? [["production", 1000000000, false], ["available", 1000000000, false], ["storage", 1000000000, false], ["distribution", 1000000000, false]]
+          : [["households", 10000000, true], ["population", 100000000, true]];
+        for (const [key, maximum, whole] of fields) {
+          const value = read(key);
+          if (!Number.isFinite(value) || value < 0 || value > maximum || (whole && !Number.isInteger(value))) return toast(`Enter a valid ${whole ? "whole-number " : ""}${key} within the allowed range.`);
+        }
+        const latitude = data.get("latitude") === "" ? "" : Number(data.get("latitude"));
+        const longitude = data.get("longitude") === "" ? "" : Number(data.get("longitude"));
+        if (modalType === "source" && ((latitude === "" && longitude !== "") || (latitude !== "" && longitude === "") ||
+          (latitude !== "" && (!Number.isFinite(latitude) || latitude < -90 || latitude > 90)) ||
+          (longitude !== "" && (!Number.isFinite(longitude) || longitude < -180 || longitude > 180)))) {
+          return toast("Enter both valid decimal-degree coordinates, or leave both blank.");
+        }
+        let record;
+        if (modalType === "source") {
+          record = { id: editId || `s-${Date.now()}`, name, type: String(data.get("type")), production: read("production"), available: read("available"), storage: read("storage"), distribution: read("distribution"), location: String(data.get("location") || "").trim(), latitude, longitude, barangay: String(data.get("barangay") || "").trim() };
+          state.sources = editId ? state.sources.map(item => item.id === editId ? record : item) : [...state.sources, record];
+        } else {
+          record = { id: editId || `a-${Date.now()}`, name, households: read("households"), population: read("population") };
+          state.areas = editId ? state.areas.map(item => item.id === editId ? record : item) : [...state.areas, record];
+        }
+        const editing = Boolean(editId);
+        closeModal();
+        if (touchData()) toast(editing ? "Record updated." : "Record added.");
+      });
+
+      document.addEventListener("click", event => {
+        const target = event.target;
+        const editSource = target.closest("[data-edit-source]");
+        const deleteSource = target.closest("[data-delete-source]");
+        const editArea = target.closest("[data-edit-area]");
+        const deleteArea = target.closest("[data-delete-area]");
+        if (editSource) openModal("source", editSource.dataset.editSource);
+        if (deleteSource) {
+          const record = state.sources.find(item => item.id === deleteSource.dataset.deleteSource);
+          if (record && confirm(`Delete "${record.name}"?`)) {
+            state.sources = state.sources.filter(item => item.id !== record.id);
+            if (touchData()) toast("Water source deleted.");
+          }
+        }
+        if (editArea) openModal("area", editArea.dataset.editArea);
+        if (deleteArea) {
+          const record = state.areas.find(item => item.id === deleteArea.dataset.deleteArea);
+          if (record && confirm(`Delete "${record.name}"?`)) {
+            state.areas = state.areas.filter(item => item.id !== record.id);
+            if (touchData()) toast("Area record deleted.");
+          }
+        }
+      });
+
+      document.getElementById("saveOtherDemand").addEventListener("click", () => {
+        const inputs = ["commercial", "publicDemand"].map(id => document.getElementById(id));
+        const values = inputs.map(input => Number(input.value));
+        if (inputs.some((input, i) => input.value.trim() === "" || !Number.isFinite(values[i]) || values[i] < 0 || values[i] > 100000000)) return toast("Enter non-negative other-demand values within the displayed limits.");
+        [state.commercial, state.public] = values;
+        if (touchData()) toast("Other demand assumptions saved.");
+      });
+
+      ["simSupply", "simPopulation", "simPerPerson", "simOther"].forEach(id => document.getElementById(id).addEventListener("input", () => {
+        simulationLabel = "Custom scenario";
+        updateSimulation();
+      }));
+      document.getElementById("simHouseholds").addEventListener("input", () => {
+        simulationLabel = "Custom scenario";
+        const input = document.getElementById("simHouseholds");
+        const households = Number(input.value);
+        const t = totals();
+        if (input.value.trim() !== "" && Number.isInteger(households) && households >= 0 && households <= Number(input.max)) {
+          const averageSize = t.households > 0 ? t.population / t.households : 0;
+          document.getElementById("simPopulation").value = Math.round(households * averageSize);
+        }
+        updateSimulation();
+      });
+      document.querySelectorAll(".scenario").forEach(button => button.addEventListener("click", () => {
+        const t = totals(), key = button.dataset.scenario;
+        const scenarios = {
+          normal: [t.supply, t.households, t.population, state.perPerson, t.other],
+          drought: [t.supply * .65, t.households, t.population, state.perPerson, t.other],
+          growth: [t.supply, t.households * 1.2, t.population * 1.2, state.perPerson, t.other],
+          combined: [t.supply * .65, t.households * 1.2, t.population * 1.2, state.perPerson * 1.05, t.other]
+        };
+        simulationLabel = button.textContent.trim();
+        scenarios[key].forEach((value, i) => document.getElementById(["simSupply", "simHouseholds", "simPopulation", "simPerPerson", "simOther"][i]).value = Math.round(value));
+        document.querySelectorAll(".scenario").forEach(item => item.classList.toggle("active", item === button));
+        updateSimulation();
+      }));
+
+      document.getElementById("saveForecast").addEventListener("click", () => {
+        const inputs = ["popGrowth", "useGrowth", "supplyChange"].map(id => document.getElementById(id));
+        const values = inputs.map(input => Number(input.value));
+        if (inputs.some((input, i) => input.value.trim() === "" || !Number.isFinite(values[i]) || values[i] < -50 || values[i] > 100)) return toast("Forecast rates must be between −50% and 100%.");
+        [state.popGrowth, state.useGrowth, state.supplyChange] = values;
+        if (touchData()) toast("Forecast assumptions updated.");
+      });
+      document.getElementById("saveThreshold").addEventListener("click", () => {
+        const input = document.getElementById("threshold"), value = Number(input.value);
+        if (input.value.trim() === "" || !Number.isFinite(value) || value < 0 || value > 500) return toast("Threshold must be between 0% and 500%.");
+        state.threshold = value;
+        if (touchData()) toast("Low-supply threshold saved.");
+      });
+      document.getElementById("savePerPerson").addEventListener("click", () => {
+        const input = document.getElementById("perPerson"), value = Number(input.value);
+        if (input.value.trim() === "" || !Number.isFinite(value) || value < 0 || value > 2000) return toast("Daily consumption must be between 0 and 2,000 liters per person.");
+        state.perPerson = value;
+        if (touchData()) toast("Consumption assumption saved.");
+      });
+      document.getElementById("exportSources").addEventListener("click", exportSourceCsv);
+      document.getElementById("exportAreas").addEventListener("click", exportAreaCsv);
+      document.getElementById("downloadReport").addEventListener("click", exportReportCsv);
+      document.getElementById("printReport").addEventListener("click", () => window.print());
+      document.getElementById("backupData").addEventListener("click", () => download("ginatilan-water-data-backup.json", JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 2), "application/json"));
+      document.getElementById("resetData").addEventListener("click", () => {
+        if (!confirm("Restore the original illustrative values? All edits saved in this browser will be replaced.")) return;
+        state = copy(initial); simulationLabel = "Current baseline"; lastSimulation = null;
+        const saved = save();
+        renderAll();
+        if (saved) toast("Illustrative demo data restored.");
+      });
+      const monitorViewElement = document.getElementById("view-monitoring");
+      monitorViewElement.addEventListener("click", event => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        if (button.dataset.monitorTab) {
+          monitorTab = button.dataset.monitorTab;
+          renderMonitorModule();
+        } else if (button.dataset.monitorAdd) {
+          openMonitorModal(button.dataset.monitorAdd);
+        } else if (button.dataset.monitorEdit) {
+          openMonitorModal(button.dataset.monitorEdit, button.dataset.id);
+        } else if (button.dataset.monitorDelete) {
+          deleteMonitorRecord(button.dataset.monitorDelete, button.dataset.id);
+        } else if (button.dataset.monitorExport) {
+          exportMonitorCsv(button.dataset.monitorExport);
+        }
+      });
+      document.getElementById("monitorConsumptionSearch").addEventListener("input", renderMonitorConsumption);
+      document.getElementById("monitorYearFilter").addEventListener("change", renderMonitorConsumption);
+      document.getElementById("monitorHistorySelect").addEventListener("change", renderMonitorConsumption);
+      document.getElementById("monitorConsumerSearch").addEventListener("input", renderMonitorConsumers);
+      document.getElementById("monitorSourceSearch").addEventListener("input", renderMonitorSources);
+      document.getElementById("monitorSourceFilter").addEventListener("change", renderMonitorSources);
+      document.getElementById("monitorSourceHistorySelect").addEventListener("change", renderMonitorSources);
+      document.getElementById("monitorDashboardPeriod").addEventListener("change", renderMonitorDashboard);
+      document.getElementById("monitorModalClose").addEventListener("click", closeMonitorModal);
+      document.getElementById("monitorModalCancel").addEventListener("click", closeMonitorModal);
+      document.getElementById("monitorModalBackdrop").addEventListener("click", event => {
+        if (event.target.id === "monitorModalBackdrop") closeMonitorModal();
+      });
+      document.getElementById("monitorRecordForm").addEventListener("submit", saveMonitorForm);
+      document.getElementById("monitorPrint").addEventListener("click", () => window.print());
+      document.getElementById("monitorExportAllCsv").addEventListener("click", exportAllMonitorCsv);
+      document.getElementById("monitorExportExcel").addEventListener("click", exportMonitorExcel);
+      renderDashboard();
+      document.getElementById("dataLabel").textContent = state.sample ? "Illustrative sample data" : "User-entered data";
+    })();
+  </script>
+</body>
+</html>
