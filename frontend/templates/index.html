@@ -110,30 +110,17 @@
         <section class="view" id="view-sources">
           <div class="page-head"><div><h1>Water sources</h1><p class="subtitle">Track modeled source production, available daily volume, storage, and distribution.</p></div><div class="head-actions"><button class="btn btn-primary" id="addSource">＋ Add water source</button></div></div>
           <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Available supply is summed from each record's <strong>daily available</strong> value. Storage capacity is informational and is not added to daily supply; avoid double counting source production and reservoir storage.</div></div>
-          <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Source records</h2><p class="panel-sub" id="sourceCount"></p></div></div><button class="btn" id="exportSources">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Source name</th><th>Type</th><th>Daily production</th><th>Available L/day</th><th>Storage m³</th><th>Daily distribution</th><th>Location note</th><th>Coordinates</th><th>Served barangay</th><th>Actions</th></tr></thead><tbody id="sourcesTable"></tbody></table></div></section>
+          <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Source records</h2><p class="panel-sub" id="sourceCount"></p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="importSources">Import CSV</button><button class="btn" id="exportSources">Export CSV</button></div><input type="file" id="importSourcesFile" accept=".csv,text/csv" hidden></div><div class="table-wrap"><table><thead><tr><th>Source name</th><th>Type</th><th>Daily production</th><th>Available L/day</th><th>Storage m³</th><th>Daily distribution</th><th>Location note</th><th>Coordinates</th><th>Served barangay</th><th>Actions</th></tr></thead><tbody id="sourcesTable"></tbody></table></div></section>
         </section>
 
         <section class="view" id="view-records">
           <div class="page-head"><div><h1>Data &amp; records</h1><p class="subtitle">Manage household-area population and optional daily non-residential demand estimates.</p></div><div class="head-actions"><button class="btn btn-primary" id="addArea">＋ Add area record</button></div></div>
           <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Area names and counts below are fictional examples, not official barangay statistics. Enter distinct records; totals are summed from this table.</div></div>
           <div class="metric-grid" id="populationMetrics"></div>
-          <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Population by area</h2><p class="panel-sub" id="areaCount"></p></div></div><button class="btn" id="exportAreas">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Area / barangay</th><th>Households</th><th>Residents</th><th>Avg. residents / household</th><th>Actions</th></tr></thead><tbody id="areasTable"></tbody></table></div></section>
+          <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Population by area</h2><p class="panel-sub" id="areaCount"></p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="importAreas">Import CSV</button><button class="btn" id="exportAreas">Export CSV</button></div><input type="file" id="importAreasFile" accept=".csv,text/csv" hidden></div><div class="table-wrap"><table><thead><tr><th>Area / barangay</th><th>Households</th><th>Residents</th><th>Avg. residents / household</th><th>Actions</th></tr></thead><tbody id="areasTable"></tbody></table></div></section>
           <section class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 class="panel-title">Non-residential demand assumptions</h2><p class="panel-sub">Enter separate daily estimates for commercial establishments and public facilities.</p></div></div><div class="form-grid"><div class="field"><label for="commercial">Commercial demand (L/day)</label><input id="commercial" type="number" min="0" max="100000000" step="100" required></div><div class="field"><label for="publicDemand">Public facilities demand (L/day)</label><input id="publicDemand" type="number" min="0" max="100000000" step="100" required></div></div><div class="form-actions"><button class="btn btn-primary" id="saveOtherDemand">Save other demand</button></div></section>
-          <section class="panel table-panel" style="margin-top:13px"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">School facilities</h2><p class="panel-sub">Reference list · names and order transcribed from the provided image</p></div></div></div><div class="table-wrap"><table><thead><tr><th>No.</th><th>School name</th></tr></thead><tbody>
-            <tr><td>1</td><td>GINATILAN INTEGRATED SCHOOL (ELEMENTARY)</td></tr>
-            <tr><td>2</td><td>GINATILAN INTEGRATED SCHOOL 2 ( ELEMENTARY)</td></tr>
-            <tr><td>3</td><td>CAÑORONG ELEMENTARY SCHOOL</td></tr>
-            <tr><td>4</td><td>GUIWANON ELEMENTARY SCHOOL</td></tr>
-            <tr><td>5</td><td>GUIWANON HIGH SCHOOL</td></tr>
-            <tr><td>6</td><td>KABATUAN ELEMENTARY SCHOOL</td></tr>
-            <tr><td>7</td><td>KABATUAN ELEMENTARY SCHOOL 2</td></tr>
-            <tr><td>8</td><td>PALANAS DAY CARE CENTER</td></tr>
-            <tr><td>9</td><td>PALANAS ELEMENTARY SCHOOL</td></tr>
-            <tr><td>10</td><td>SALAMANCA ELEMENTARY SCHOOL</td></tr>
-            <tr><td>11</td><td>SALAMANCA NATIONAL HIGH SCHOOL</td></tr>
-            <tr><td>12</td><td>ANTONIO SINGCO SENIOR HIGH SCHOOL</td></tr>
-            <tr><td>13</td><td>MANGACO INTEGRATED SCHOOL</td></tr>
-          </tbody></table></div></section>
+          <section class="panel table-panel" style="margin-top:13px"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">School facilities</h2><p class="panel-sub">Reference list · add, edit, or remove schools</p></div></div><button class="btn btn-primary" id="addSchool">＋ Add school</button></div><div class="table-wrap"><table><thead><tr><th>No.</th><th>School name</th><th>Actions</th></tr></thead><tbody id="schoolsTable"></tbody></table></div></section>
+          <section class="panel table-panel" style="margin-top:13px"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Barangays &amp; map locations</h2><p class="panel-sub" id="barangayCount"></p></div></div><button class="btn btn-primary" id="addBarangay">＋ Add barangay</button></div><div class="table-wrap"><table><thead><tr><th>Barangay</th><th>Place type</th><th>Latitude</th><th>Longitude</th><th>Actions</th></tr></thead><tbody id="barangaysTable"></tbody></table></div></section>
         </section>
 
         <section class="view" id="view-simulation">
@@ -172,7 +159,7 @@
           <div class="settings-grid">
             <section class="setting-card"><h2>Low-supply threshold</h2><p>When supply exceeds demand, classify the status as low when supply is at or below demand multiplied by this buffer. Demand above supply is always a shortage.</p><div class="field"><label for="threshold">Buffer above demand (%)</label><input id="threshold" type="number" min="0" max="500" step="1" required><span class="hint" id="thresholdHint"></span></div><div class="form-actions"><button class="btn btn-primary" id="saveThreshold">Save threshold</button></div></section>
             <section class="setting-card"><h2>Consumption assumptions</h2><p>Residential demand is population × daily liters per person. Other demand is added separately.</p><div class="field"><label for="perPerson">Average daily use (L/person/day)</label><input id="perPerson" type="number" min="0" max="2000" step="1" required></div><div class="form-actions"><button class="btn btn-primary" id="savePerPerson">Save consumption</button></div></section>
-            <section class="setting-card"><h2>Data backup and restore</h2><p>Download a JSON copy of current browser records or restore the original fictional values.</p><div style="display:grid;gap:8px"><button class="btn" id="backupData">Download JSON backup</button><button class="btn btn-danger" id="resetData">Restore illustrative demo data</button></div></section>
+            <section class="setting-card"><h2>Data backup and restore</h2><p>Download a JSON copy of all browser records, import a saved backup, or restore the original fictional values.</p><div style="display:grid;gap:8px"><button class="btn" id="backupData">Download JSON backup</button><button class="btn" id="importData">Import JSON backup</button><input type="file" id="importFile" accept="application/json,.json" hidden><button class="btn btn-danger" id="resetData">Restore illustrative demo data</button></div></section>
             <section class="setting-card"><h2>Data and model definitions</h2><p><strong>Available supply</strong> = sum of source daily available volumes. <strong>Total demand</strong> = residential + commercial + public facility demand. <strong>Balance</strong> = supply − total demand.</p><p style="margin-bottom:0">Storage capacity is not included in daily flow totals. The model does not simulate treatment loss, network leakage, storage dynamics, or daily seasonality.</p></section>
           </div>
         </section>
@@ -226,6 +213,7 @@
   <script src="../static/js/core/utils.js"></script>
   <script src="../static/js/components/toast.js"></script>
   <script src="../static/js/components/download.js"></script>
+  <script src="../static/js/components/csv.js"></script>
   <script src="../static/js/core/state.js"></script>
   <script src="../static/js/core/navigation.js"></script>
   <script src="../static/js/components/icons.js"></script>

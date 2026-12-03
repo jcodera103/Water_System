@@ -112,5 +112,21 @@ const initial = {
   threshold: 10,
   popGrowth: 1.2,
   useGrowth: 0.4,
-  supplyChange: -0.5
+  supplyChange: -0.5,
+  schools: [
+    { id: "sc1", name: "GINATILAN INTEGRATED SCHOOL (ELEMENTARY)" },
+    { id: "sc2", name: "GINATILAN INTEGRATED SCHOOL 2 ( ELEMENTARY)" },
+    { id: "sc3", name: "CAÑORONG ELEMENTARY SCHOOL" },
+    { id: "sc4", name: "GUIWANON ELEMENTARY SCHOOL" },
+    { id: "sc5", name: "GUIWANON HIGH SCHOOL" },
+    { id: "sc6", name: "KABATUAN ELEMENTARY SCHOOL" },
+    { id: "sc7", name: "KABATUAN ELEMENTARY SCHOOL 2" },
+    { id: "sc8", name: "PALANAS DAY CARE CENTER" },
+    { id: "sc9", name: "PALANAS ELEMENTARY SCHOOL" },
+    { id: "sc10", name: "SALAMANCA ELEMENTARY SCHOOL" },
+    { id: "sc11", name: "SALAMANCA NATIONAL HIGH SCHOOL" },
+    { id: "sc12", name: "ANTONIO SINGCO SENIOR HIGH SCHOOL" },
+    { id: "sc13", name: "MANGACO INTEGRATED SCHOOL" }
+  ],
+  barangays: barangayLocationRecords.map(([name, type, lat, lon, osmId], index) => ({ id: `b${index + 1}`, name, type, lat, lon, osmId }))
 };

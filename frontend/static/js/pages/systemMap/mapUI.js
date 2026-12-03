@@ -108,7 +108,7 @@ function selectBarangay(name, flyTo) {
   statusNode.textContent = statusLabel;
   statusNode.style.color = status === "shortage" ? "var(--red)" : status === "low" ? "var(--orange)" : status === "sufficient" ? "var(--green)" : "var(--muted)";
   const locationDetails = location
-    && !feature ? `<br>OpenStreetMap ${html(location.type)} point: ${location.lat.toFixed(6)}, ${location.lon.toFixed(6)} · <a href="${html(location.osmUrl)}" target="_blank" rel="noopener">Source</a>`
+    && !feature ? `<br>OpenStreetMap ${html(location.type)} point: ${location.lat.toFixed(6)}, ${location.lon.toFixed(6)} ${location.osmUrl ? ` · <a href="${html(location.osmUrl)}" target="_blank" rel="noopener">Source</a>` : " · added by you"}`
     : feature ? "" : "<br>Boundary polygon is not available in OpenStreetMap.";
   document.getElementById("mapSelectedAmount").innerHTML = `${area ? `${num(area.households)} households · ${num(area.population)} residents<br>Estimated residential demand: ${num(demand)} L/day` : "No matching population record"}<br>${supply !== null ? `Assigned source supply: ${num(supply)} L/day` : "No source supply allocated"}${locationDetails}<br><span class="hint">Commercial and public demand are not allocated by barangay.</span>`;
   if (mapLoaded) {

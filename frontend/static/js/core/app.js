@@ -14,6 +14,16 @@ document.getElementById("scrim").addEventListener("click", closeSidebar);
 document.getElementById("addSource").addEventListener("click", () => openModal("source"));
 
 document.getElementById("addArea").addEventListener("click", () => openModal("area"));
+document.getElementById("addSchool").addEventListener("click", () => openModal("school"));
+document.getElementById("addBarangay").addEventListener("click", () => openModal("barangay"));
+[["importSources", "importSourcesFile", importSourcesCsv], ["importAreas", "importAreasFile", importAreasCsv], ["importData", "importFile", importBackup]].forEach(([buttonId, inputId, handler]) => {
+  document.getElementById(buttonId).addEventListener("click", () => document.getElementById(inputId).click());
+  document.getElementById(inputId).addEventListener("change", event => {
+    const file = event.target.files[0];
+    event.target.value = "";
+    if (file) handler(file);
+  });
+});
 
 document.getElementById("modalClose").addEventListener("click", closeModal);
 
@@ -27,6 +37,26 @@ document.getElementById("recordForm").addEventListener("submit", event => {
   const name = String(data.get("name") || "").trim();
   if (!name) return toast("A record name is required.");
   const read = key => Number(data.get(key));
+  if (modalType === "school" || modalType === "barangay") {
+    const same = (a, b) => String(a).trim().toLocaleLowerCase() === String(b).trim().toLocaleLowerCase();
+    let record;
+    if (modalType === "school") {
+      if (state.schools.some(item => item.id !== editId && same(item.name, name))) return toast("This school is already listed.");
+      record = { id: editId || `sc-${Date.now()}`, name };
+      state.schools = editId ? state.schools.map(item => item.id === editId ? record : item) : [...state.schools, record];
+    } else {
+      const latitude = Number(data.get("latitude")), longitude = Number(data.get("longitude"));
+      if (data.get("latitude") === "" || data.get("longitude") === "" || !Number.isFinite(latitude) || latitude < -90 || latitude > 90 || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) return toast("Enter valid decimal-degree latitude and longitude.");
+      if (state.barangays.some(item => item.id !== editId && same(item.name, name))) return toast("This barangay is already listed.");
+      const current = state.barangays.find(item => item.id === editId);
+      record = { id: editId || `b-${Date.now()}`, name, type: String(data.get("type")), lat: latitude, lon: longitude, osmId: current?.osmId };
+      state.barangays = editId ? state.barangays.map(item => item.id === editId ? record : item) : [...state.barangays, record];
+    }
+    const editingRecord = Boolean(editId);
+    closeModal();
+    if (touchData()) toast(editingRecord ? "Record updated." : "Record added.");
+    return;
+  }
   const fields = modalType === "source"
     ? [["production", 1000000000, false], ["available", 1000000000, false], ["storage", 1000000000, false], ["distribution", 1000000000, false]]
     : [["households", 10000000, true], ["population", 100000000, true]];
@@ -60,6 +90,26 @@ document.addEventListener("click", event => {
   const deleteSource = target.closest("[data-delete-source]");
   const editArea = target.closest("[data-edit-area]");
   const deleteArea = target.closest("[data-delete-area]");
+  const editSchool = target.closest("[data-edit-school]");
+  const deleteSchool = target.closest("[data-delete-school]");
+  const editBarangay = target.closest("[data-edit-barangay]");
+  const deleteBarangay = target.closest("[data-delete-barangay]");
+  if (editSchool) openModal("school", editSchool.dataset.editSchool);
+  if (deleteSchool) {
+    const record = state.schools.find(item => item.id === deleteSchool.dataset.deleteSchool);
+    if (record && confirm(`Delete "${record.name}"?`)) {
+      state.schools = state.schools.filter(item => item.id !== record.id);
+      if (touchData()) toast("School deleted.");
+    }
+  }
+  if (editBarangay) openModal("barangay", editBarangay.dataset.editBarangay);
+  if (deleteBarangay) {
+    const record = state.barangays.find(item => item.id === deleteBarangay.dataset.deleteBarangay);
+    if (record && confirm(`Delete "${record.name}" from the barangay list? Other records are not changed.`)) {
+      state.barangays = state.barangays.filter(item => item.id !== record.id);
+      if (touchData()) toast("Barangay deleted.");
+    }
+  }
   if (editSource) openModal("source", editSource.dataset.editSource);
   if (deleteSource) {
     const record = state.sources.find(item => item.id === deleteSource.dataset.deleteSource);
@@ -147,11 +197,12 @@ document.getElementById("downloadReport").addEventListener("click", exportReport
 
 document.getElementById("printReport").addEventListener("click", () => window.print());
 
-document.getElementById("backupData").addEventListener("click", () => download("ginatilan-water-data-backup.json", JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 2), "application/json"));
+document.getElementById("backupData").addEventListener("click", () => download("ginatilan-water-data-backup.json", JSON.stringify({ ...state, monitor: monitorData, exportedAt: new Date().toISOString() }, null, 2), "application/json"));
 
 document.getElementById("resetData").addEventListener("click", () => {
   if (!confirm("Restore the original illustrative values? All edits saved in this browser will be replaced.")) return;
   state = copy(initial); simulationLabel = "Current baseline"; lastSimulation = null;
+  syncBarangays();
   const saved = save();
   renderAll();
   if (saved) toast("Illustrative demo data restored.");
@@ -208,6 +259,7 @@ document.getElementById("monitorExportAllCsv").addEventListener("click", exportA
 
 document.getElementById("monitorExportExcel").addEventListener("click", exportMonitorExcel);
 
+syncBarangays();
 renderDashboard();
 
 document.getElementById("dataLabel").textContent = state.sample ? "Illustrative sample data" : "User-entered data";

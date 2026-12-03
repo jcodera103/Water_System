@@ -36,6 +36,7 @@ function touchData() {
   simulationLabel = "Current baseline";
   lastSimulation = null;
   const saved = save();
+  syncBarangays();
   renderAll();
   return saved;
 }

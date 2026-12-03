@@ -60,7 +60,9 @@ function load() {
       perPerson: data.perPerson ?? data.consumption ?? initial.perPerson,
       public: data.public ?? data.publicDemand ?? initial.public,
       sources,
-      areas: Array.isArray(data.areas) ? data.areas : copy(initial.areas)
+      areas: Array.isArray(data.areas) ? data.areas : copy(initial.areas),
+      schools: Array.isArray(data.schools) ? data.schools : copy(initial.schools),
+      barangays: Array.isArray(data.barangays) ? data.barangays : copy(initial.barangays)
     };
   } catch (error) {
     console.error("Could not load saved demonstration data.", error);
@@ -117,6 +119,19 @@ function totals() {
   const threshold = 1 + Math.max(0, n(state.threshold)) / 100;
   const status = demand > supply ? "shortage" : supply <= demand * threshold ? "low" : "sufficient";
   return { supply, population, households, residential, other, demand, balance, threshold, status };
+}
+
+// Rebuild the barangay name list and map points from the editable records.
+function syncBarangays() {
+  barangayNames.length = 0;
+  barangayLocations.clear();
+  state.barangays.forEach(item => {
+    barangayNames.push(item.name);
+    barangayLocations.set(normalizeMapName(item.name), {
+      name: item.name, type: item.type, lat: Number(item.lat), lon: Number(item.lon),
+      osmUrl: item.osmId ? `https://www.openstreetmap.org/node/${item.osmId}` : ""
+    });
+  });
 }
 
 function labelStatus(status) {
