@@ -1354,6 +1354,16 @@
             });
           }).finally(() => { dbRestoring = false; });
         });
+        /* db-restore-on-style-load */
+        mapInstance.on("style.load", () => {
+          if (!backendMap) return;
+          loadBackendLayers().then(() => {
+            [["toggleDbHouseholds", ["db-households"]], ["toggleDbSources", ["db-sources", "db-source-labels"]], ["toggleDbBarangays", ["db-barangays"]]].forEach(([cid, ids]) => {
+              const box = document.getElementById(cid);
+              if (box && !box.checked) ids.forEach(id => { if (mapInstance.getLayer(id)) mapInstance.setLayoutProperty(id, "visibility", "none"); });
+            });
+          });
+        });
         document.getElementById("mapStyle").addEventListener("change", event => {
           mapInstance.setStyle(mapStyleDefinition(event.target.value), { diff: false });
         });
@@ -1414,8 +1424,38 @@
             if (mapInstance.getSource(id)) mapInstance.getSource(id).setData(data);
             else mapInstance.addSource(id, { type: "geojson", data });
           });
-          if (!mapInstance.getLayer("db-households")) mapInstance.addLayer({ id: "db-households", source: "db-households", type: "circle",
-            paint: { "circle-radius": 3, "circle-color": ["get", "color"], "circle-stroke-color": "#fff", "circle-stroke-width": 0.6, "circle-opacity": 0.9 } });
+          /* db-house-icons */
+          if (!mapInstance.getLayer("db-households")) {
+            const houseColors = [...new Set(backendMap.households.features.map(f => f.properties.color))];
+            houseColors.forEach(color => {
+              const imageId = "house-" + color;
+              if (mapInstance.hasImage(imageId)) return;
+              const size = 32;
+              const canvas = document.createElement("canvas");
+              canvas.width = size;
+              canvas.height = size;
+              const g = canvas.getContext("2d");
+              g.beginPath();
+              g.moveTo(16, 3); g.lineTo(30, 16); g.lineTo(26, 16); g.lineTo(26, 29);
+              g.lineTo(6, 29); g.lineTo(6, 16); g.lineTo(2, 16); g.closePath();
+              g.fillStyle = color;
+              g.fill();
+              g.lineWidth = 2.5;
+              g.lineJoin = "round";
+              g.strokeStyle = "#ffffff";
+              g.stroke();
+              g.fillStyle = "#ffffff";
+              g.fillRect(13, 19, 6, 10);
+              mapInstance.addImage(imageId, g.getImageData(0, 0, size, size), { pixelRatio: 2 });
+            });
+            mapInstance.addLayer({ id: "db-households", source: "db-households", type: "symbol",
+              layout: {
+                "icon-image": ["concat", "house-", ["get", "color"]],
+                "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.5, 15, 1, 18, 1.5],
+                "icon-allow-overlap": true,
+                "icon-ignore-placement": true
+              } });
+          }
           if (!mapInstance.getLayer("db-barangays")) mapInstance.addLayer({ id: "db-barangays", source: "db-barangays", type: "circle",
             paint: { "circle-radius": 9, "circle-color": ["get", "color"], "circle-stroke-width": 3,
                      "circle-stroke-color": ["case", ["!=", ["get", "shortage"], ""], "#d94f54", "#102b55"] } });

@@ -26,7 +26,8 @@ CREATE TABLE IF NOT EXISTS households (
     id INTEGER PRIMARY KEY, code TEXT, name TEXT,
     barangay_id INTEGER NOT NULL REFERENCES barangays(id),
     members INTEGER, meter_no TEXT, status TEXT, lat REAL, lon REAL,
-    simulated INTEGER NOT NULL DEFAULT 0   -- 1 = randomly generated position
+    simulated INTEGER NOT NULL DEFAULT 0,  -- 1 = generated position, not surveyed
+    position_source TEXT NOT NULL DEFAULT 'random'  -- random | osm_building | osm_road
 );
 CREATE TABLE IF NOT EXISTS pipes (
     id INTEGER PRIMARY KEY, name TEXT, source_id INTEGER REFERENCES water_sources(id),
@@ -52,3 +53,5 @@ def init_db():
         cols = [r["name"] for r in con.execute("PRAGMA table_info(households)")]
         if "simulated" not in cols:   # upgrade an older water.db
             con.execute("ALTER TABLE households ADD COLUMN simulated INTEGER NOT NULL DEFAULT 0")
+        if "position_source" not in cols:
+            con.execute("ALTER TABLE households ADD COLUMN position_source TEXT NOT NULL DEFAULT 'random'")
