@@ -412,7 +412,7 @@
                 <div class="map-controls"><button aria-label="Zoom in" id="zoomIn">＋</button><button aria-label="Zoom out" id="zoomOut">−</button><button aria-label="Reset north orientation" id="compassMap"><svg class="compass-arrow" id="compassNeedle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 17 21 12 17 7 21 12 2Z"/></svg></button><button aria-label="Reset camera" id="resetMap">⌂</button><button aria-label="Toggle fullscreen" id="fullscreenMap">⛶</button><button aria-label="Switch between 2D and 3D" id="toggle3d">2D</button></div>
               </div>
               <div class="map-status" id="mapStatus" role="status">Loading map…</div>
-              <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="boundaries"> Barangay boundaries &amp; locations</label><label><input type="checkbox" checked data-layer="destinations"> Destinations &amp; Street View</label><label><input type="checkbox" checked data-layer="sources"> Geolocated water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="routes"> Mapped water pipes <i class="map-dot" style="background:#009cff"></i></label><label><input type="checkbox" checked id="toggleDbBarangays"> Barangays (shortage = red outline)</label><label><input type="checkbox" checked id="toggleDbHouseholds"> Households (simulated) <i class="map-dot" style="background:#e6194b"></i></label><label><input type="checkbox" checked id="toggleDbSources"> Water sources (simulated) <i class="map-dot" style="background:#1f78ff"></i></label><label><input type="checkbox" checked id="toggleFacilitySchool"> Schools <i class="map-dot" style="background:#a96f49"></i></label><label><input type="checkbox" checked id="toggleFacilityHall"> Barangay halls <i class="map-dot" style="background:#527e55"></i></label><label><input type="checkbox" checked id="toggleFacilityCommercial"> Commercial <i class="map-dot" style="background:#c9906b"></i></label></div>
+              <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="boundaries"> Barangay boundaries &amp; locations</label><label><input type="checkbox" checked data-layer="destinations"> Destinations &amp; Street View</label><label><input type="checkbox" checked data-layer="sources"> Geolocated water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="routes"> Mapped water pipes <i class="map-dot" style="background:#009cff"></i></label><label><input type="checkbox" checked id="toggleDbSteelMains"> Steel mains <i style="display:inline-block;width:16px;height:4px;background:#b7c0cb;border:1px solid #3d4651"></i></label><label><input type="checkbox" checked id="toggleDbServiceHoses"> Service hoses <i style="display:inline-block;width:16px;height:3px;background:#2f9bff"></i></label><label><input type="checkbox" checked id="toggleDbFacilityLines"> Facility lines <i style="display:inline-block;width:16px;height:4px;background:linear-gradient(90deg,#d9822b 0 33%,#7a5cc8 33% 66%,#1fa37a 66% 100%);border:1px solid #fff"></i></label><label><input type="checkbox" checked id="toggleDbBarangays"> Barangays (shortage = red outline)</label><label><input type="checkbox" checked id="toggleDbHouseholds"> Households (simulated) <i class="map-dot" style="background:#e6194b"></i></label><label><input type="checkbox" checked id="toggleDbSources"> Water sources (simulated) <img src="/static/spring-icon.png" alt="" aria-hidden="true" style="width:32px;height:18px;object-fit:contain;vertical-align:middle"></label><label><input type="checkbox" checked id="toggleFacilitySchool"> Schools <i class="map-dot" style="background:#a96f49"></i></label><label><input type="checkbox" checked id="toggleFacilityHall"> Barangay halls <i class="map-dot" style="background:#527e55"></i></label><label><input type="checkbox" checked id="toggleFacilityCommercial"> Commercial <i class="map-dot" style="background:#c9906b"></i></label></div>
             </section>
             <aside class="map-info">
               <div class="panel"><div class="panel-sub">SELECTED BARANGAY</div><div class="info-value" id="mapSelected">Select a mapped barangay</div><div class="info-label" id="mapSelectedType">Click a boundary or barangay name</div><div class="map-supply-status" id="mapSelectedStatus"></div><div class="map-destination" id="mapSelectedAmount"></div></div>
@@ -508,6 +508,9 @@
               <div class="monitor-toolbar"><div><h2 class="panel-title">Water consumption by barangay</h2><p class="panel-sub" id="monitorConsumptionCount"></p></div><div class="monitor-tools"><input id="monitorConsumptionSearch" type="search" placeholder="Search barangay..." aria-label="Search consumption barangays"><select id="monitorYearFilter" aria-label="Filter consumption records by year"></select><button class="btn btn-primary" data-monitor-add="consumption">＋ Add record</button><button class="btn" data-monitor-export="consumption">Export CSV</button></div></div>
               <div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay name</th><th class="monitor-number">2023 (cb/m)</th><th class="monitor-number">2024 (cb/m)</th><th class="monitor-number">2025 (cb/m)</th><th class="monitor-number">Jan–Aug 2026 (cb/m)</th><th class="monitor-number">Total (cb/m)</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="monitorConsumptionRows"></tbody><tfoot id="monitorConsumptionTotals"></tfoot></table></div>
             </section>
+            <section class="panel table-panel"><div class="monitor-toolbar"><div><h2 class="panel-title">Schools</h2><p class="panel-sub" id="monitorSchoolsCount"></p></div><div class="monitor-tools"><input id="monitorSchoolsSearch" type="search" placeholder="Search schools..." aria-label="Search schools"><button class="btn btn-primary" data-monitor-add="schools">＋ Add record</button><button class="btn" data-monitor-export="schools">Export CSV</button></div></div><div class="table-wrap"><table class="monitor-table"><thead><tr><th>No.</th><th>Name</th><th>Barangay</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="monitorSchoolsRows"></tbody></table></div></section>
+            <section class="panel table-panel"><div class="monitor-toolbar"><div><h2 class="panel-title">Barangay halls / venues</h2><p class="panel-sub" id="monitorBarangayHallsCount"></p></div><div class="monitor-tools"><input id="monitorBarangayHallsSearch" type="search" placeholder="Search barangay halls / venues..." aria-label="Search barangay halls and venues"><button class="btn btn-primary" data-monitor-add="barangayHalls">＋ Add record</button><button class="btn" data-monitor-export="barangayHalls">Export CSV</button></div></div><div class="table-wrap"><table class="monitor-table"><thead><tr><th>No.</th><th>Name</th><th>Barangay</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="monitorBarangayHallsRows"></tbody></table></div></section>
+            <section class="panel table-panel"><div class="monitor-toolbar"><div><h2 class="panel-title">Commercial establishments</h2><p class="panel-sub" id="monitorCommercialCount"></p></div><div class="monitor-tools"><input id="monitorCommercialSearch" type="search" placeholder="Search commercial establishments..." aria-label="Search commercial establishments"><button class="btn btn-primary" data-monitor-add="commercial">＋ Add record</button><button class="btn" data-monitor-export="commercial">Export CSV</button></div></div><div class="table-wrap"><table class="monitor-table"><thead><tr><th>No.</th><th>Name</th><th>Barangay</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="monitorCommercialRows"></tbody></table></div></section>
             <section class="panel monitor-history"><div class="panel-head"><div><h2 class="panel-title">Consumption history by barangay</h2><p class="panel-sub">Review all reported periods for one barangay</p></div><select class="monitor-inline-select" id="monitorHistorySelect" aria-label="Select barangay consumption history"></select></div><div id="monitorHistory"></div></section>
             <section class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 class="panel-title">Compare periods</h2><p class="panel-sub">Overall consumption · m³ (cb/m)</p></div></div><div class="monitor-chart" id="monitorCompareChart"></div></section>
           </section>
@@ -526,6 +529,9 @@
             <section class="monitor-report-section"><h2>Water consumption per barangay</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay</th><th>2023 (cb/m)</th><th>2024 (cb/m)</th><th>2025 (cb/m)</th><th>Jan–Aug 2026 (cb/m)</th><th>Total (cb/m)</th><th>Remarks</th></tr></thead><tbody id="monitorReportConsumption"></tbody></table></div></section>
             <section class="monitor-report-section"><h2>Consumers · as of September 2026</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay</th><th>Consumers</th><th>Reference date</th><th>Remarks</th></tr></thead><tbody id="monitorReportConsumers"></tbody></table></div></section>
             <section class="monitor-report-section"><h2>Water sources assigned by barangay</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay</th><th>Water source</th><th>Type</th><th>Status</th><th>Remarks</th></tr></thead><tbody id="monitorReportSources"></tbody></table></div></section>
+            <section class="monitor-report-section"><h2>Schools</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>No.</th><th>Name</th><th>Barangay</th><th>Remarks</th></tr></thead><tbody id="monitorReportSchools"></tbody></table></div></section>
+            <section class="monitor-report-section"><h2>Barangay halls / venues</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>No.</th><th>Name</th><th>Barangay</th><th>Remarks</th></tr></thead><tbody id="monitorReportBarangayHalls"></tbody></table></div></section>
+            <section class="monitor-report-section"><h2>Commercial establishments</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>No.</th><th>Name</th><th>Barangay</th><th>Remarks</th></tr></thead><tbody id="monitorReportCommercial"></tbody></table></div></section>
           </section>
         </section>
       </main>
@@ -590,7 +596,62 @@
           ["Palanas", "Banahaw Spring"], ["Palanas", "Ka-Ading Spring"], ["Palanas", "Ka-Meyon Spring"], ["Palanas", "Tamba Spring"], ["Palanas", "Makupa Spring"], ["Palanas", "Ka-Ipilan Spring"], ["Palanas", "Linao Spring"],
           ["Poblacion", "Banahaw-San Roque Spring"],
           ["Salamanca", "Bayabas Spring"], ["Salamanca", "Bandera Spring"], ["Salamanca", "Semie 1 Spring"], ["Salamanca", "Bamboo Spring"]
-        ].map((item, index) => ({ id: `ms${index + 1}`, barangay: item[0], name: item[1], type: "", status: "", remarks: "" }))
+        ].map((item, index) => ({ id: `ms${index + 1}`, barangay: item[0], name: item[1], type: "", status: "", remarks: "" })),
+        schools: [
+          { id: "school1", name: "GINATILAN INTEGRATED SCHOOL (ELEMENTARY)", barangay: "", remarks: "" },
+          { id: "school2", name: "GINATILAN INTEGRATED SCHOOL 2 ( ELEMENTARY)", barangay: "", remarks: "" },
+          { id: "school3", name: "CAÑORONG ELEMENTARY SCHOOL", barangay: "Cañorong", remarks: "" },
+          { id: "school4", name: "GUIWANON ELEMENTARY SCHOOL", barangay: "Guiwanon", remarks: "" },
+          { id: "school5", name: "GUIWANON HIGH SCHOOL", barangay: "Guiwanon", remarks: "" },
+          { id: "school6", name: "KABATUAN ELEMENTARY SCHOOL", barangay: "", remarks: "" },
+          { id: "school7", name: "KABATUAN ELEMENTARY SCHOOL 2", barangay: "", remarks: "" },
+          { id: "school8", name: "PALANAS DAY CARE CENTER", barangay: "Palanas", remarks: "" },
+          { id: "school9", name: "PALANAS ELEMENTARY SCHOOL", barangay: "Palanas", remarks: "" },
+          { id: "school10", name: "SALAMANCA ELEMENTARY SCHOOL", barangay: "Salamanca", remarks: "" },
+          { id: "school11", name: "SALAMANCA NATIONAL HIGH SCHOOL", barangay: "Salamanca", remarks: "" },
+          { id: "school12", name: "ANTONIO SINGCO SENIOR HIGH SCHOOL", barangay: "", remarks: "" },
+          { id: "school13", name: "MANGACO INTEGRATED SCHOOL", barangay: "Mangaco", remarks: "" }
+        ],
+        barangayHalls: [
+          { id: "hall1", name: "GUIWANON BRGY. HALL", barangay: "Guiwanon", remarks: "" },
+          { id: "hall2", name: "GUIWANON COVERED COURT", barangay: "Guiwanon", remarks: "" },
+          { id: "hall3", name: "PALANAS BRGY. HALL", barangay: "Palanas", remarks: "" },
+          { id: "hall4", name: "POBLACION BRGY. HALL", barangay: "Poblacion", remarks: "" },
+          { id: "hall5", name: "SALAMANCA BRGY. HALL", barangay: "Salamanca", remarks: "" },
+          { id: "hall6", name: "SAN ROQUE BRGY. HALL", barangay: "San Roque", remarks: "" }
+        ],
+        commercial: [
+          { id: "commercial1", name: "ALOBA, RUNIQUIZA", barangay: "", remarks: "" },
+          { id: "commercial2", name: "ARANAS, JESUS", barangay: "", remarks: "" },
+          { id: "commercial3", name: "ATILLO, MERILYN (PURELYN )6", barangay: "", remarks: "" },
+          { id: "commercial4", name: "ATILLO, MERILYN (PURELYN )5", barangay: "", remarks: "" },
+          { id: "commercial5", name: "BAHENTING, MARGARITA (BEACH)", barangay: "", remarks: "" },
+          { id: "commercial6", name: "BARRIGA, RIZA (ECO OIL)", barangay: "", remarks: "" },
+          { id: "commercial7", name: "BILOCURA, MARICEL ( MOUNTAIN RESORT)", barangay: "", remarks: "" },
+          { id: "commercial8", name: "BITANGGA, KIM BRYAN", barangay: "", remarks: "" },
+          { id: "commercial9", name: "PETRO GAZZ VENTURE PHILS.", barangay: "", remarks: "" },
+          { id: "commercial10", name: "DONQUE, MARBIEN", barangay: "", remarks: "" },
+          { id: "commercial11", name: "FEHRINGER, MARICEL BEACH", barangay: "", remarks: "" },
+          { id: "commercial12", name: "FLORES, VICTORINO", barangay: "", remarks: "" },
+          { id: "commercial13", name: "HANDOG, MARITES", barangay: "", remarks: "" },
+          { id: "commercial14", name: "M. LHUILLER PAWNSHOP", barangay: "", remarks: "" },
+          { id: "commercial15", name: "MATAS, TAMMY MACAPOBRE (BAJENTING RESORT)", barangay: "", remarks: "" },
+          { id: "commercial16", name: "PALAWAN PAWNSHOP", barangay: "", remarks: "" },
+          { id: "commercial17", name: "QUINTANA, ROGER (RO-EV PHARMACY & GENERAL MERCHANDISE CORP.)", barangay: "", remarks: "" },
+          { id: "commercial18", name: "SINGCO, WILFIE JOHN ( BAKESHOP)", barangay: "", remarks: "" },
+          { id: "commercial19", name: "SINGCO, WILFRED", barangay: "", remarks: "" },
+          { id: "commercial20", name: "SINGCO WILFIE JOHN", barangay: "", remarks: "" },
+          { id: "commercial21", name: "THIBERT, MARIDEE (SEAJOUR BEACH RESORT)", barangay: "", remarks: "" },
+          { id: "commercial22", name: "TOLABING, ALDWIN", barangay: "", remarks: "" },
+          { id: "commercial23", name: "TULABING, EDWIN", barangay: "", remarks: "" },
+          { id: "commercial24", name: "TUDLAS, GREGG JASON (UNCLE G REFILLING STATION)", barangay: "", remarks: "" },
+          { id: "commercial25", name: "VILLAREN, KAREN ( HAYAG BEACH)", barangay: "", remarks: "" }
+        ]
+      };
+      const MONITOR_FACILITY_COLLECTIONS = {
+        schools: { searchId: "monitorSchoolsSearch", countId: "monitorSchoolsCount", rowsId: "monitorSchoolsRows", reportRowsId: "monitorReportSchools", label: "schools", singular: "school" },
+        barangayHalls: { searchId: "monitorBarangayHallsSearch", countId: "monitorBarangayHallsCount", rowsId: "monitorBarangayHallsRows", reportRowsId: "monitorReportBarangayHalls", label: "barangay halls / venues", singular: "barangay hall / venue" },
+        commercial: { searchId: "monitorCommercialSearch", countId: "monitorCommercialCount", rowsId: "monitorCommercialRows", reportRowsId: "monitorReportCommercial", label: "commercial establishments", singular: "commercial establishment" }
       };
       const barangayNames = ["Anao", "Cagsing", "Calabawan", "Cañorong", "Cambagte", "Campisong", "Guiwanon", "Looc", "Malatbo", "Mangaco", "Poblacion", "Salamanca", "San Roque", "Palanas"];
       const barangayLocationRecords = [
@@ -727,7 +788,11 @@
           if (!data || !Array.isArray(data.consumption) || !Array.isArray(data.consumers) || !Array.isArray(data.assignedSources)) {
             throw new Error("Saved barangay monitoring records have an invalid structure.");
           }
-          return { ...copy(monitorInitial), ...data };
+          const loaded = { ...copy(monitorInitial), ...data };
+          Object.keys(MONITOR_FACILITY_COLLECTIONS).forEach(type => {
+            if (!Array.isArray(data[type])) loaded[type] = copy(monitorInitial[type]);
+          });
+          return loaded;
         } catch (error) {
           console.error("Could not load barangay monitoring records.", error);
           setTimeout(() => toast("Saved barangay records could not be read; supplied reference records were loaded."), 0);
@@ -892,6 +957,7 @@
         renderMonitorConsumption();
         renderMonitorConsumers();
         renderMonitorSources();
+        Object.keys(MONITOR_FACILITY_COLLECTIONS).forEach(renderMonitorFacilities);
         renderMonitorReports();
       }
 
@@ -944,6 +1010,17 @@
           : '<div class="empty">Select a barangay to view assigned water sources.</div>';
       }
 
+      function renderMonitorFacilities(type) {
+        const config = MONITOR_FACILITY_COLLECTIONS[type];
+        const query = document.getElementById(config.searchId).value.trim().toLocaleLowerCase();
+        const rows = monitorData[type].filter(row =>
+          !query || `${row.name} ${row.barangay || ""} ${row.remarks || ""}`.toLocaleLowerCase().includes(query));
+        document.getElementById(config.countId).textContent = `${monitorData[type].length} ${config.label}`;
+        document.getElementById(config.rowsId).innerHTML = rows.length ? rows.map((row, index) =>
+          `<tr><td>${index + 1}</td><td><strong>${html(row.name)}</strong></td><td>${html(row.barangay || "—")}</td><td>${html(row.remarks || "—")}</td><td><div class="actions"><button class="icon-btn" data-monitor-edit="${type}" data-id="${html(row.id)}" aria-label="Edit ${html(row.name)}">✎</button><button class="icon-btn delete" data-monitor-delete="${type}" data-id="${html(row.id)}" aria-label="Delete ${html(row.name)}">×</button></div></td></tr>`
+        ).join("") : `<tr><td class="empty" colspan="5">No matching ${html(config.label)}.</td></tr>`;
+      }
+
       function renderMonitorComparisonChart(targetId) {
         const totalsByPeriod = MONITOR_PERIODS.map(period => monitorTotal(monitorData.consumption, period.key));
         const max = Math.max(1, ...totalsByPeriod);
@@ -964,6 +1041,11 @@
           `<tr><td>${html(row.name)}</td><td class="monitor-number">${row.count === "" || row.count === null || row.count === undefined ? "Verify" : num(row.count)}</td><td>${html(row.date || "—")}</td><td>${html(row.remarks || "—")}</td></tr>`).join("");
         document.getElementById("monitorReportSources").innerHTML = monitorData.assignedSources.map(row =>
           `<tr><td>${html(row.barangay)}</td><td>${html(row.name)}</td><td>${html(row.type || "—")}</td><td>${html(row.status || "—")}</td><td>${html(row.remarks || "—")}</td></tr>`).join("");
+        Object.entries(MONITOR_FACILITY_COLLECTIONS).forEach(([type, config]) => {
+          document.getElementById(config.reportRowsId).innerHTML = monitorData[type].map((row, index) =>
+            `<tr><td>${index + 1}</td><td>${html(row.name)}</td><td>${html(row.barangay || "—")}</td><td>${html(row.remarks || "—")}</td></tr>`
+          ).join("");
+        });
         const mismatch = monitorTotalMismatch();
         document.getElementById("monitorReportDataNotice").textContent = mismatch.length
           ? `Verification needed: the provided sheet's printed ${mismatch.map(period => `${period.label} total of ${num(MONITOR_REPORTED_TOTALS[period.key])}`).join(", ")} does not match the sum of its listed barangay values. The report totals above are recalculated from those individual records.`
@@ -1348,7 +1430,7 @@
           if (dbRestoring || !backendMap || mapInstance.getLayer("db-households")) return;
           dbRestoring = true;
           loadBackendLayers().then(() => {
-            [["toggleDbHouseholds", ["db-households"]], ["toggleDbSources", ["db-sources", "db-source-labels"]], ["toggleDbBarangays", ["db-barangays"]], ["toggleFacilitySchool", ["db-facility-school", "db-facility-school-labels"]], ["toggleFacilityHall", ["db-facility-barangay_hall", "db-facility-barangay_hall-labels"]], ["toggleFacilityCommercial", ["db-facility-commercial", "db-facility-commercial-labels"]]].forEach(([cid, ids]) => {
+            [["toggleDbSteelMains", ["db-pipes-steel-casing", "db-pipes-steel-core"]], ["toggleDbServiceHoses", ["db-pipes-service-hoses"]], ["toggleDbFacilityLines", ["db-facility-lines-casing", "db-facility-lines"]], ["toggleDbHouseholds", ["db-households"]], ["toggleDbSources", ["db-sources", "db-source-labels"]], ["toggleDbBarangays", ["db-barangays"]], ["toggleFacilitySchool", ["db-facility-school", "db-facility-school-labels"]], ["toggleFacilityHall", ["db-facility-barangay_hall", "db-facility-barangay_hall-labels"]], ["toggleFacilityCommercial", ["db-facility-commercial", "db-facility-commercial-labels"]]].forEach(([cid, ids]) => {
               const box = document.getElementById(cid);
               if (box && !box.checked) ids.forEach(id => { if (mapInstance.getLayer(id)) mapInstance.setLayoutProperty(id, "visibility", "none"); });
             });
@@ -1358,7 +1440,7 @@
         mapInstance.on("style.load", () => {
           if (!backendMap) return;
           loadBackendLayers().then(() => {
-            [["toggleDbHouseholds", ["db-households"]], ["toggleDbSources", ["db-sources", "db-source-labels"]], ["toggleDbBarangays", ["db-barangays"]], ["toggleFacilitySchool", ["db-facility-school", "db-facility-school-labels"]], ["toggleFacilityHall", ["db-facility-barangay_hall", "db-facility-barangay_hall-labels"]], ["toggleFacilityCommercial", ["db-facility-commercial", "db-facility-commercial-labels"]]].forEach(([cid, ids]) => {
+            [["toggleDbSteelMains", ["db-pipes-steel-casing", "db-pipes-steel-core"]], ["toggleDbServiceHoses", ["db-pipes-service-hoses"]], ["toggleDbFacilityLines", ["db-facility-lines-casing", "db-facility-lines"]], ["toggleDbHouseholds", ["db-households"]], ["toggleDbSources", ["db-sources", "db-source-labels"]], ["toggleDbBarangays", ["db-barangays"]], ["toggleFacilitySchool", ["db-facility-school", "db-facility-school-labels"]], ["toggleFacilityHall", ["db-facility-barangay_hall", "db-facility-barangay_hall-labels"]], ["toggleFacilityCommercial", ["db-facility-commercial", "db-facility-commercial-labels"]]].forEach(([cid, ids]) => {
               const box = document.getElementById(cid);
               if (box && !box.checked) ids.forEach(id => { if (mapInstance.getLayer(id)) mapInstance.setLayoutProperty(id, "visibility", "none"); });
             });
@@ -1423,6 +1505,7 @@
       };
       let backendMap = null;
       let backendHandlersReady = false;
+      let springIconWarningLogged = false;
 
       /* cardboard-house */
       const HOUSE_SVG_TEMPLATE = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="100" viewBox="0 0 120 100"> <defs> <linearGradient id="w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cf9470"/><stop offset="1" stop-color="#bd7f59"/></linearGradient> <linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58a64"/><stop offset="1" stop-color="#ad6f49"/></linearGradient> </defs> <ellipse cx="60" cy="95" rx="54" ry="4" fill="#000" opacity=".18"/> <path d="M4 90 L14 83 H110 L116 90 V95 H4 Z" fill="#b9825d"/> <rect x="4" y="90" width="112" height="6" fill="__BASE__"/> <path d="M4 92.5 H116" stroke="#c9a07a" stroke-width="1.6" stroke-dasharray="2 1.6"/> <rect x="73" y="26" width="11" height="22" fill="#a96f4a"/><rect x="71" y="23" width="15" height="5" fill="#b87a53"/> <rect x="14" y="46" width="50" height="42" fill="url(#w)"/> <rect x="60" y="46" width="4" height="42" fill="#a96d48" opacity=".55"/> <path d="M8 49 L39 13 L70 49 L64 49 L39 20 L14 49 Z" fill="#9f6340"/> <path d="M10 50 L39 15 L68 50 Z" fill="url(#r)" opacity="0"/> <path d="M14 46 L39 17 L64 46 Z" fill="url(#w)"/> <circle cx="39" cy="35" r="6.5" fill="#46291a"/><path d="M39 28.5 V41.5 M32.5 35 H45.5" stroke="#c98e68" stroke-width="1.6"/> <rect x="20" y="57" width="10" height="20" fill="#46291a"/><path d="M25 57 V77 M20 66 H30" stroke="#c98e68" stroke-width="1.5"/> <rect x="48" y="57" width="10" height="20" fill="#46291a"/><path d="M53 57 V77 M48 66 H58" stroke="#c98e68" stroke-width="1.5"/> <path d="M33 88 V73 A6 6 0 0 1 45 73 V88 Z" fill="#2f1a10"/><path d="M33 88 V73 A6 6 0 0 1 45 73" fill="none" stroke="#8c5a3a" stroke-width="1.4"/> <rect x="64" y="64" width="42" height="24" fill="#b87b56"/> <path d="M60 66 L85 40 L110 66 Z" fill="#c9906b"/><path d="M60 66 L85 40 L110 66" fill="none" stroke="#9f6340" stroke-width="2.2"/> <rect x="70" y="70" width="11" height="6" fill="#46291a"/><rect x="86" y="70" width="11" height="6" fill="#46291a"/> <rect x="70" y="79" width="11" height="6" fill="#46291a"/><rect x="86" y="79" width="11" height="6" fill="#46291a"/> </svg>`;
@@ -1456,6 +1539,23 @@
           image.onerror = () => reject(new Error(`Could not load facility icon "${id}".`));
           image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
         });
+      }
+
+      async function loadSpringMapIcon() {
+        if (mapInstance.hasImage("spring-icon")) return true;
+        try {
+          const response = await mapInstance.loadImage("/static/spring-icon.png");
+          const image = response?.data || response;
+          if (!image) throw new Error("The spring icon image was empty.");
+          if (!mapInstance.hasImage("spring-icon")) mapInstance.addImage("spring-icon", image, { pixelRatio: 3 });
+          return true;
+        } catch (error) {
+          if (!springIconWarningLogged) {
+            console.warn("Could not load the spring icon; water-source dots will be shown instead.", error);
+            springIconWarningLogged = true;
+          }
+          return false;
+        }
       }
 
       function addSystemMapImage(id, svg) {
@@ -1520,11 +1620,52 @@
             backendMap.barangays.features.forEach(f => { f.properties.color = colorOf(f.properties.name); });
           }
           await installSystemMapAssets();
+          const springIconLoaded = await loadSpringMapIcon();
           await Promise.all(FACILITY_CATEGORIES.map(category => loadFacilityImage(`facility-${category}`, FACILITY_ICONS[category])));
-          const sets = [["db-barangays", backendMap.barangays], ["db-households", backendMap.households], ["db-sources", backendMap.sources], ["db-facilities", backendMap.facilities]];
+          const sets = [["db-pipes", backendMap.pipes], ["db-barangays", backendMap.barangays], ["db-households", backendMap.households], ["db-sources", backendMap.sources], ["db-facilities", backendMap.facilities]];
           sets.forEach(([id, data]) => {
             if (mapInstance.getSource(id)) mapInstance.getSource(id).setData(data);
             else mapInstance.addSource(id, { type: "geojson", data });
+          });
+          const isLargeSteelMain = [">=", ["to-number", ["get", "diameter_mm"], 0], 150];
+          const steelMainWidth = ["interpolate", ["linear"], ["zoom"],
+            13, ["case", isLargeSteelMain, 3.54, 3],
+            18, ["case", isLargeSteelMain, 10.62, 9]];
+          const steelMainCoreWidth = ["interpolate", ["linear"], ["zoom"],
+            13, ["case", isLargeSteelMain, 2.2, 1.86],
+            18, ["case", isLargeSteelMain, 6.58, 5.58]];
+          if (!mapInstance.getLayer("db-pipes-service-hoses")) mapInstance.addLayer({
+            id: "db-pipes-service-hoses", source: "db-pipes", type: "line", minzoom: 14,
+            filter: ["==", ["get", "kind"], "hose"],
+            layout: { "line-cap": "round", "line-join": "round" },
+            paint: { "line-color": "#2f9bff", "line-width": ["interpolate", ["linear"], ["zoom"], 14, 1, 18, 1.5] }
+          });
+          if (!mapInstance.getLayer("db-facility-lines-casing")) mapInstance.addLayer({
+            id: "db-facility-lines-casing", source: "db-pipes", type: "line", minzoom: 13,
+            filter: ["==", ["get", "kind"], "facility"],
+            layout: { "line-cap": "round", "line-join": "round" },
+            paint: { "line-color": "#fff", "line-width": ["interpolate", ["linear"], ["zoom"], 13, 4, 18, 6] }
+          });
+          if (!mapInstance.getLayer("db-facility-lines")) mapInstance.addLayer({
+            id: "db-facility-lines", source: "db-pipes", type: "line", minzoom: 13,
+            filter: ["==", ["get", "kind"], "facility"],
+            layout: { "line-cap": "round", "line-join": "round" },
+            paint: {
+              "line-color": ["match", ["get", "category"], "school", "#d9822b", "barangay_hall", "#7a5cc8", "commercial", "#1fa37a", "#1fa37a"],
+              "line-width": ["interpolate", ["linear"], ["zoom"], 13, 2, 18, 4]
+            }
+          });
+          if (!mapInstance.getLayer("db-pipes-steel-casing")) mapInstance.addLayer({
+            id: "db-pipes-steel-casing", source: "db-pipes", type: "line",
+            filter: [">=", ["to-number", ["get", "diameter_mm"], 0], 100],
+            layout: { "line-cap": "round", "line-join": "round" },
+            paint: { "line-color": "#3d4651", "line-width": steelMainWidth }
+          });
+          if (!mapInstance.getLayer("db-pipes-steel-core")) mapInstance.addLayer({
+            id: "db-pipes-steel-core", source: "db-pipes", type: "line",
+            filter: [">=", ["to-number", ["get", "diameter_mm"], 0], 100],
+            layout: { "line-cap": "round", "line-join": "round" },
+            paint: { "line-color": "#b7c0cb", "line-width": steelMainCoreWidth }
           });
           /* db-house-icons */
           if (!mapInstance.getLayer("db-households")) {
@@ -1542,11 +1683,6 @@
           if (!mapInstance.getLayer("db-barangays")) mapInstance.addLayer({ id: "db-barangays", source: "db-barangays", type: "circle",
             paint: { "circle-radius": 9, "circle-color": ["get", "color"], "circle-stroke-width": 3,
                      "circle-stroke-color": ["case", ["!=", ["get", "shortage"], ""], "#d94f54", "#102b55"] } });
-          if (!mapInstance.getLayer("db-sources")) mapInstance.addLayer({ id: "db-sources", source: "db-sources", type: "circle",
-            paint: { "circle-radius": 7, "circle-color": "#1f78ff", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
-          if (!mapInstance.getLayer("db-source-labels")) mapInstance.addLayer({ id: "db-source-labels", source: "db-sources", type: "symbol", minzoom: 13,
-            layout: { "text-field": ["get", "name"], "text-size": 10, "text-font": ["Noto Sans Regular"], "text-offset": [0, 1.3], "text-anchor": "top", "text-optional": true },
-            paint: { "text-color": "#164f93", "text-halo-color": "#fff", "text-halo-width": 1.5 } });
           FACILITY_CATEGORIES.forEach(category => {
             const layerId = `db-facility-${category}`;
             if (!mapInstance.getLayer(layerId)) mapInstance.addLayer({
@@ -1577,6 +1713,23 @@
               paint: { "text-color": "#563a2b", "text-halo-color": "#fff", "text-halo-width": 2 }
             });
           });
+          if (!mapInstance.getLayer("db-sources")) {
+            if (springIconLoaded) mapInstance.addLayer({
+              id: "db-sources", source: "db-sources", type: "symbol",
+              layout: {
+                "icon-image": "spring-icon",
+                "icon-anchor": "bottom",
+                "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.8, 13, 0.84, 16, 0.92, 18, 0.94],
+                "icon-allow-overlap": true,
+                "icon-ignore-placement": true
+              }
+            });
+            else mapInstance.addLayer({ id: "db-sources", source: "db-sources", type: "circle",
+              paint: { "circle-radius": 7, "circle-color": "#1f78ff", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+          }
+          if (!mapInstance.getLayer("db-source-labels")) mapInstance.addLayer({ id: "db-source-labels", source: "db-sources", type: "symbol", minzoom: 13,
+            layout: { "text-field": ["get", "name"], "text-size": 10, "text-font": ["Noto Sans Regular"], "text-offset": [0, 1.3], "text-anchor": "top", "text-optional": true },
+            paint: { "text-color": "#164f93", "text-halo-color": "#fff", "text-halo-width": 1.5 } });
           if (!backendHandlersReady) {
             backendHandlersReady = true;
             const popup = (event, content) => new maplibregl.Popup({ maxWidth: "260px" }).setLngLat(event.lngLat).setHTML(content).addTo(mapInstance);
@@ -1586,7 +1739,18 @@
               popup(event, `<strong>${html(p.name)}</strong><br>Barangay: ${html(p.barangay)}${p.simulated === true || p.simulated === "true" ? "<br><em>Position simulated</em>" : ""}`); });
             mapInstance.on("click", "db-households", event => { const p = event.features[0].properties;
               popup(event, `<strong>Household ${html(p.code)}</strong><br>${html(p.barangay)}<br><em>Position simulated</em>`); });
+            mapInstance.on("click", ["db-pipes-service-hoses", "db-facility-lines-casing", "db-facility-lines", "db-pipes-steel-casing", "db-pipes-steel-core"], event => {
+              const feature = event.features?.[0];
+              if (!feature) return;
+              const p = feature.properties;
+              const category = p.kind === "facility" ? `<br>Category: ${html(p.category)}` : "";
+              popup(event, `<strong>${html(p.name)}</strong>${category}<br>Diameter: ${html(p.diameter_mm)} mm<br>Material: ${html(p.material)}<br><em>Schematic route, not surveyed.</em>`);
+            });
             ["db-barangays", "db-sources", "db-households"].forEach(id => {
+              mapInstance.on("mouseenter", id, () => { mapInstance.getCanvas().style.cursor = "pointer"; });
+              mapInstance.on("mouseleave", id, () => { mapInstance.getCanvas().style.cursor = "grab"; });
+            });
+            ["db-pipes-service-hoses", "db-facility-lines-casing", "db-facility-lines", "db-pipes-steel-casing", "db-pipes-steel-core"].forEach(id => {
               mapInstance.on("mouseenter", id, () => { mapInstance.getCanvas().style.cursor = "pointer"; });
               mapInstance.on("mouseleave", id, () => { mapInstance.getCanvas().style.cursor = "grab"; });
             });
@@ -1596,6 +1760,9 @@
             toggle("toggleDbHouseholds", ["db-households"]);
             toggle("toggleDbSources", ["db-sources", "db-source-labels"]);
             toggle("toggleDbBarangays", ["db-barangays"]);
+            toggle("toggleDbSteelMains", ["db-pipes-steel-casing", "db-pipes-steel-core"]);
+            toggle("toggleDbServiceHoses", ["db-pipes-service-hoses"]);
+            toggle("toggleDbFacilityLines", ["db-facility-lines-casing", "db-facility-lines"]);
             const facilityCategories = {
               school: "School",
               barangay_hall: "Barangay hall",
@@ -1628,7 +1795,8 @@
             mapInstance.on("mouseenter", "system-map-assets", () => { mapInstance.getCanvas().style.cursor = "pointer"; });
             mapInstance.on("mouseleave", "system-map-assets", () => { mapInstance.getCanvas().style.cursor = "grab"; });
           }
-          setMapStatus(`Backend data loaded: ${backendMap.households.features.length} households, ${backendMap.sources.features.length} geolocated water sources, and ${backendMap.facilities.features.length} non-household facilities. Household positions are simulated; highlighted source and reservoir sites are illustrative.`);
+          const facilityLineCount = backendMap.pipes.features.filter(feature => feature.properties.kind === "facility").length;
+          setMapStatus(`Backend data loaded: ${backendMap.households.features.length} households, ${backendMap.sources.features.length} geolocated water sources, ${backendMap.facilities.features.length} non-household facilities, ${backendMap.pipes.features.length} pipes including ${facilityLineCount} facility lines. Household positions are simulated; highlighted source and reservoir sites are illustrative.`);
         } catch (error) {
           console.error("Could not load backend map data.", error);
           setMapStatus("Backend not reachable. Start it with: python -m uvicorn main:app --reload, then open http://localhost:8000", true);
@@ -1785,13 +1953,13 @@
             clearTimeout(timer);
           }
         }
-        const facilityStatus = backendMap
-          ? `${backendMap.facilities.features.length} non-household facilities loaded.`
-          : "Facility data is loading.";
+        const backendStatus = backendMap
+          ? `${backendMap.pipes.features.length} pipes including ${backendMap.pipes.features.filter(feature => feature.properties.kind === "facility").length} facility lines, and ${backendMap.facilities.features.length} non-household facilities loaded.`
+          : "Pipe and facility data is loading.";
         if (!responseData) {
           renderBarangayList();
           document.getElementById("barangayCoverage").textContent = "Boundary service unavailable; no boundary coordinates are fabricated.";
-          setMapStatus(`OpenStreetMap boundary service is unavailable. The base map remains usable; boundaries are not guessed. ${facilityStatus}`, true);
+          setMapStatus(`OpenStreetMap boundary service is unavailable. The base map remains usable; boundaries are not guessed. ${backendStatus}`, true);
           return;
         }
         const elements = Array.isArray(responseData.elements) ? responseData.elements : [];
@@ -1815,8 +1983,8 @@
         const destinationCount = mapDestinations.length - streetViewCount;
         const pipeCount = mapPipeFeatures.length;
         setMapStatus(count
-          ? `${count} mapped barangay boundaries, ${pipeCount} mapped water pipe segment${pipeCount === 1 ? "" : "s"}, ${destinationCount} destination coordinates, and ${streetViewCount} Street View panorama${streetViewCount === 1 ? "" : "s"} available. ${facilityStatus}`
-          : `No barangay polygons are mapped here in OpenStreetMap. ${pipeCount} mapped water pipe segment${pipeCount === 1 ? "" : "s"} and ${destinationCount} destination coordinates are available; no boundary shapes or pipe routes are fabricated. ${facilityStatus}`,
+          ? `${count} mapped barangay boundaries, ${pipeCount} mapped water pipe segment${pipeCount === 1 ? "" : "s"}, ${destinationCount} destination coordinates, and ${streetViewCount} Street View panorama${streetViewCount === 1 ? "" : "s"} available. ${backendStatus}`
+          : `No barangay polygons are mapped here in OpenStreetMap. ${pipeCount} mapped water pipe segment${pipeCount === 1 ? "" : "s"} and ${destinationCount} destination coordinates are available; no boundary shapes or pipe routes are fabricated. ${backendStatus}`,
           count === 0);
         if (selectedBarangay) selectBarangay(selectedBarangay, true);
       }
@@ -2105,7 +2273,7 @@
         const collection = monitorData[type];
         const record = collection.find(item => item.id === id);
         monitorEditing = { type, id: id || "" };
-        const title = type === "consumption" ? "consumption record" : type === "consumers" ? "consumer record" : "assigned water source";
+        const title = type === "consumption" ? "consumption record" : type === "consumers" ? "consumer record" : MONITOR_FACILITY_COLLECTIONS[type] ? MONITOR_FACILITY_COLLECTIONS[type].singular : "assigned water source";
         document.getElementById("monitorModalTitle").textContent = `${record ? "Edit" : "Add"} ${title}`;
         document.getElementById("monitorModalSub").textContent = type === "assignedSources"
           ? "Preserve the exact barangay assignment; only enter provided details."
@@ -2115,6 +2283,9 @@
           fields = `<div class="form-grid">${monitorField("Barangay name", "name", record?.name || "", "text", "required")}${MONITOR_PERIODS.map(period => monitorField(`${period.label} consumption (m³ / cb/m)`, period.key, record?.[period.key] ?? "", "number", 'min="0" step="any"')).join("")}${monitorField("Remarks", "remarks", record?.remarks || "", "textarea", "", true)}</div>`;
         } else if (type === "consumers") {
           fields = `<div class="form-grid">${monitorField("Barangay name", "name", record?.name || "", "text", "required")}${monitorField("Number of consumers", "count", record?.count ?? "", "number", 'min="0" step="1"')}${monitorField("Reference date", "date", record?.date || "As of September 2026")}${monitorField("Remarks", "remarks", record?.remarks || "", "textarea", "", true)}</div>`;
+        } else if (MONITOR_FACILITY_COLLECTIONS[type]) {
+          const names = [...new Set([...barangayNames, ...monitorBarangays()])];
+          fields = `<datalist id="monitorBarangayOptions">${names.map(name => `<option value="${html(name)}"></option>`).join("")}</datalist><div class="form-grid">${monitorField("Name", "name", record?.name || "", "text", "required")}${monitorField("Barangay (optional)", "barangay", record?.barangay || "", "text", 'list="monitorBarangayOptions"')}${monitorField("Remarks", "remarks", record?.remarks || "", "textarea", "", true)}</div>`;
         } else {
           const names = monitorBarangays();
           const locked = record ? "readonly" : "";
@@ -2160,6 +2331,10 @@
             if (!name) throw new Error("Enter a barangay name.");
             if (collection.some(item => item.id !== id && item.name.toLocaleLowerCase() === name.toLocaleLowerCase())) throw new Error("A consumer record for this barangay already exists.");
             record = { id: id || `mu-${Date.now()}-${monitorData.nextId++}`, name, count: monitorFormNumber(data, "count", true), date: value("date"), remarks: value("remarks") };
+          } else if (MONITOR_FACILITY_COLLECTIONS[type]) {
+            if (!name) throw new Error("Enter a name.");
+            if (collection.some(item => item.id !== id && item.name.trim().toLocaleLowerCase() === name.toLocaleLowerCase())) throw new Error(`A ${MONITOR_FACILITY_COLLECTIONS[type].singular} with this name already exists.`);
+            record = { id: id || `mf-${Date.now()}-${monitorData.nextId++}`, name, barangay: value("barangay"), remarks: value("remarks") };
           } else {
             const barangay = value("barangay");
             if (!barangay || !name) throw new Error("Enter both the barangay and water source name.");
@@ -2173,7 +2348,8 @@
           closeMonitorModal();
           renderMonitorDashboard();
           renderMonitorModule();
-          toast(existing ? "Barangay record updated." : "Barangay record added.");
+          const recordLabel = MONITOR_FACILITY_COLLECTIONS[type] ? "Facility record" : "Barangay record";
+          toast(`${recordLabel} ${existing ? "updated." : "added."}`);
         } catch (error) {
           toast(error.message);
         }
@@ -2189,7 +2365,7 @@
         if (!saveMonitorData()) { monitorData = previous; return; }
         renderMonitorDashboard();
         renderMonitorModule();
-        toast("Barangay record deleted.");
+        toast(MONITOR_FACILITY_COLLECTIONS[type] ? "Facility record deleted." : "Barangay record deleted.");
       }
 
       function monitorCsvCell(value) { return `"${String(value ?? "").replace(/"/g, '""')}"`; }
@@ -2202,6 +2378,10 @@
         if (type === "consumers") return [
           ["Barangay Name", "Number of Consumers", "Reference Date", "Remarks"],
           ...monitorData.consumers.map(row => [row.name, row.count, row.date, row.remarks])
+        ];
+        if (MONITOR_FACILITY_COLLECTIONS[type]) return [
+          ["No.", "Name", "Barangay", "Remarks"],
+          ...monitorData[type].map((row, index) => [index + 1, row.name, row.barangay, row.remarks])
         ];
         return [
           ["Barangay Name", "Water Source Name", "Type", "Status", "Remarks"],
@@ -2216,11 +2396,16 @@
 
       function exportAllMonitorCsv() {
         const sections = [
-          ["WATER CONSUMPTION RECORDS", ...monitorCsvRows("consumption")],
-          ["CONSUMERS AS OF SEPTEMBER 2026", ...monitorCsvRows("consumers")],
-          ["ASSIGNED WATER SOURCES", ...monitorCsvRows("assignedSources")]
+          ["WATER CONSUMPTION RECORDS", monitorCsvRows("consumption")],
+          ["CONSUMERS AS OF SEPTEMBER 2026", monitorCsvRows("consumers")],
+          ["ASSIGNED WATER SOURCES", monitorCsvRows("assignedSources")],
+          ["SCHOOLS", monitorCsvRows("schools")],
+          ["BARANGAY HALLS / VENUES", monitorCsvRows("barangayHalls")],
+          ["COMMERCIAL ESTABLISHMENTS", monitorCsvRows("commercial")]
         ];
-        const contents = sections.map(section => section.map(row => row.map(monitorCsvCell).join(",")).join("\r\n")).join("\r\n\r\n");
+        const contents = sections.map(([title, rows]) =>
+          [[title], ...rows].map(row => row.map(monitorCsvCell).join(",")).join("\r\n")
+        ).join("\r\n\r\n");
         download("ginatilan-barangay-monitoring.csv", "\uFEFF" + contents, "text/csv;charset=utf-8");
       }
 
@@ -2240,7 +2425,10 @@
         const sheets = [
           monitorExcelSheet("Consumption", monitorCsvRows("consumption")),
           monitorExcelSheet("Consumers", monitorCsvRows("consumers")),
-          monitorExcelSheet("Water Sources", monitorCsvRows("assignedSources"))
+          monitorExcelSheet("Water Sources", monitorCsvRows("assignedSources")),
+          monitorExcelSheet("Schools", monitorCsvRows("schools")),
+          monitorExcelSheet("Barangay halls", monitorCsvRows("barangayHalls")),
+          monitorExcelSheet("Commercial", monitorCsvRows("commercial"))
         ].join("");
         const workbook = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">${sheets}</Workbook>`;
         download("ginatilan-barangay-monitoring.xls", workbook, "application/vnd.ms-excel;charset=utf-8");
@@ -2512,6 +2700,9 @@
       document.getElementById("monitorSourceSearch").addEventListener("input", renderMonitorSources);
       document.getElementById("monitorSourceFilter").addEventListener("change", renderMonitorSources);
       document.getElementById("monitorSourceHistorySelect").addEventListener("change", renderMonitorSources);
+      Object.keys(MONITOR_FACILITY_COLLECTIONS).forEach(type => {
+        document.getElementById(MONITOR_FACILITY_COLLECTIONS[type].searchId).addEventListener("input", () => renderMonitorFacilities(type));
+      });
       document.getElementById("monitorDashboardPeriod").addEventListener("change", renderMonitorDashboard);
       document.getElementById("monitorModalClose").addEventListener("click", closeMonitorModal);
       document.getElementById("monitorModalCancel").addEventListener("click", closeMonitorModal);

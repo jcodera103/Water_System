@@ -225,11 +225,30 @@ def map_layers():
                       for r in rows(con, """SELECT category, name, barangay, lat, lon, position_source
                                             FROM facilities WHERE lat IS NOT NULL AND lon IS NOT NULL
                                             ORDER BY category, name""")]
-        pipes = [{"type": "Feature",
-                  "properties": {"layer": "pipe", "name": r["name"], "diameter_mm": r["diameter_mm"],
-                                 "material": r["material"], "status": r["status"]},
-                  "geometry": {"type": "LineString", "coordinates": json.loads(r["coordinates"])}}
-                 for r in rows(con, "SELECT * FROM pipes")]
+        facility_categories = {
+            f"Facility line - {r['name']}": r["category"]
+            for r in rows(con, "SELECT name, category FROM facilities")
+        }
+        pipes = []
+        for r in rows(con, "SELECT * FROM pipes"):
+            name = r["name"] or ""
+            if name.startswith("Trunk main -"):
+                kind = "trunk"
+            elif name.startswith("Branch main"):
+                kind = "branch"
+            elif name.startswith("Service hose -"):
+                kind = "hose"
+            elif name.startswith("Facility line -"):
+                kind = "facility"
+            else:
+                kind = None
+
+            properties = {"layer": "pipe", "name": r["name"], "diameter_mm": r["diameter_mm"],
+                          "material": r["material"], "status": r["status"], "kind": kind}
+            if kind == "facility":
+                properties["category"] = facility_categories.get(name)
+            pipes.append({"type": "Feature", "properties": properties,
+                          "geometry": {"type": "LineString", "coordinates": json.loads(r["coordinates"])}})
         places = [point({"layer": "barangay", "name": r["name"], "consumers": r["consumers"]}, r["lon"], r["lat"])
                   for r in rows(con, """SELECT b.name, b.lat, b.lon,
                                         (SELECT count FROM consumers c WHERE c.barangay_id=b.id) AS consumers
@@ -241,6 +260,13 @@ def map_layers():
 
 # ---------- serve the existing page ----------
 INDEX = Path(__file__).with_name("index.html")
+SPRING_ICON = Path(__file__).with_name("static") / "spring-icon.png"
+
+@app.get("/static/spring-icon.png")
+def spring_icon():
+    if not SPRING_ICON.is_file():
+        raise HTTPException(404, "Spring icon not found")
+    return FileResponse(SPRING_ICON, media_type="image/png")
 
 @app.get("/")
 def home():
