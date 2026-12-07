@@ -35,8 +35,9 @@ class HouseholdIn(BaseModel):
     lon: Optional[float] = None
 
 class FacilityPositionIn(BaseModel):
-    lat: float
-    lon: float
+    lat: Optional[float] = None
+    lon: Optional[float] = None
+    daily_demand_lpd: Optional[float] = None
 
 class PipeIn(BaseModel):
     coordinates: List[List[float]]          # [[lon, lat], [lon, lat], ...]
@@ -54,6 +55,10 @@ def barangay_id(con, name: str) -> int:
     if not row:
         raise HTTPException(404, f"Unknown barangay: {name}")
     return row["id"]
+
+def validate_daily_volume(value: Optional[float], label: str):
+    if value is not None and (not math.isfinite(value) or value < 0):
+        raise HTTPException(400, f"{label} must be a non-negative number of liters.")
 
 def rows(con, sql, args=()):
     return [dict(r) for r in con.execute(sql, args).fetchall()]
@@ -114,6 +119,7 @@ def list_sources():
 
 @app.post("/api/sources")
 def add_source(s: SourceIn):
+    validate_daily_volume(s.available_lpd, "Available supply")
     with connect() as con:
         bid = barangay_id(con, s.barangay)
         cur = con.execute("""INSERT INTO water_sources (name, barangay_id, type, status, available_lpd, lat, lon, remarks)
@@ -123,6 +129,7 @@ def add_source(s: SourceIn):
 
 @app.put("/api/sources/{source_id}")
 def update_source(source_id: int, s: SourceIn):
+    validate_daily_volume(s.available_lpd, "Available supply")
     with connect() as con:
         bid = barangay_id(con, s.barangay)
         cur = con.execute("""UPDATE water_sources SET name=?, barangay_id=?, type=?, status=?,
@@ -161,22 +168,37 @@ def delete_household(household_id: int):
 @app.get("/api/facilities")
 def list_facilities():
     with connect() as con:
-        return rows(con, """SELECT id, category, name, barangay, lat, lon, position_source, remarks
+        return rows(con, """SELECT id, category, name, barangay, lat, lon, position_source, remarks,
+                                   daily_demand_lpd
                             FROM facilities ORDER BY category, name""")
 
 @app.put("/api/facilities/{facility_id}")
-def update_facility_position(facility_id: int, position: FacilityPositionIn):
-    if not math.isfinite(position.lat) or not -90 <= position.lat <= 90:
-        raise HTTPException(400, "Latitude must be between -90 and 90.")
-    if not math.isfinite(position.lon) or not -180 <= position.lon <= 180:
-        raise HTTPException(400, "Longitude must be between -180 and 180.")
+def update_facility(facility_id: int, update: FacilityPositionIn):
+    fields_set = getattr(update, "model_fields_set", update.__fields_set__)
+    has_position = "lat" in fields_set or "lon" in fields_set
+    if has_position:
+        if update.lat is None or not math.isfinite(update.lat) or not -90 <= update.lat <= 90:
+            raise HTTPException(400, "Latitude must be between -90 and 90.")
+        if update.lon is None or not math.isfinite(update.lon) or not -180 <= update.lon <= 180:
+            raise HTTPException(400, "Longitude must be between -180 and 180.")
+    if "daily_demand_lpd" in fields_set:
+        validate_daily_volume(update.daily_demand_lpd, "Daily demand")
+    assignments = []
+    values = []
+    if has_position:
+        assignments.extend(["lat=?", "lon=?", "position_source='manual'", "remarks='Coordinates entered manually.'"])
+        values.extend([update.lat, update.lon])
+    if "daily_demand_lpd" in fields_set:
+        assignments.append("daily_demand_lpd=?")
+        values.append(update.daily_demand_lpd)
+    if not assignments:
+        raise HTTPException(400, "Provide coordinates or a daily demand value.")
     with connect() as con:
-        cur = con.execute("""UPDATE facilities SET lat=?, lon=?, position_source='manual',
-                             remarks='Coordinates entered manually.'
-                             WHERE id=?""", (position.lat, position.lon, facility_id))
+        cur = con.execute(f"UPDATE facilities SET {', '.join(assignments)} WHERE id=?",
+                          (*values, facility_id))
         if not cur.rowcount:
             raise HTTPException(404, "Facility not found")
-        return {"updated": facility_id, "position_source": "manual"}
+        return {"updated": facility_id, "position_source": "manual" if has_position else None}
 
 
 # ---------- pipes ----------

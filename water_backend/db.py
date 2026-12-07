@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS facilities (
     lon REAL,
     position_source TEXT NOT NULL CHECK (position_source IN ('osm_named', 'simulated', 'manual')),
     remarks TEXT,
+    daily_demand_lpd REAL,
     UNIQUE (category, name)
 );
 CREATE TABLE IF NOT EXISTS pipes (
@@ -66,3 +67,6 @@ def init_db():
             con.execute("ALTER TABLE households ADD COLUMN simulated INTEGER NOT NULL DEFAULT 0")
         if "position_source" not in cols:
             con.execute("ALTER TABLE households ADD COLUMN position_source TEXT NOT NULL DEFAULT 'random'")
+        facility_cols = [r["name"] for r in con.execute("PRAGMA table_info(facilities)")]
+        if "daily_demand_lpd" not in facility_cols:
+            con.execute("ALTER TABLE facilities ADD COLUMN daily_demand_lpd REAL")

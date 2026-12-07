@@ -140,6 +140,10 @@
     .table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 15px; border-bottom: 1px solid var(--line); }
     .table-toolbar .panel-head { margin: 0; }
     .table-wrap { overflow-x: auto; }
+    .dashboard-volume-table { min-width: 680px; }
+    .dashboard-volume-input { width: 130px; height: 30px; padding: 0 7px; border: 1px solid #dce5ef; border-radius: 6px; color: #263953; background: #fff; font-size: 10px; }
+    .dashboard-volume-input:focus { outline: 2px solid rgb(40 116 223 / 15%); border-color: #74a3e6; }
+    .dashboard-volume-status { display: inline-block; color: #8491a4; font-size: 9px; white-space: nowrap; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
     th { padding: 10px 13px; color: #8491a4; background: #f8fafc; font-size: 8px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap; }
     td { padding: 11px 13px; border-top: 1px solid #edf1f5; color: #506177; font-size: 10px; vertical-align: middle; }
@@ -365,25 +369,26 @@
     <div class="main">
       <header class="topbar">
         <div class="top-left"><button class="menu-btn" id="menuBtn" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="crumb">Municipality of Ginatilan <span aria-hidden="true">/</span> <strong id="breadcrumb">Dashboard</strong></div></div>
-        <div class="top-right"><div class="demo-pill"><i class="dot"></i><span id="dataLabel">Illustrative sample data</span></div><div class="user-chip"><span>Administrator</span><span class="avatar">AD</span></div></div>
+        <div class="top-right"><div class="demo-pill"><i class="dot"></i><span id="dataLabel">Illustrative data</span></div><div class="user-chip"><span>Administrator</span><span class="avatar">AD</span></div></div>
       </header>
       <main>
         <section class="view active" id="view-dashboard">
           <div class="page-head"><div><h1>Dashboard overview</h1><p class="subtitle">A clear view of modeled water availability and community requirements.</p></div><div class="head-actions"><button class="btn" data-goto="reports">View reports</button><button class="btn btn-primary" data-goto="simulation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V5M4 20h17M8 16l4-5 3 2 5-8"/></svg>Run simulation</button></div></div>
-          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Illustrative demonstration data — not verified municipal measurements.</strong> Starting values are fictional examples for exploring the system. Replace them with verified local records before making planning decisions.</div></div>
+          <div class="notice" id="dashboardDataNotice" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Loading sources, households, and facilities from the backend…</div></div>
           <div class="metric-grid" id="dashboardMetrics"></div>
           <div class="two-up">
-            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply vs. daily demand</h2><p class="panel-sub">Illustrative modeled volumes by category · liters per day</p></div><div class="legend"><span><i></i>Available supply</span><span><i class="orange"></i>Demand</span></div></div><div class="chart-box" id="supplyChart"></div></section>
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply vs. daily demand</h2><p class="panel-sub">Backend records and editable assumptions · liters per day</p></div><div class="legend"><span><i></i>Available supply</span><span><i class="orange"></i>Demand</span></div></div><div class="chart-box" id="supplyChart"></div></section>
             <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply status</h2><p class="panel-sub">Based on the configured low-supply buffer</p></div></div><div class="status-wrap" id="dashboardStatus"></div></section>
           </div>
           <div class="lower-grid">
-            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Water source overview</h2><p class="panel-sub">Daily available volume by modeled source</p></div><button class="btn" data-goto="sources">Manage sources</button></div><div id="sourceOverview"></div></section>
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Water source overview</h2><p class="panel-sub">Edit daily available volume; blank values count as zero</p></div><button class="btn" id="manageDashboardSources">Manage sources</button></div><div id="sourceOverview"></div></section>
             <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Quick actions</h2><p class="panel-sub">Update the assumptions behind this view</p></div></div><div class="quick-list">
-              <button class="quick-item" data-goto="sources"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 20v-6l7-10 7 10v6"/></svg></span><span><span class="quick-title">Update water sources</span><span class="quick-sub">Edit production and available volumes</span></span></button>
-              <button class="quick-item" data-goto="records"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10H3zM9 20v-8h6v8"/></svg></span><span><span class="quick-title">Update population</span><span class="quick-sub">Manage household-area records</span></span></button>
+              <button class="quick-item" id="quickManageSources"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 20v-6l7-10 7 10v6"/></svg></span><span><span class="quick-title">Update water sources</span><span class="quick-sub">Manage database source records</span></span></button>
+              <button class="quick-item" data-goto="settings"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10H3zM9 20v-8h6v8"/></svg></span><span><span class="quick-title">Update population</span><span class="quick-sub">Adjust the residents-per-household setting</span></span></button>
               <button class="quick-item" data-goto="settings"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7a5 5 0 0 0-.5-1.2l.9-1.9-2.1-2.1-1.9.9a5 5 0 0 0-1.2-.5l-.7-2h-3l-.7 2a5 5 0 0 0-1.2.5l-1.9-.9-2.1 2.1.9 1.9a5 5 0 0 0-.5 1.2l-2 .7v3l2 .7a5 5 0 0 0 .5 1.2l-.9 1.9 2.1 2.1 1.9-.9a5 5 0 0 0 1.2.5l.7 2h3l.7-2a5 5 0 0 0 1.2-.5l1.9.9 2.1-2.1-.9-1.9a5 5 0 0 0 .5-1.2l2-.7Z" transform="translate(2 2) scale(.83)"/></svg></span><span><span class="quick-title">Adjust status threshold</span><span class="quick-sub">Configure the low-supply buffer</span></span></button>
             </div></section>
           </div>
+          <section class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 class="panel-title">Other demand by facility</h2><p class="panel-sub">Enter daily demand per facility; blank values count as zero</p></div></div><div id="facilityDemandOverview"></div></section>
           <section class="panel" style="margin-top:13px">
             <div class="panel-head"><div><h2 class="panel-title">Barangay consumption &amp; consumer records</h2><p class="panel-sub">Reference data · m³ (cb/m) · consumer counts as of September 2026</p></div><button class="btn" data-goto="monitoring">Open barangay monitoring</button></div>
             <div class="monitor-grid" id="monitorDashboardMetrics"></div>
@@ -484,10 +489,10 @@
 
         <section class="view" id="view-settings">
           <div class="page-head"><div><h1>Settings</h1><p class="subtitle">Configure status thresholds and manage locally saved demonstration data.</p></div></div>
-          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>This standalone demonstration saves data in this browser only. It has no login, backend, shared database, or connection to municipal systems.</div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Consumption assumptions and status thresholds are saved in this browser. Dashboard source and facility volumes are saved to the backend.</div></div>
           <div class="settings-grid">
             <section class="setting-card"><h2>Low-supply threshold</h2><p>When supply exceeds demand, classify the status as low when supply is at or below demand multiplied by this buffer. Demand above supply is always a shortage.</p><div class="field"><label for="threshold">Buffer above demand (%)</label><input id="threshold" type="number" min="0" max="500" step="1" required><span class="hint" id="thresholdHint"></span></div><div class="form-actions"><button class="btn btn-primary" id="saveThreshold">Save threshold</button></div></section>
-            <section class="setting-card"><h2>Consumption assumptions</h2><p>Residential demand is population × daily liters per person. Other demand is added separately.</p><div class="field"><label for="perPerson">Average daily use (L/person/day)</label><input id="perPerson" type="number" min="0" max="2000" step="1" required></div><div class="form-actions"><button class="btn btn-primary" id="savePerPerson">Save consumption</button></div></section>
+            <section class="setting-card"><h2>Consumption assumptions</h2><p>Residential demand is estimated residents × daily liters per person. When household member counts are blank, the residents-per-household setting is used.</p><div class="field"><label for="residentsPerHousehold">Residents per household</label><input id="residentsPerHousehold" type="number" min="0" max="50" step="0.1" required></div><div class="field"><label for="perPerson">Average daily use (L/person/day)</label><input id="perPerson" type="number" min="0" max="2000" step="1" required></div><div class="form-actions"><button class="btn btn-primary" id="savePerPerson">Save consumption assumptions</button></div></section>
             <section class="setting-card"><h2>Data backup and restore</h2><p>Download a JSON copy of current browser records or restore the original fictional values.</p><div style="display:grid;gap:8px"><button class="btn" id="backupData">Download JSON backup</button><button class="btn btn-danger" id="resetData">Restore illustrative demo data</button></div></section>
             <section class="setting-card"><h2>Data and model definitions</h2><p><strong>Available supply</strong> = sum of source daily available volumes. <strong>Total demand</strong> = residential + commercial + public facility demand. <strong>Balance</strong> = supply − total demand.</p><p style="margin-bottom:0">Storage capacity is not included in daily flow totals. The model does not simulate treatment loss, network leakage, storage dynamics, or daily seasonality.</p></section>
           </div>
@@ -711,6 +716,7 @@
           { id: "a3", name: "Sample Area C", households: 315, population: 1260 }
         ],
         perPerson: 68,
+        residentsPerHousehold: 4,
         commercial: 10000,
         public: 7000,
         threshold: 10,
@@ -732,9 +738,11 @@
       const balanceText = value => `${n(value) < 0 ? "−" : ""}${num(Math.abs(n(value)))}`;
       const sum = (arr, key) => arr.reduce((acc, item) => acc + n(item[key]), 0);
       let state = load();
+      let dashboardData = { loaded: false, error: "", sources: [], households: [], facilities: [] };
       let view = "dashboard";
       let modalType = "";
       let editId = "";
+      let backendSourceModal = false;
       let toastTimer;
       let simulationLabel = "Current baseline";
       let lastSimulation = null;
@@ -759,6 +767,7 @@
             ...copy(initial), ...data,
             sample: data.sample ?? data.illustrative ?? initial.sample,
             perPerson: data.perPerson ?? data.consumption ?? initial.perPerson,
+            residentsPerHousehold: data.residentsPerHousehold ?? initial.residentsPerHousehold,
             public: data.public ?? data.publicDemand ?? initial.public,
             sources,
             areas: Array.isArray(data.areas) ? data.areas : copy(initial.areas)
@@ -869,38 +878,193 @@
         return `Modeled supply is above demand outside the ${num(state.threshold)}% low-supply buffer. This is not a service guarantee.`;
       }
 
+      function dashboardTotals() {
+        const households = dashboardData.households.length;
+        const population = Math.round(dashboardData.households.reduce((total, household) =>
+          total + (household.members === null || household.members === undefined || household.members === ""
+            ? n(state.residentsPerHousehold)
+            : n(household.members)), 0));
+        const supply = sum(dashboardData.sources, "available_lpd");
+        const residential = population * n(state.perPerson);
+        const other = sum(dashboardData.facilities, "daily_demand_lpd");
+        const demand = residential + other;
+        const balance = supply - demand;
+        const threshold = 1 + Math.max(0, n(state.threshold)) / 100;
+        const status = demand > supply ? "shortage" : supply <= demand * threshold ? "low" : "sufficient";
+        return { supply, households, population, residential, other, demand, balance, threshold, status };
+      }
+
+      function setDataLabel() {
+        const entered = dashboardData.sources.some(source => source.available_lpd !== null && source.available_lpd !== undefined && source.available_lpd !== "")
+          || dashboardData.facilities.some(facility => facility.daily_demand_lpd !== null && facility.daily_demand_lpd !== undefined && facility.daily_demand_lpd !== "");
+        document.getElementById("dataLabel").textContent = entered ? "Entered data - not verified" : "Illustrative data";
+      }
+
+      async function loadDashboardData() {
+        try {
+          const responses = await Promise.all([
+            fetch("/api/sources"),
+            fetch("/api/households"),
+            fetch("/api/facilities")
+          ]);
+          const labels = ["sources", "households", "facilities"];
+          for (let index = 0; index < responses.length; index += 1) {
+            if (!responses[index].ok) {
+              const detail = await responses[index].text();
+              throw new Error(`Could not load ${labels[index]} (HTTP ${responses[index].status}): ${detail}`);
+            }
+          }
+          const [sources, households, facilities] = await Promise.all(responses.map(response => response.json()));
+          if (![sources, households, facilities].every(Array.isArray)) {
+            throw new Error("The dashboard API returned an unexpected data shape.");
+          }
+          dashboardData = { loaded: true, error: "", sources, households, facilities };
+          renderDashboard();
+          setDataLabel();
+          return true;
+        } catch (error) {
+          console.error("Could not load Dashboard data from the backend.", error);
+          dashboardData.loaded = false;
+          dashboardData.error = error instanceof Error ? error.message : String(error);
+          renderDashboard();
+          setDataLabel();
+          return false;
+        }
+      }
+
+      async function dashboardApiUpdate(url, payload, method = "PUT") {
+        const response = await fetch(url, {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) {
+          const detail = await response.text();
+          throw new Error(`HTTP ${response.status}${detail ? `: ${detail}` : ""}`);
+        }
+        return response.json();
+      }
+
+      async function saveDashboardSourceVolume(id) {
+        const source = dashboardData.sources.find(row => String(row.id) === String(id));
+        const input = [...document.querySelectorAll("[data-source-volume]")].find(element => element.dataset.sourceVolume === String(id));
+        if (!source || !input) return toast("Source volume field was not found. Reload Dashboard data and try again.");
+        const raw = input.value.trim();
+        const value = raw === "" ? null : Number(raw);
+        if (value !== null && (!Number.isFinite(value) || value < 0 || value > 1000000000)) {
+          return toast("Daily source volume must be between 0 and 1,000,000,000 liters.");
+        }
+        const payload = {
+          name: source.name,
+          barangay: source.barangay,
+          type: source.type,
+          status: source.status,
+          available_lpd: value,
+          lat: source.lat,
+          lon: source.lon,
+          remarks: source.remarks
+        };
+        try {
+          await dashboardApiUpdate(`/api/sources/${encodeURIComponent(source.id)}`, payload);
+          if (await loadDashboardData()) toast("Source volume saved to the backend.");
+          else toast("Source volume was saved, but Dashboard data could not be refreshed.");
+        } catch (error) {
+          console.error("Could not save source volume.", error);
+          toast(`Could not save source volume: ${error.message}`);
+        }
+      }
+
+      async function saveDashboardFacilityDemand(id) {
+        const facility = dashboardData.facilities.find(row => String(row.id) === String(id));
+        const input = [...document.querySelectorAll("[data-facility-demand]")].find(element => element.dataset.facilityDemand === String(id));
+        if (!facility || !input) return toast("Facility demand field was not found. Reload Dashboard data and try again.");
+        const raw = input.value.trim();
+        const value = raw === "" ? null : Number(raw);
+        if (value !== null && (!Number.isFinite(value) || value < 0 || value > 1000000000)) {
+          return toast("Daily facility demand must be between 0 and 1,000,000,000 liters.");
+        }
+        try {
+          await dashboardApiUpdate(`/api/facilities/${encodeURIComponent(facility.id)}`, { daily_demand_lpd: value });
+          if (await loadDashboardData()) toast("Facility demand saved to the backend.");
+          else toast("Facility demand was saved, but Dashboard data could not be refreshed.");
+        } catch (error) {
+          console.error("Could not save facility demand.", error);
+          toast(`Could not save facility demand: ${error.message}`);
+        }
+      }
+
       function renderDashboard() {
-        const t = totals();
+        const notice = document.querySelector("#dashboardDataNotice > div");
+        if (!dashboardData.loaded) {
+          const message = dashboardData.error
+            ? `Dashboard data could not be loaded: ${dashboardData.error}`
+            : "Loading sources, households, and facilities from the backend…";
+          notice.textContent = message;
+          document.getElementById("dashboardMetrics").innerHTML = metric("Total water supply", "—", "available liters per day", "Waiting for backend records", "droplet", "") +
+            metric("Total water demand", "—", "estimated liters per day", "Waiting for backend records", "demand", "orange") +
+            metric("Water balance", "—", "liters per day", "Waiting for backend records", "balance", "") +
+            metric("Households & average use", "—", "households · residents/day basis", "Waiting for backend records", "people", "");
+          document.getElementById("dashboardStatus").innerHTML = `<div class="empty">${html(dashboardData.error || "Loading dashboard data…")}</div>`;
+          document.getElementById("supplyChart").innerHTML = `<div class="empty">${html(dashboardData.error || "Loading dashboard data…")}</div>`;
+          document.getElementById("sourceOverview").innerHTML = `<div class="empty">${html(dashboardData.error || "Loading source records…")}</div>`;
+          document.getElementById("facilityDemandOverview").innerHTML = `<div class="empty">${html(dashboardData.error || "Loading facility records…")}</div>`;
+          renderMonitorDashboard();
+          return;
+        }
+        notice.textContent = "Sources, household counts, and facilities are loaded from backend records. Blank volumes are not assumed and count as zero. Residents use recorded household members where available; otherwise the saved residents-per-household setting is used.";
+        const t = dashboardTotals();
+        const residentsPerHousehold = n(state.residentsPerHousehold).toLocaleString("en-PH", { maximumFractionDigits: 1 });
         document.getElementById("dashboardMetrics").innerHTML =
-          metric("Total water supply", short(t.supply), "available liters per day", `${state.sources.length} modeled source records`, "droplet", "") +
+          metric("Total water supply", short(t.supply), "available liters per day", `${dashboardData.sources.length} database source records`, "droplet", "") +
           metric("Total water demand", short(t.demand), "estimated liters per day", `${short(t.residential)} residential · ${short(t.other)} other`, "demand", "orange") +
           metric("Water balance", `${t.balance < 0 ? "−" : ""}${short(Math.abs(t.balance))}`, "liters per day", t.balance < 0 ? "Estimated daily shortfall" : "Supply remaining after demand", "balance", t.balance < 0 ? "red" : "green") +
-          metric("Households & average use", num(t.households), "households · residents/day basis", `${num(t.population)} residents · ${num(state.perPerson)} L/person/day average`, "people", "");
+          metric("Households & average use", num(t.households), "households · residents/day basis", `${num(t.population)} estimated residents · ${residentsPerHousehold} residents/household · ${num(state.perPerson)} L/person/day`, "people", "");
         const color = t.status === "shortage" ? "var(--red)" : t.status === "low" ? "var(--orange)" : "var(--green)";
         document.getElementById("dashboardStatus").innerHTML = `<div>${badge(t.status)}<div class="status-number" style="color:${color}">${t.balance < 0 ? "−" : ""}${short(Math.abs(t.balance))}</div><div class="status-caption">L/day ${t.balance < 0 ? "estimated shortfall" : "remaining balance"}</div><p class="status-explain">${statusExplanation(t)}</p></div>`;
         renderSupplyChart(t);
-        const max = Math.max(1, ...state.sources.map(s => n(s.available)));
-        document.getElementById("sourceOverview").innerHTML = state.sources.length ? state.sources.slice(0, 5).map(source =>
-          `<div class="mini-source"><div><div class="source-title">${html(source.name)}</div><div class="source-sub">${html(source.type)}</div></div><div class="track"><span style="width:${Math.max(1, n(source.available) / max * 100)}%"></span></div><div class="source-number">${short(source.available)} L/day</div></div>`).join("") : '<div class="empty">No source records. Add a source to get started.</div>';
+        document.getElementById("sourceOverview").innerHTML = dashboardData.sources.length
+          ? `<div class="table-wrap"><table class="dashboard-volume-table"><thead><tr><th>Source</th><th>Barangay</th><th>Daily volume (L/day)</th><th>Saved value</th><th>Actions</th></tr></thead><tbody>${dashboardData.sources.map(source => {
+            const value = source.available_lpd;
+            const valueEntered = value !== null && value !== undefined && value !== "";
+            return `<tr><td><strong>${html(source.name)}</strong></td><td>${html(source.barangay || "—")}</td><td><input class="dashboard-volume-input" type="number" min="0" max="1000000000" step="1" value="${valueEntered ? html(value) : ""}" placeholder="No volume entered" aria-label="Daily available volume for ${html(source.name)}" data-source-volume="${html(source.id)}"></td><td><span class="dashboard-volume-status">${valueEntered ? `${num(value)} L/day` : "No volume entered"}</span></td><td><div class="actions"><button class="btn" data-save-source-volume="${html(source.id)}">Save volume</button><button class="icon-btn" data-edit-dashboard-source="${html(source.id)}" aria-label="Edit ${html(source.name)}" title="Edit source details">✎</button></div></td></tr>`;
+          }).join("")}</tbody></table></div>`
+          : '<div class="empty">No source records are available from the backend.</div>';
+        document.getElementById("facilityDemandOverview").innerHTML = dashboardData.facilities.length
+          ? `<div class="table-wrap"><table class="dashboard-volume-table"><thead><tr><th>Facility</th><th>Category</th><th>Barangay</th><th>Daily demand (L/day)</th><th>Saved value</th><th>Action</th></tr></thead><tbody>${dashboardData.facilities.map(facility => {
+            const value = facility.daily_demand_lpd;
+            const valueEntered = value !== null && value !== undefined && value !== "";
+            const category = { school: "School", barangay_hall: "Barangay hall", commercial: "Commercial" }[facility.category] || facility.category;
+            return `<tr><td><strong>${html(facility.name)}</strong></td><td>${html(category)}</td><td>${html(facility.barangay || "—")}</td><td><input class="dashboard-volume-input" type="number" min="0" max="1000000000" step="1" value="${valueEntered ? html(value) : ""}" placeholder="No volume entered" aria-label="Daily demand for ${html(facility.name)}" data-facility-demand="${html(facility.id)}"></td><td><span class="dashboard-volume-status">${valueEntered ? `${num(value)} L/day` : "No volume entered"}</span></td><td><button class="btn" data-save-facility-demand="${html(facility.id)}">Save demand</button></td></tr>`;
+          }).join("")}</tbody></table></div>`
+          : '<div class="empty">No facilities are available from the backend.</div>';
         renderMonitorDashboard();
       }
 
       function renderSupplyChart(t) {
+        const sourceVolume = source => n(source.available_lpd);
+        const categorized = dashboardData.sources.map(source => {
+          const type = String(source.type || "").toLocaleLowerCase();
+          if (type.includes("spring")) return { group: "spring", value: sourceVolume(source) };
+          if (type.includes("well")) return { group: "well", value: sourceVolume(source) };
+          if (type.includes("reservoir") || type.includes("tank")) return { group: "storage", value: sourceVolume(source) };
+          return { group: "other", value: sourceVolume(source) };
+        });
         const categories = [
-          { name: "Spring sources", value: sum(state.sources.filter(s => s.type === "Spring"), "available"), type: "supply" },
-          { name: "Deep wells", value: sum(state.sources.filter(s => s.type === "Deep well"), "available"), type: "supply" },
-          { name: "Reservoirs / tanks", value: sum(state.sources.filter(s => ["Reservoir", "Storage tank"].includes(s.type)), "available"), type: "supply" },
+          { name: "Spring sources", value: sum(categorized.filter(source => source.group === "spring"), "value"), type: "supply" },
+          { name: "Deep wells", value: sum(categorized.filter(source => source.group === "well"), "value"), type: "supply" },
+          { name: "Reservoirs / tanks", value: sum(categorized.filter(source => source.group === "storage"), "value"), type: "supply" },
+          { name: "Other sources", value: sum(categorized.filter(source => source.group === "other"), "value"), type: "supply" },
           { name: "Residential demand", value: t.residential, type: "demand" },
           { name: "Other demand", value: t.other, type: "demand" }
         ];
         const max = Math.max(1, ...categories.map(c => c.value));
         const width = 620, left = 139, right = 54, span = width - left - right;
         const rows = categories.map((item, index) => {
-          const y = 17 + index * 31, w = item.value ? Math.max(2, item.value / max * span) : 0;
+          const y = 16 + index * 28, w = item.value ? Math.max(2, item.value / max * span) : 0;
           const fill = item.type === "supply" ? "#438be3" : "#ee9860";
           return `<text x="0" y="${y + 11}">${html(item.name)}</text><rect x="${left}" y="${y}" width="${span}" height="13" rx="4" fill="#f0f3f7"/><rect x="${left}" y="${y}" width="${w}" height="13" rx="4" fill="${fill}"/><text x="${Math.min(width - 1, left + w + 6)}" y="${y + 11}">${short(item.value)}</text>`;
         }).join("");
-        document.getElementById("supplyChart").innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} 178" role="img" aria-label="Bar chart comparing modeled supply categories and estimated demand in liters per day">${rows}<text x="${left}" y="177">L/day · rounded for display</text></svg>`;
+        document.getElementById("supplyChart").innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} 203" role="img" aria-label="Bar chart comparing database supply and estimated demand in liters per day">${rows}<text x="${left}" y="198">L/day · rounded for display</text></svg>`;
       }
 
       function renderMonitorDashboard() {
@@ -1074,7 +1238,7 @@
         if (name === "forecast") renderForecast();
         if (name === "reports") renderReports();
         if (name === "settings") renderSettings();
-        document.getElementById("dataLabel").textContent = state.sample ? "Illustrative sample data" : "User-entered data";
+        setDataLabel();
       }
 
       function renderSources() {
@@ -2171,7 +2335,7 @@
 
 
       function renderSimulation() {
-        const t = totals();
+        const t = dashboardData.loaded ? dashboardTotals() : totals();
         simulationLabel = "Current baseline";
         document.getElementById("simSupply").value = t.supply;
         document.getElementById("simHouseholds").value = t.households;
@@ -2258,6 +2422,7 @@
       function renderSettings() {
         document.getElementById("threshold").value = n(state.threshold);
         document.getElementById("perPerson").value = n(state.perPerson);
+        document.getElementById("residentsPerHousehold").value = n(state.residentsPerHousehold);
         document.getElementById("thresholdHint").textContent = `A ${num(state.threshold)}% buffer classifies supply up to ${num(100 + n(state.threshold))}% of demand as low.`;
       }
 
@@ -2436,7 +2601,7 @@
 
       function renderAll() {
         renderDashboard();
-        document.getElementById("dataLabel").textContent = state.sample ? "Illustrative sample data" : "User-entered data";
+        setDataLabel();
         renderView(view);
       }
 
@@ -2457,8 +2622,8 @@
         return saved;
       }
 
-      function field(label, name, value, type, attrs) {
-        const required = ["location", "latitude", "longitude", "barangay"].includes(name) ? "" : "required";
+      function field(label, name, value, type, attrs, optional = false) {
+        const required = optional || ["location", "latitude", "longitude", "barangay"].includes(name) ? "" : "required";
         return `<div class="field"><label for="record-${name}">${label}</label><input id="record-${name}" name="${name}" type="${type || "text"}" value="${html(value ?? "")}" ${attrs || ""} ${required}></div>`;
       }
 
@@ -2466,16 +2631,28 @@
         return `<div class="field"><label for="record-${name}">${label}</label><select id="record-${name}" name="${name}" required>${options.map(option => `<option ${option === value ? "selected" : ""}>${html(option)}</option>`).join("")}</select></div>`;
       }
 
-      function openModal(type, id) {
+      function openModal(type, id, useBackend = false) {
         modalType = type;
         editId = id || "";
-        const existing = id ? (type === "source" ? state.sources : state.areas).find(row => row.id === id) : null;
+        backendSourceModal = type === "source" && useBackend;
+        const backendSource = backendSourceModal && id
+          ? dashboardData.sources.find(row => String(row.id) === String(id))
+          : null;
+        if (backendSourceModal && id && !backendSource) {
+          toast("That database source is not available. Reload Dashboard data and try again.");
+          return;
+        }
+        const existing = backendSource || (id ? (type === "source" ? state.sources : state.areas).find(row => row.id === id) : null);
         const title = `${existing ? "Edit" : "Add"} ${type === "source" ? "water source" : "area record"}`;
         document.getElementById("modalTitle").textContent = title;
-        document.getElementById("modalSub").textContent = type === "source" ? "Enter the daily production, available volume, storage, and distribution. Coordinates and a served barangay are optional and only used for map placement." : "Enter an area's household and resident totals.";
+        document.getElementById("modalSub").textContent = backendSourceModal
+          ? "Edit a database source record. A blank available volume remains unentered."
+          : type === "source" ? "Enter the daily production, available volume, storage, and distribution. Coordinates and a served barangay are optional and only used for map placement." : "Enter an area's household and resident totals.";
         document.getElementById("modalSave").textContent = existing ? "Save changes" : "Add record";
-        document.getElementById("modalFields").innerHTML = type === "source"
-          ? `<div class="form-grid">${field("Source name", "name", existing?.name || "")}${selectField("Source type", "type", existing?.type || "Spring", ["Spring", "Deep well", "Reservoir", "Storage tank", "Other"])}${field("Daily production (L/day)", "production", existing?.production ?? "", "number", 'min="0" max="1000000000" step="1"')}${field("Daily available supply (L/day)", "available", existing?.available ?? "", "number", 'min="0" max="1000000000" step="1"')}${field("Storage capacity (m³)", "storage", existing?.storage ?? "0", "number", 'min="0" max="1000000000" step="0.1"')}${field("Daily distribution (L/day)", "distribution", existing?.distribution ?? "0", "number", 'min="0" max="1000000000" step="1"')}${field("Location note (optional)", "location", existing?.location || "")}${field("Latitude (optional)", "latitude", existing?.latitude ?? "", "number", 'min="-90" max="90" step="any"')}${field("Longitude (optional)", "longitude", existing?.longitude ?? "", "number", 'min="-180" max="180" step="any"')}${field("Served barangay (optional)", "barangay", existing?.barangay || "", "text", 'list="barangayOptions" placeholder="Use a mapped barangay name"')}<datalist id="barangayOptions">${barangayNames.map(name => `<option value="${html(name)}"></option>`).join("")}</datalist></div>`
+        document.getElementById("modalFields").innerHTML = type === "source" && backendSourceModal
+          ? `<div class="form-grid">${field("Source name", "name", existing?.name || "")}<div class="field"><label for="record-type">Source type</label><select id="record-type" name="type"><option value="" ${!existing?.type ? "selected" : ""}>Not specified</option>${["Spring", "Deep well", "Reservoir", "Storage tank", "Other"].map(option => `<option value="${html(option)}" ${option === existing?.type ? "selected" : ""}>${html(option)}</option>`).join("")}</select></div>${field("Daily available supply (L/day)", "available", existing?.available_lpd ?? "", "number", 'min="0" max="1000000000" step="1" placeholder="No volume entered"', true)}${field("Location note (optional)", "location", existing?.remarks || "")}${field("Latitude (optional)", "latitude", existing?.lat ?? "", "number", 'min="-90" max="90" step="any"')}${field("Longitude (optional)", "longitude", existing?.lon ?? "", "number", 'min="-180" max="180" step="any"')}<div class="field"><label for="record-barangay">Served barangay</label><input id="record-barangay" name="barangay" type="text" value="${html(existing?.barangay || "")}" list="barangayOptions" required></div><datalist id="barangayOptions">${barangayNames.map(name => `<option value="${html(name)}"></option>`).join("")}</datalist></div>`
+          : type === "source"
+            ? `<div class="form-grid">${field("Source name", "name", existing?.name || "")}${selectField("Source type", "type", existing?.type || "Spring", ["Spring", "Deep well", "Reservoir", "Storage tank", "Other"])}${field("Daily production (L/day)", "production", existing?.production ?? "", "number", 'min="0" max="1000000000" step="1"')}${field("Daily available supply (L/day)", "available", existing?.available ?? "", "number", 'min="0" max="1000000000" step="1"')}${field("Storage capacity (m³)", "storage", existing?.storage ?? "0", "number", 'min="0" max="1000000000" step="0.1"')}${field("Daily distribution (L/day)", "distribution", existing?.distribution ?? "0", "number", 'min="0" max="1000000000" step="1"')}${field("Location note (optional)", "location", existing?.location || "")}${field("Latitude (optional)", "latitude", existing?.latitude ?? "", "number", 'min="-90" max="90" step="any"')}${field("Longitude (optional)", "longitude", existing?.longitude ?? "", "number", 'min="-180" max="180" step="any"')}${field("Served barangay (optional)", "barangay", existing?.barangay || "", "text", 'list="barangayOptions" placeholder="Use a mapped barangay name"')}<datalist id="barangayOptions">${barangayNames.map(name => `<option value="${html(name)}"></option>`).join("")}</datalist></div>`
           : `<div class="form-grid">${field("Area / barangay name", "name", existing?.name || "")}${field("Number of households", "households", existing?.households ?? "", "number", 'min="0" max="10000000" step="1"')}${field("Number of residents", "population", existing?.population ?? "", "number", 'min="0" max="100000000" step="1"')}</div>`;
         document.getElementById("modalBackdrop").classList.add("open");
         setTimeout(() => document.querySelector("#modalFields input, #modalFields select")?.focus(), 0);
@@ -2485,6 +2662,7 @@
         document.getElementById("modalBackdrop").classList.remove("open");
         document.getElementById("recordForm").reset();
         editId = "";
+        backendSourceModal = false;
       }
 
       function closeSidebar() {
@@ -2546,17 +2724,57 @@
       });
       document.getElementById("scrim").addEventListener("click", closeSidebar);
       document.getElementById("addSource").addEventListener("click", () => openModal("source"));
+      document.getElementById("manageDashboardSources").addEventListener("click", () => openModal("source", "", true));
+      document.getElementById("quickManageSources").addEventListener("click", () => openModal("source", "", true));
       document.getElementById("addArea").addEventListener("click", () => openModal("area"));
       document.getElementById("modalClose").addEventListener("click", closeModal);
       document.getElementById("modalCancel").addEventListener("click", closeModal);
       document.getElementById("modalBackdrop").addEventListener("click", event => { if (event.target.id === "modalBackdrop") closeModal(); });
 
-      document.getElementById("recordForm").addEventListener("submit", event => {
+      document.getElementById("recordForm").addEventListener("submit", async event => {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
         const name = String(data.get("name") || "").trim();
         if (!name) return toast("A record name is required.");
         const read = key => Number(data.get(key));
+        if (modalType === "source" && backendSourceModal) {
+          const rawAvailable = String(data.get("available") ?? "").trim();
+          const available = rawAvailable === "" ? null : Number(rawAvailable);
+          if (available !== null && (!Number.isFinite(available) || available < 0 || available > 1000000000)) {
+            return toast("Daily available supply must be between 0 and 1,000,000,000 liters.");
+          }
+          const latitude = data.get("latitude") === "" ? null : Number(data.get("latitude"));
+          const longitude = data.get("longitude") === "" ? null : Number(data.get("longitude"));
+          if ((latitude === null && longitude !== null) || (latitude !== null && longitude === null) ||
+            (latitude !== null && (!Number.isFinite(latitude) || latitude < -90 || latitude > 90)) ||
+            (longitude !== null && (!Number.isFinite(longitude) || longitude < -180 || longitude > 180))) {
+            return toast("Enter both valid decimal-degree coordinates, or leave both blank.");
+          }
+          const barangay = String(data.get("barangay") || "").trim();
+          if (!barangay) return toast("A served barangay is required for database source records.");
+          const previous = dashboardData.sources.find(source => String(source.id) === String(editId));
+          const payload = {
+            name,
+            barangay,
+            type: String(data.get("type") || "").trim() || null,
+            status: previous?.status ?? null,
+            available_lpd: available,
+            lat: latitude,
+            lon: longitude,
+            remarks: String(data.get("location") || "").trim() || null
+          };
+          const editing = Boolean(editId);
+          try {
+            await dashboardApiUpdate(editing ? `/api/sources/${encodeURIComponent(editId)}` : "/api/sources", payload, editing ? "PUT" : "POST");
+            closeModal();
+            if (await loadDashboardData()) toast(editing ? "Source record saved to the backend." : "Source record added to the backend.");
+            else toast("Source record was saved, but Dashboard data could not be refreshed.");
+          } catch (error) {
+            console.error("Could not save database source record.", error);
+            toast(`Could not save source record: ${error.message}`);
+          }
+          return;
+        }
         const fields = modalType === "source"
           ? [["production", 1000000000, false], ["available", 1000000000, false], ["storage", 1000000000, false], ["distribution", 1000000000, false]]
           : [["households", 10000000, true], ["population", 100000000, true]];
@@ -2586,6 +2804,21 @@
 
       document.addEventListener("click", event => {
         const target = event.target;
+        const saveSourceVolume = target.closest("[data-save-source-volume]");
+        const saveFacilityDemand = target.closest("[data-save-facility-demand]");
+        const editDashboardSource = target.closest("[data-edit-dashboard-source]");
+        if (saveSourceVolume) {
+          saveDashboardSourceVolume(saveSourceVolume.dataset.saveSourceVolume);
+          return;
+        }
+        if (saveFacilityDemand) {
+          saveDashboardFacilityDemand(saveFacilityDemand.dataset.saveFacilityDemand);
+          return;
+        }
+        if (editDashboardSource) {
+          openModal("source", editDashboardSource.dataset.editDashboardSource, true);
+          return;
+        }
         const editSource = target.closest("[data-edit-source]");
         const deleteSource = target.closest("[data-delete-source]");
         const editArea = target.closest("[data-edit-area]");
@@ -2659,10 +2892,19 @@
         if (touchData()) toast("Low-supply threshold saved.");
       });
       document.getElementById("savePerPerson").addEventListener("click", () => {
-        const input = document.getElementById("perPerson"), value = Number(input.value);
-        if (input.value.trim() === "" || !Number.isFinite(value) || value < 0 || value > 2000) return toast("Daily consumption must be between 0 and 2,000 liters per person.");
-        state.perPerson = value;
-        if (touchData()) toast("Consumption assumption saved.");
+        const perPersonInput = document.getElementById("perPerson");
+        const residentsInput = document.getElementById("residentsPerHousehold");
+        const perPerson = Number(perPersonInput.value);
+        const residentsPerHousehold = Number(residentsInput.value);
+        if (perPersonInput.value.trim() === "" || !Number.isFinite(perPerson) || perPerson < 0 || perPerson > 2000) {
+          return toast("Daily consumption must be between 0 and 2,000 liters per person.");
+        }
+        if (residentsInput.value.trim() === "" || !Number.isFinite(residentsPerHousehold) || residentsPerHousehold < 0 || residentsPerHousehold > 50) {
+          return toast("Residents per household must be between 0 and 50.");
+        }
+        state.perPerson = perPerson;
+        state.residentsPerHousehold = residentsPerHousehold;
+        if (touchData()) toast("Consumption assumptions saved.");
       });
       document.getElementById("exportSources").addEventListener("click", exportSourceCsv);
       document.getElementById("exportAreas").addEventListener("click", exportAreaCsv);
@@ -2714,7 +2956,8 @@
       document.getElementById("monitorExportAllCsv").addEventListener("click", exportAllMonitorCsv);
       document.getElementById("monitorExportExcel").addEventListener("click", exportMonitorExcel);
       renderDashboard();
-      document.getElementById("dataLabel").textContent = state.sample ? "Illustrative sample data" : "User-entered data";
+      setDataLabel();
+      loadDashboardData();
     })();
   </script>
 </body>
