@@ -29,6 +29,17 @@ CREATE TABLE IF NOT EXISTS households (
     simulated INTEGER NOT NULL DEFAULT 0,  -- 1 = generated position, not surveyed
     position_source TEXT NOT NULL DEFAULT 'random'  -- random | osm_building | osm_road
 );
+CREATE TABLE IF NOT EXISTS facilities (
+    id INTEGER PRIMARY KEY,
+    category TEXT NOT NULL CHECK (category IN ('school', 'barangay_hall', 'commercial')),
+    name TEXT NOT NULL,
+    barangay TEXT,
+    lat REAL,
+    lon REAL,
+    position_source TEXT NOT NULL CHECK (position_source IN ('osm_named', 'simulated', 'manual')),
+    remarks TEXT,
+    UNIQUE (category, name)
+);
 CREATE TABLE IF NOT EXISTS pipes (
     id INTEGER PRIMARY KEY, name TEXT, source_id INTEGER REFERENCES water_sources(id),
     barangay_id INTEGER REFERENCES barangays(id),

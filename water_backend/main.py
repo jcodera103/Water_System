@@ -1,4 +1,5 @@
 import json
+import math
 from pathlib import Path
 from typing import List, Optional
 
@@ -32,6 +33,10 @@ class HouseholdIn(BaseModel):
     status: Optional[str] = None
     lat: Optional[float] = None
     lon: Optional[float] = None
+
+class FacilityPositionIn(BaseModel):
+    lat: float
+    lon: float
 
 class PipeIn(BaseModel):
     coordinates: List[List[float]]          # [[lon, lat], [lon, lat], ...]
@@ -152,6 +157,28 @@ def delete_household(household_id: int):
         return {"deleted": household_id}
 
 
+# ---------- non-household facilities ----------
+@app.get("/api/facilities")
+def list_facilities():
+    with connect() as con:
+        return rows(con, """SELECT id, category, name, barangay, lat, lon, position_source, remarks
+                            FROM facilities ORDER BY category, name""")
+
+@app.put("/api/facilities/{facility_id}")
+def update_facility_position(facility_id: int, position: FacilityPositionIn):
+    if not math.isfinite(position.lat) or not -90 <= position.lat <= 90:
+        raise HTTPException(400, "Latitude must be between -90 and 90.")
+    if not math.isfinite(position.lon) or not -180 <= position.lon <= 180:
+        raise HTTPException(400, "Longitude must be between -180 and 180.")
+    with connect() as con:
+        cur = con.execute("""UPDATE facilities SET lat=?, lon=?, position_source='manual',
+                             remarks='Coordinates entered manually.'
+                             WHERE id=?""", (position.lat, position.lon, facility_id))
+        if not cur.rowcount:
+            raise HTTPException(404, "Facility not found")
+        return {"updated": facility_id, "position_source": "manual"}
+
+
 # ---------- pipes ----------
 @app.get("/api/pipes")
 def list_pipes():
@@ -193,6 +220,11 @@ def map_layers():
                   for r in rows(con, """SELECT h.code, h.name, b.name AS barangay, h.members, h.meter_no, h.lat, h.lon, h.simulated
                                         FROM households h JOIN barangays b ON b.id=h.barangay_id
                                         WHERE h.lat IS NOT NULL AND h.lon IS NOT NULL""")]
+        facilities = [point({"category": r["category"], "name": r["name"], "barangay": r["barangay"],
+                             "simulated": r["position_source"] == "simulated"}, r["lon"], r["lat"])
+                      for r in rows(con, """SELECT category, name, barangay, lat, lon, position_source
+                                            FROM facilities WHERE lat IS NOT NULL AND lon IS NOT NULL
+                                            ORDER BY category, name""")]
         pipes = [{"type": "Feature",
                   "properties": {"layer": "pipe", "name": r["name"], "diameter_mm": r["diameter_mm"],
                                  "material": r["material"], "status": r["status"]},
@@ -203,7 +235,8 @@ def map_layers():
                                         (SELECT count FROM consumers c WHERE c.barangay_id=b.id) AS consumers
                                         FROM barangays b WHERE b.lat IS NOT NULL""")]
     fc = lambda feats: {"type": "FeatureCollection", "features": feats}
-    return {"barangays": fc(places), "sources": fc(sources), "households": fc(houses), "pipes": fc(pipes)}
+    return {"barangays": fc(places), "sources": fc(sources), "households": fc(houses),
+            "facilities": fc(facilities), "pipes": fc(pipes)}
 
 
 # ---------- serve the existing page ----------
