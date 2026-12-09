@@ -407,6 +407,79 @@
       #view-sources .source-group-label { flex-wrap: wrap; }
       #view-sources .source-group-total { margin-left: auto; }
     }
+    #view-dashboard { color: #242424; background: #fff; }
+    #view-dashboard .page-head { align-items: center; margin-bottom: 10px; }
+    #view-dashboard h1 { color: #222; font-size: 17px; font-weight: 650; letter-spacing: 0; }
+    #view-dashboard .subtitle { margin-top: 2px; color: #777; font-size: 11px; }
+    #view-dashboard .head-actions { gap: 6px; }
+    #view-dashboard .head-actions .btn { min-height: 28px; padding: 0 10px; border-color: #d3d3d3; border-radius: 9px; color: #333; background: #fff; font-size: 10px; font-weight: 500; }
+    #view-dashboard .head-actions .btn-primary { border-color: #d3d3d3; color: #333; background: #fff; }
+    #view-dashboard #dashboardDataNotice { display: none; }
+    #view-dashboard #dashboardDataNotice.is-visible { display: flex; }
+    #view-dashboard .lower-grid,
+    #view-dashboard #facilityDemandPanel,
+    #view-dashboard > .footer-note { display: none; }
+    #view-dashboard .metric-grid { gap: 8px; margin-bottom: 10px; }
+    #view-dashboard .metric { min-height: 59px; padding: 9px 12px; border: 0; border-radius: 10px; background: #f2f2f2; box-shadow: none; }
+    #view-dashboard .metric-head { color: #707070; font-size: 11px; font-weight: 500; }
+    #view-dashboard .metric-icon,
+    #view-dashboard .metric-unit,
+    #view-dashboard .metric-foot { display: none; }
+    #view-dashboard .metric-value { margin-top: 3px; color: #222; font-size: 18px; font-weight: 650; letter-spacing: 0; }
+    #view-dashboard #dashboardMetrics .metric:nth-child(3) .metric-value { color: #16812d; }
+    #view-dashboard .two-up { grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 8px; margin-bottom: 10px; }
+    #view-dashboard .panel { padding: 13px 14px; border-color: #e0e0e0; border-radius: 12px; box-shadow: none; }
+    #view-dashboard .panel-head { align-items: center; margin-bottom: 8px; }
+    #view-dashboard .panel-title { color: #292929; font-size: 13px; font-weight: 700; }
+    #view-dashboard .panel-sub { color: #777; font-size: 11px; }
+    #view-dashboard .legend { display: none; }
+    #view-dashboard .chart-box { min-height: 0; }
+    #view-dashboard .dashboard-volume-row { display: grid; grid-template-columns: 68px minmax(0, 1fr) 52px; align-items: center; gap: 10px; margin: 8px 0; font-size: 11px; }
+    #view-dashboard .dashboard-volume-label { color: #333; }
+    #view-dashboard .dashboard-stacked-bar { display: flex; height: 18px; overflow: hidden; gap: 2px; border-radius: 5px; background: #e5e5e5; }
+    #view-dashboard .dashboard-stacked-bar span { display: block; height: 100%; }
+    #view-dashboard .dashboard-volume-total { color: #333; text-align: right; white-space: nowrap; }
+    #view-dashboard .status-wrap { min-height: 70px; }
+    #view-dashboard .badge { padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 500; }
+    #view-dashboard .badge i { display: none; }
+    #view-dashboard .badge.sufficient { color: #147c25; background: #ddf2df; }
+    #view-dashboard .status-number { margin: 7px 0; font-size: 24px; font-weight: 700; letter-spacing: -.3px; }
+    #view-dashboard .status-caption,
+    #view-dashboard .status-explain { display: none; }
+    #view-dashboard .dx-meter { height: 8px; border-radius: 99px; background: #e5e5e5; }
+    #view-dashboard .dx-meter span { border-radius: inherit; }
+    #view-dashboard .monitor-grid { gap: 8px; margin: 8px 0 9px; }
+    #view-dashboard .monitor-summary { min-height: 54px; padding: 9px 11px; border: 0; border-radius: 10px; background: #f2f2f2; }
+    #view-dashboard .monitor-summary span { color: #707070; font-size: 11px; }
+    #view-dashboard .monitor-summary strong { margin-top: 3px; color: #222; font-size: 16px; font-weight: 600; }
+    #view-dashboard .monitor-summary small { display: none; }
+    #view-dashboard .monitor-period-select,
+    #view-dashboard #monitorDashboardRank { display: none; }
+    #view-dashboard #monitorChartHeader { display: none; }
+    #view-dashboard .monitor-chart { min-height: 0; padding: 0; }
+    #view-dashboard .monitor-bar-row { display: grid; width: 100%; grid-template-columns: 68px minmax(0, 1fr) 64px 54px; align-items: center; gap: 9px; padding: 6px 7px; border: 0; border-radius: 6px; color: #333; background: transparent; text-align: left; }
+    #view-dashboard .monitor-bar-row:hover { background: #f4f7fb; }
+    #view-dashboard .monitor-bar-row.selected { background: #e4efff; }
+    #view-dashboard .monitor-bar-label { color: #444; font-size: 11px; }
+    #view-dashboard .monitor-bar-track { height: 10px; overflow: hidden; border-radius: 4px; background: #e4e4e4; }
+    #view-dashboard .monitor-bar-track span { display: block; height: 100%; border-radius: inherit; background: #2b80e5; }
+    #view-dashboard .monitor-bar-value { color: #333; font-size: 11px; text-align: right; white-space: nowrap; }
+    #view-dashboard .monitor-bar-delta { color: #777; font-size: 10px; text-align: right; white-space: nowrap; }
+    #view-dashboard .monitor-bar-delta.up { color: #a96800; }
+    #view-dashboard .monitor-bar-delta.down { color: #16812d; }
+    #view-dashboard .monitor-note { margin: 8px 0 0; font-size: 10px; }
+    @media (max-width: 760px) {
+      #view-dashboard .two-up { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      #view-dashboard .page-head { align-items: flex-start; }
+      #view-dashboard .head-actions .btn { flex: 0 1 auto; }
+      #view-dashboard .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #view-dashboard .metric { min-height: 59px; }
+      #view-dashboard .panel { padding: 12px; }
+      #view-dashboard .dashboard-volume-row { grid-template-columns: 58px minmax(0, 1fr) 48px; gap: 7px; }
+      #view-dashboard .monitor-bar-row { grid-template-columns: 57px minmax(0, 1fr) 57px 45px; gap: 6px; padding-right: 4px; padding-left: 4px; }
+    }
     @media print {
       .sidebar, .topbar, .head-actions, .notice, .footer-note, .btn, .actions, .scenario-list, .map-toolbar { display: none !important; }
       .main { margin: 0; }
@@ -821,12 +894,12 @@
       </header>
       <main>
         <section class="view active" id="view-dashboard">
-          <div class="page-head"><div><h1>Dashboard overview</h1><p class="subtitle">A clear view of modeled water availability and community requirements.</p></div><div class="head-actions"><button class="btn" data-goto="reports">View reports</button><button class="btn btn-primary" data-goto="simulation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V5M4 20h17M8 16l4-5 3 2 5-8"/></svg>Run simulation</button></div></div>
+          <div class="page-head"><div><h1>Dashboard overview</h1><p class="subtitle">Modeled water availability and community requirements</p></div><div class="head-actions"><button class="btn" data-goto="reports">View reports</button><button class="btn btn-primary" data-goto="simulation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V5M4 20h17M8 16l4-5 3 2 5-8"/></svg>Run simulation</button></div></div>
           <div class="notice" id="dashboardDataNotice" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Loading sources, households, and facilities from the backend…</div></div>
           <div class="metric-grid" id="dashboardMetrics"></div>
           <div class="two-up">
-            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply vs. daily demand</h2><p class="panel-sub">Backend records and editable assumptions · liters per day</p></div><div class="legend"><span><i></i>Available supply</span><span><i class="orange"></i>Demand</span></div></div><div class="chart-box" id="supplyChart"></div></section>
-            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply status</h2><p class="panel-sub">Based on the configured low-supply buffer</p></div></div><div class="status-wrap" id="dashboardStatus"></div></section>
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply vs. daily demand</h2><p class="panel-sub">Liters per day</p></div><div class="legend"><span><i></i>Available supply</span><span><i class="orange"></i>Demand</span></div></div><div class="chart-box" id="supplyChart"></div></section>
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply status</h2><p class="panel-sub">Low-supply buffer applied</p></div></div><div class="status-wrap" id="dashboardStatus"></div></section>
           </div>
           <div class="lower-grid">
             <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Quick actions</h2><p class="panel-sub">Update the assumptions behind this view</p></div></div><div class="quick-list">
@@ -835,11 +908,11 @@
               <button class="quick-item" data-goto="settings"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7a5 5 0 0 0-.5-1.2l.9-1.9-2.1-2.1-1.9.9a5 5 0 0 0-1.2-.5l-.7-2h-3l-.7 2a5 5 0 0 0-1.2.5l-1.9-.9-2.1 2.1.9 1.9a5 5 0 0 0-.5 1.2l-2 .7v3l2 .7a5 5 0 0 0 .5 1.2l-.9 1.9 2.1 2.1 1.9-.9a5 5 0 0 0 1.2.5l.7 2h3l.7-2a5 5 0 0 0 1.2-.5l1.9.9 2.1-2.1-.9-1.9a5 5 0 0 0 .5-1.2l2-.7Z" transform="translate(2 2) scale(.83)"/></svg></span><span><span class="quick-title">Adjust status threshold</span><span class="quick-sub">Configure the low-supply buffer</span></span></button>
             </div></section>
           </div>
-          <section class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 class="panel-title">Other demand by facility</h2><p class="panel-sub">Enter daily demand per facility; blank values count as zero</p></div></div><div id="facilityDemandOverview"></div></section>
+          <section class="panel" id="facilityDemandPanel" style="margin-top:13px"><div class="panel-head"><div><h2 class="panel-title">Other demand by facility</h2><p class="panel-sub">Enter daily demand per facility; blank values count as zero</p></div></div><div id="facilityDemandOverview"></div></section>
           <section class="panel" style="margin-top:13px">
             <div class="panel-head"><div><h2 class="panel-title">Barangay consumption &amp; consumer records</h2><p class="panel-sub">Reference data · m³ (cb/m) · consumer counts as of September 2026</p></div><button class="btn" data-goto="monitoring">Open barangay monitoring</button></div>
             <div class="monitor-grid" id="monitorDashboardMetrics"></div>
-            <div class="panel-head"><div><h2 class="panel-title">Consumption by period</h2><p class="panel-sub">Totals calculated from the provided barangay values · January–August 2026</p></div><select class="monitor-inline-select" id="monitorDashboardPeriod" aria-label="Barangay comparison period"></select></div>
+            <div class="panel-head" id="monitorChartHeader"><div><h2 class="panel-title">Consumption by period</h2><p class="panel-sub">Monthly consumption totals · m³ (cb/m)</p></div><select class="monitor-inline-select monitor-period-select" id="monitorDashboardPeriod" aria-label="Barangay comparison period"></select></div>
             <div class="monitor-chart" id="monitorDashboardChart"></div>
             <p class="panel-sub" id="monitorDashboardRank"></p>
             <div class="monitor-note" id="monitorDataNotice"></div>
@@ -1764,8 +1837,10 @@
       }
 
       function renderDashboard() {
-        const notice = document.querySelector("#dashboardDataNotice > div");
+        const dataNotice = document.getElementById("dashboardDataNotice");
+        const notice = dataNotice.querySelector("div");
         if (!dashboardData.loaded) {
+          dataNotice.classList.add("is-visible");
           const message = dashboardData.error
             ? `Dashboard data could not be loaded: ${dashboardData.error}`
             : "Loading sources, households, and facilities from the backend…";
@@ -1773,23 +1848,26 @@
           document.getElementById("dashboardMetrics").innerHTML = metric("Total water supply", "—", "available liters per day", "Waiting for backend records", "droplet", "") +
             metric("Total water demand", "—", "estimated liters per day", "Waiting for backend records", "demand", "orange") +
             metric("Water balance", "—", "liters per day", "Waiting for backend records", "balance", "") +
-            metric("Households & average use", "—", "households · residents/day basis", "Waiting for backend records", "people", "");
+          metric("Households", "—", "households · residents/day basis", "Waiting for backend records", "people", "");
           document.getElementById("dashboardStatus").innerHTML = `<div class="empty">${html(dashboardData.error || "Loading dashboard data…")}</div>`;
           document.getElementById("supplyChart").innerHTML = `<div class="empty">${html(dashboardData.error || "Loading dashboard data…")}</div>`;
           document.getElementById("facilityDemandOverview").innerHTML = `<div class="empty">${html(dashboardData.error || "Loading facility records…")}</div>`;
           renderMonitorDashboard();
           return;
         }
+        dataNotice.classList.remove("is-visible");
         notice.textContent = "Sources, household counts, and facilities are loaded from backend records. Blank volumes are not assumed and count as zero. Residents use recorded household members where available; otherwise the saved residents-per-household setting is used.";
         const t = dashboardTotals();
         const residentsPerHousehold = n(state.residentsPerHousehold).toLocaleString("en-PH", { maximumFractionDigits: 1 });
         document.getElementById("dashboardMetrics").innerHTML =
-          metric("Total water supply", short(t.supply), "available liters per day", `${dashboardData.sources.length} database source records`, "droplet", "") +
-          metric("Total water demand", short(t.demand), "estimated liters per day", `${short(t.residential)} residential · ${short(t.other)} other`, "demand", "orange") +
-          metric("Water balance", `${t.balance < 0 ? "−" : ""}${short(Math.abs(t.balance))}`, "liters per day", t.balance < 0 ? "Estimated daily shortfall" : "Supply remaining after demand", "balance", t.balance < 0 ? "red" : "green") +
-          metric("Households & average use", num(t.households), "households · residents/day basis", `${num(t.population)} estimated residents · ${residentsPerHousehold} residents/household · ${num(state.perPerson)} L/person/day`, "people", "");
+          metric("Total water supply", num(t.supply), "available liters per day", `${dashboardData.sources.length} database source records`, "droplet", "") +
+          metric("Total water demand", num(t.demand), "estimated liters per day", `${short(t.residential)} residential · ${short(t.other)} other`, "demand", "orange") +
+          `<article class="card metric"><div class="metric-head"><span>Water balance</span></div><div class="metric-value" style="color:${t.balance < 0 ? "var(--red)" : "#16812d"}">${t.balance < 0 ? "−" : "+"}${num(Math.abs(t.balance))}</div><div class="metric-unit">liters per day</div><div class="metric-foot">${t.balance < 0 ? "Estimated daily shortfall" : "Supply remaining after demand"}</div></article>` +
+          metric("Households", num(t.households), "households · residents/day basis", `${num(t.population)} estimated residents · ${residentsPerHousehold} residents/household · ${num(state.perPerson)} L/person/day`, "people", "");
         const color = t.status === "shortage" ? "var(--red)" : t.status === "low" ? "var(--orange)" : "var(--green)";
-        document.getElementById("dashboardStatus").innerHTML = `<div>${badge(t.status)}<div class="status-number" style="color:${color}">${t.balance < 0 ? "−" : ""}${short(Math.abs(t.balance))}</div><div class="status-caption">L/day ${t.balance < 0 ? "estimated shortfall" : "remaining balance"}</div><p class="status-explain">${statusExplanation(t)}</p></div>`;
+        const coverage = t.demand > 0 ? t.supply / t.demand * 100 : null;
+        const meterWidth = coverage === null ? 0 : Math.min(100, Math.max(0, coverage / 150 * 100));
+        document.getElementById("dashboardStatus").innerHTML = `<div class="dashboard-status-content">${badge(t.status)}<div class="status-number" style="color:${color}">${coverage === null ? "—" : `${coverage.toFixed(1)}%`}</div><div class="dx-meter" role="img" aria-label="${coverage === null ? "Supply coverage is unavailable because demand is zero" : `Supply covers ${coverage.toFixed(1)} percent of demand`}"><span style="width:${meterWidth}%;background:${color}"></span></div></div>`;
         renderSupplyChart(t);
         document.getElementById("facilityDemandOverview").innerHTML = dashboardData.facilities.length
           ? `<div class="table-wrap"><table class="dashboard-volume-table"><thead><tr><th>Facility</th><th>Category</th><th>Barangay</th><th>Daily demand (L/day)</th><th>Saved value</th><th>Action</th></tr></thead><tbody>${dashboardData.facilities.map(facility => {
@@ -1811,44 +1889,53 @@
           if (type.includes("reservoir") || type.includes("tank")) return { group: "storage", value: sourceVolume(source) };
           return { group: "other", value: sourceVolume(source) };
         });
-        const categories = [
-          { name: "Spring sources", value: sum(categorized.filter(source => source.group === "spring"), "value"), type: "supply" },
-          { name: "Deep wells", value: sum(categorized.filter(source => source.group === "well"), "value"), type: "supply" },
-          { name: "Reservoirs / tanks", value: sum(categorized.filter(source => source.group === "storage"), "value"), type: "supply" },
-          { name: "Other sources", value: sum(categorized.filter(source => source.group === "other"), "value"), type: "supply" },
-          { name: "Residential demand", value: t.residential, type: "demand" },
-          { name: "Other demand", value: t.other, type: "demand" }
+        const supplyParts = [
+          { name: "Springs", value: sum(categorized.filter(source => source.group === "spring"), "value"), color: "#287fe0" },
+          { name: "Deep wells", value: sum(categorized.filter(source => source.group === "well"), "value"), color: "#6b4be2" },
+          { name: "Reservoirs / tanks", value: sum(categorized.filter(source => source.group === "storage"), "value"), color: "#00b795" },
+          { name: "Other sources", value: sum(categorized.filter(source => source.group === "other"), "value"), color: "#8a99ad" }
         ];
-        const max = Math.max(1, ...categories.map(c => c.value));
-        const width = 620, left = 139, right = 54, span = width - left - right;
-        const rows = categories.map((item, index) => {
-          const y = 16 + index * 28, w = item.value ? Math.max(2, item.value / max * span) : 0;
-          const fill = item.type === "supply" ? "#438be3" : "#ee9860";
-          return `<text x="0" y="${y + 11}">${html(item.name)}</text><rect x="${left}" y="${y}" width="${span}" height="13" rx="4" fill="#f0f3f7"/><rect x="${left}" y="${y}" width="${w}" height="13" rx="4" fill="${fill}"/><text x="${Math.min(width - 1, left + w + 6)}" y="${y + 11}">${short(item.value)}</text>`;
-        }).join("");
-        document.getElementById("supplyChart").innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} 203" role="img" aria-label="Bar chart comparing database supply and estimated demand in liters per day">${rows}<text x="${left}" y="198">L/day · rounded for display</text></svg>`;
+        const demandParts = [
+          { name: "Residential", value: t.residential, color: "#f47230" },
+          { name: "Other demand", value: t.other, color: "#f2a600" }
+        ];
+        const scale = Math.max(1, t.supply, t.demand);
+        const bar = parts => parts.filter(part => part.value > 0).map(part =>
+          `<span title="${html(part.name)}: ${num(part.value)} L/day" style="width:${Math.max(.6, part.value / scale * 100)}%;background:${part.color}"></span>`
+        ).join("");
+        const row = (label, parts, total) =>
+          `<div class="dashboard-volume-row"><span class="dashboard-volume-label">${label}</span><div class="dashboard-stacked-bar" role="img" aria-label="${label} by category">${bar(parts)}</div><span class="dashboard-volume-total">${short(total)}</span></div>`;
+        document.getElementById("supplyChart").innerHTML =
+          row("Supply", supplyParts, t.supply) +
+          row("Demand", demandParts, t.demand);
       }
 
       function renderMonitorDashboard() {
         const periodSelect = document.getElementById("monitorDashboardPeriod");
         const selectedPeriod = periodSelect.value || "2026";
         const totalsByPeriod = MONITOR_PERIODS.map(period => monitorTotal(monitorData.consumption, period.key));
-        const metrics = [
-          ...MONITOR_PERIODS.map((period, index) => `<article class="card monitor-summary"><span>${html(period.label)} consumption</span><strong>${num(totalsByPeriod[index])}</strong><small>m³ (cb/m)</small></article>`),
-          `<article class="card monitor-summary"><span>Total consumers</span><strong>${num(monitorTotal(monitorData.consumers, "count"))}</strong><small>As of September 2026</small></article>`,
-          `<article class="card monitor-summary"><span>Barangays covered</span><strong>${monitorBarangays().length}</strong><small>Distinct names in reference records</small></article>`,
-          `<article class="card monitor-summary"><span>Recorded water sources</span><strong>${monitorData.assignedSources.length}</strong><small>Reference-listed assignments</small></article>`
-        ];
+        const metrics = MONITOR_PERIODS.map((period, index) =>
+          `<article class="card monitor-summary"><span>${html(period.key === "2026" ? "Jan–Aug 2026" : period.label)}</span><strong>${num(totalsByPeriod[index])}</strong></article>`
+        );
         document.getElementById("monitorDashboardMetrics").innerHTML = metrics.join("");
         periodSelect.innerHTML = MONITOR_PERIODS.map(period => `<option value="${html(period.key)}">${html(period.label)}</option>`).join("");
         periodSelect.value = selectedPeriod;
         const max = Math.max(1, ...totalsByPeriod);
-        const bars = totalsByPeriod.map((value, index) => {
-          const x = 70 + index * 130;
-          const height = value / max * 145;
-          return `<rect class="monitor-bar" x="${x}" y="${170 - height}" width="62" height="${height}" rx="4"/><text class="monitor-value" x="${x + 31}" y="${160 - height}" text-anchor="middle">${num(value)}</text><text x="${x + 31}" y="192" text-anchor="middle">${["2023", "2024", "2025", "Jan–Aug 2026"][index]}</text>`;
+        const months = [12, 12, 12, 8];
+        const averages = totalsByPeriod.map((value, index) => value / months[index]);
+        const bars = MONITOR_PERIODS.map((period, index) => {
+          const change = index > 0 && averages[index - 1] > 0
+            ? (averages[index] - averages[index - 1]) / averages[index - 1] * 100
+            : null;
+          const deltaClass = change === null ? "" : change > 0.05 ? "up" : change < -0.05 ? "down" : "";
+          const deltaText = change === null
+            ? "—"
+            : `${change > 0 ? "+" : change < 0 ? "−" : ""}${Math.abs(change).toFixed(1)}%`;
+          const label = period.key === "2026" ? "Jan–Aug 2026" : period.label;
+          return `<button type="button" class="monitor-bar-row${period.key === selectedPeriod ? " selected" : ""}" data-monitor-period="${html(period.key)}" aria-pressed="${period.key === selectedPeriod}" title="${num(Math.round(averages[index]))} m³ per month on average"><span class="monitor-bar-label">${html(label)}</span><span class="monitor-bar-track" aria-hidden="true"><span style="width:${Math.max(1, totalsByPeriod[index] / max * 100)}%"></span></span><span class="monitor-bar-value">${num(totalsByPeriod[index])}</span><span class="monitor-bar-delta ${deltaClass}">${deltaText}</span></button>`;
         }).join("");
-        document.getElementById("monitorDashboardChart").innerHTML = `<svg viewBox="0 0 600 215" role="img" aria-label="Comparison of reported water consumption totals for 2023, 2024, 2025 and January to August 2026"><line x1="38" y1="170" x2="568" y2="170" stroke="#e6ecf3"/>${bars}</svg>`;
+        document.getElementById("monitorDashboardChart").innerHTML =
+          `<div role="group" aria-label="Reported water consumption totals by period">${bars}</div>`;
         const rankRows = monitorData.consumption.filter(row => row[selectedPeriod] !== "" && row[selectedPeriod] !== null && row[selectedPeriod] !== undefined).slice().sort((a, b) => n(b[selectedPeriod]) - n(a[selectedPeriod]));
         document.getElementById("monitorDashboardRank").textContent = rankRows.length
           ? `${MONITOR_PERIODS.find(period => period.key === selectedPeriod).label}: highest ${rankRows[0].name} (${num(rankRows[0][selectedPeriod])} m³); lowest ${rankRows[rankRows.length - 1].name} (${num(rankRows[rankRows.length - 1][selectedPeriod])} m³).`
@@ -4476,6 +4563,13 @@
         document.getElementById(MONITOR_FACILITY_COLLECTIONS[type].searchId).addEventListener("input", () => renderMonitorFacilities(type));
       });
       document.getElementById("monitorDashboardPeriod").addEventListener("change", renderMonitorDashboard);
+      document.getElementById("monitorDashboardChart").addEventListener("click", event => {
+        const button = event.target.closest("[data-monitor-period]");
+        if (!button) return;
+        const periodSelect = document.getElementById("monitorDashboardPeriod");
+        periodSelect.value = button.dataset.monitorPeriod;
+        renderMonitorDashboard();
+      });
       document.getElementById("monitorModalClose").addEventListener("click", closeMonitorModal);
       document.getElementById("monitorModalCancel").addEventListener("click", closeMonitorModal);
       document.getElementById("monitorModalBackdrop").addEventListener("click", event => {
