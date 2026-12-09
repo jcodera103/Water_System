@@ -266,13 +266,71 @@
     .setting-card h2 { margin: 0 0 6px; font-size: 12px; }
     .setting-card p { margin: 0 0 12px; color: #78889d; font-size: 10px; line-height: 1.55; }
     .forecast-table td:not(:first-child), .forecast-table th:not(:first-child) { text-align: right; }
-    .report-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
-    .report-box { padding: 13px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
-    .report-box span { color: #7c8ba0; font-size: 9px; }
-    .report-box strong { display: block; margin-top: 6px; font-size: 17px; }
-    .report-copy { color: #566a83; font-size: 10px; line-height: 1.65; }
-    .report-copy h3 { margin: 15px 0 4px; color: #293d59; font-size: 11px; }
-    .report-copy p { margin: 6px 0; }
+    .report-toolbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+    .water-report { max-width: 900px; margin: 0 auto; color: #202124; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .water-report-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .water-report-title h1 { margin: 0 0 5px; font-size: 20px; line-height: 1.2; font-weight: 650; }
+    .water-report-title p { margin: 0; color: #70757a; font-size: 13px; }
+    .report-status { flex: 0 0 auto; border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 650; }
+    .report-status.sufficient { background: #dff3e6; color: #176b32; }
+    .report-status.deficit { background: #fde2e1; color: #9c2d27; }
+    .report-kpis, .report-summaries { display: grid; gap: 10px; }
+    .report-kpis { grid-template-columns: repeat(4, 1fr); margin-bottom: 12px; }
+    .report-kpi { min-height: 82px; box-sizing: border-box; border-radius: 10px; background: #f1f1f1; padding: 16px 18px; }
+    .report-kpi-label { display: block; margin-bottom: 7px; color: #70757a; font-size: 13px; }
+    .report-kpi-value { display: block; font-size: 24px; line-height: 1.05; font-weight: 600; }
+    .report-kpi-caption { display: block; margin-top: 6px; color: #70757a; font-size: 13px; }
+    .report-positive { color: #1e7e34 !important; }
+    .report-negative { color: #b42318 !important; }
+    .coverage-track { width: 100%; height: 6px; margin-top: 12px; overflow: hidden; border-radius: 999px; background: #dfe3e8; }
+    .coverage-fill { height: 100%; border-radius: 999px; background: #2a7de1; }
+    .report-charts { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 12px; margin-bottom: 12px; }
+    .report-card { box-sizing: border-box; border: 1px solid #e0e0e0; border-radius: 12px; background: #fff; padding: 16px 18px; }
+    .report-card h2 { margin: 0 0 4px; font-size: 15px; font-weight: 650; }
+    .report-card-subtitle { margin: 0 0 10px; color: #70757a; font-size: 13px; }
+    .report-chart-legend { display: flex; flex-wrap: wrap; gap: 12px; min-height: 18px; margin-bottom: 4px; color: #444; font-size: 12px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 10px; height: 10px; display: inline-block; border-radius: 2px; }
+    .report-svg { width: 100%; height: auto; display: block; }
+    .bar-grid { stroke: #e8eaed; stroke-width: 1; }
+    .bar-axis, .bar-label { fill: #70757a; }
+    .bar-axis { font-size: 11px; }
+    .bar-label { font-size: 12px; }
+    .report-donut { width: 220px; max-width: 100%; height: auto; }
+    .donut-wrap { display: flex; justify-content: center; }
+    .report-summaries { grid-template-columns: repeat(3, 1fr); margin-bottom: 16px; }
+    .report-summary { min-height: 68px; border-radius: 10px; background: #f1f1f1; padding: 14px 16px; box-sizing: border-box; }
+    .report-summary.warning { background: #fff6e0; color: #8a5a00; }
+    .report-summary.positive { background: #f1f1f1; }
+    .report-summary-label { display: block; color: #70757a; font-size: 13px; }
+    .report-summary.warning .report-summary-label { color: #8a5a00; }
+    .report-summary-value { display: block; margin-top: 7px; color: #202124; font-size: 20px; font-weight: 650; }
+    .report-summary.warning .report-summary-value { color: #8a5a00; }
+    .report-summary.positive .report-summary-value { color: #1e7e34; }
+    .report-findings { border-top: 1px solid #e0e0e0; padding-top: 12px; }
+    .report-findings h2 { margin: 0 0 8px; font-size: 16px; }
+    .report-findings ul { margin: 0; padding-left: 20px; }
+    .report-findings li { margin: 5px 0; color: #444; font-size: 13px; line-height: 1.45; }
+    .report-adjust-card { border: 1px solid #e6ecf5; border-radius: 12px; background: #fff; padding: 16px 18px; margin-bottom: 12px; }
+    .report-adjust-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .report-adjust-head h2 { margin: 0 0 3px; font-size: 15px; }
+    .report-adjust-head p { margin: 0; color: #70757a; font-size: 12px; }
+    .report-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .report-control { min-width: 0; }
+    .report-control-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; color: #30343b; font-size: 11px; font-weight: 700; }
+    .report-control-label span { color: #70757a; font-size: 10px; font-weight: 500; }
+    .report-control-inputs { display: grid; grid-template-columns: 90px minmax(60px, 1fr); align-items: center; gap: 8px; }
+    .report-control-inputs input[type="number"] { width: 100%; box-sizing: border-box; height: 34px; border: 1px solid #d8dee8; border-radius: 7px; padding: 5px 8px; }
+    .report-control-inputs input[type="range"] { width: 100%; accent-color: #2a7de1; }
+    .report-control-inputs input[aria-invalid="true"] { border-color: #b42318; }
+    .report-control-hint { display: block; min-height: 15px; margin-top: 3px; color: #b42318; font-size: 10px; }
+    .report-area-card { margin-top: 12px; overflow: hidden; }
+    .report-area-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+    .report-area-table th, .report-area-table td { border-bottom: 1px solid #edf0f4; padding: 9px 8px; text-align: right; }
+    .report-area-table th:first-child, .report-area-table td:first-child { text-align: left; }
+    .report-area-table tr.deficit td { color: #b42318; }
+    .report-source-toggle { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; color: #536780; font-size: 11px; }
+    .report-bar, .report-donut-segment { transition: all 300ms ease; }
     .modal-backdrop { position: fixed; z-index: 60; inset: 0; display: none; align-items: center; justify-content: center; padding: 16px; background: rgb(10 27 49 / 48%); }
     .modal-backdrop.open { display: flex; }
     .modal { width: min(100%, 480px); max-height: 90vh; overflow-y: auto; padding: 19px; border-radius: 12px; background: #fff; box-shadow: 0 20px 60px rgb(9 30 55 / 25%); }
@@ -327,14 +385,31 @@
       .barangay-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 200px; }
       th, td { padding-right: 10px; padding-left: 10px; }
     }
+    @media (max-width: 800px) {
+      .report-kpis { grid-template-columns: repeat(2, 1fr); }
+      .report-charts { grid-template-columns: 1fr; }
+      .report-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .water-report-header { flex-direction: column; }
+      .report-kpis, .report-summaries { grid-template-columns: 1fr; }
+      .report-controls { grid-template-columns: 1fr; }
+      .report-toolbar { justify-content: flex-start; }
+    }
+    @page { size: letter portrait; margin: 10mm; }
     @media print {
-      .sidebar, .topbar, .head-actions, .notice, .footer-note, .btn, .actions, .scenario-list, .map-toolbar { display: none !important; }
+      .sidebar, .topbar, .head-actions, .report-toolbar, .report-adjust-card, .notice, .footer-note, .btn, .actions, .scenario-list, .map-toolbar { display: none !important; }
       .main { margin: 0; }
       main { padding: 0; }
       .view { display: none !important; }
       .view.active { display: block !important; }
       .panel, .card { box-shadow: none; break-inside: avoid; }
       body { background: #fff; }
+      .water-report { max-width: none; }
+      .report-card, .report-kpi, .report-summary { break-inside: avoid; }
+      .report-kpis { grid-template-columns: repeat(4, 1fr); }
+      .report-charts { grid-template-columns: 1.6fr 1fr; }
+      .report-summaries { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
@@ -810,8 +885,7 @@
         </section>
 
         <section class="view" id="view-reports">
-          <div class="page-head"><div><h1>Reports &amp; analysis</h1><p class="subtitle">Current modeled supply, demand, projected requirements, and planning notes.</p></div><div class="head-actions"><button class="btn" id="printReport">Print report</button><button class="btn btn-primary" id="downloadReport">Download report CSV</button></div></div>
-          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>No observed daily, monthly, or annual consumption history is included. Period summaries are <strong>modeled estimates extrapolated from current daily assumptions</strong>, not measured records.</div></div>
+          <div class="report-toolbar" aria-label="Report actions"><button class="btn" id="printReport">Print report</button><button class="btn btn-primary" id="downloadReport">Download report CSV</button></div>
           <div id="reportBody"></div>
         </section>
 
@@ -1147,6 +1221,132 @@
       let monitorEditing = { type: "", id: "" };
       let monitorTab = "consumption";
 
+      const mapReportStore = (() => {
+        let data = null;
+        let listeners = [];
+        let defaultsSnapshot = null;
+        let editedSourceIds = new Set();
+        let editedAssumptions = new Set();
+
+        function normalizeText(value) {
+          return String(value || "").trim().toLocaleLowerCase();
+        }
+
+        function sourceStatusActive(source) {
+          const status = normalizeText(source.status);
+          return status !== "inactive" && status !== "closed" && status !== "offline";
+        }
+
+        function buildDefaults() {
+          const sourceRows = dashboardData.loaded
+            ? dashboardData.sources
+            : (backendMap?.sources?.features || []).map(feature => ({
+                id: feature.properties.id,
+                name: feature.properties.name,
+                barangay: feature.properties.barangay,
+                status: feature.properties.status,
+                available_lpd: feature.properties.available_lpd
+              }));
+          const sources = sourceRows.map(source => ({
+            id: String(source.id),
+            name: String(source.name || "Unnamed source"),
+            barangay: String(source.barangay || ""),
+            capacity: n(source.available_lpd ?? source.available ?? source.capacity),
+            active: sourceStatusActive(source)
+          }));
+
+          const areaMap = new Map();
+          const households = dashboardData.loaded
+            ? dashboardData.households
+            : (backendMap?.households?.features || []).map(feature => feature.properties);
+          households.forEach(household => {
+            const name = String(household.barangay || "Unassigned");
+            const existing = areaMap.get(name) || { name, households: 0, population: 0 };
+            existing.households += 1;
+            const members = household.members === null || household.members === undefined || household.members === ""
+              ? n(state.residentsPerHousehold)
+              : n(household.members);
+            existing.population += members;
+            areaMap.set(name, existing);
+          });
+          if (!areaMap.size && Array.isArray(state.areas)) {
+            state.areas.forEach(area => areaMap.set(area.name, {
+              name: area.name,
+              households: n(area.households),
+              population: n(area.population)
+            }));
+          }
+
+          return {
+            litersPerPerson: n(state.perPerson),
+            populationGrowth: n(state.popGrowth),
+            supplyChange: n(state.supplyChange),
+            commercial: n(state.commercial),
+            public: n(state.public),
+            sources,
+            areas: [...areaMap.values()].map(area => ({
+              name: area.name,
+              households: n(area.households),
+              population: n(area.population)
+            }))
+          };
+        }
+
+        function sync() {
+          const next = buildDefaults();
+          if (!data) {
+            data = next;
+            defaultsSnapshot = copy(next);
+            return true;
+          }
+          const previousSources = new Map(data.sources.map(source => [source.id, source]));
+          data.sources = next.sources.map(source =>
+            editedSourceIds.has(source.id) ? { ...source, ...(previousSources.get(source.id) || {}) } : source);
+          data.areas = next.areas;
+          ["litersPerPerson", "populationGrowth", "supplyChange", "commercial", "public"].forEach(key => {
+            if (!editedAssumptions.has(key)) data[key] = next[key];
+          });
+          return false;
+        }
+
+        function notify() {
+          listeners.slice().forEach(callback => callback(data));
+          if (typeof refreshMapStoreView === "function") refreshMapStoreView();
+        }
+
+        return {
+          sync,
+          get() {
+            if (!data) sync();
+            return data;
+          },
+          update(patch) {
+            if (!data) sync();
+            Object.keys(patch).forEach(key => editedAssumptions.add(key));
+            data = { ...data, ...patch };
+            notify();
+          },
+          updateSource(sourceId, patch) {
+            if (!data) sync();
+            editedSourceIds.add(String(sourceId));
+            data.sources = data.sources.map(source =>
+              source.id === String(sourceId) ? { ...source, ...patch } : source);
+            notify();
+          },
+          subscribe(callback) {
+            listeners.push(callback);
+            return () => { listeners = listeners.filter(item => item !== callback); };
+          },
+          reset() {
+            if (!defaultsSnapshot) defaultsSnapshot = buildDefaults();
+            editedSourceIds.clear();
+            editedAssumptions.clear();
+            data = copy(defaultsSnapshot);
+            notify();
+          }
+        };
+      })();
+
       function load() {
         try {
           const saved = localStorage.getItem(KEY);
@@ -1361,6 +1561,8 @@
             throw new Error("The dashboard API returned an unexpected data shape.");
           }
           dashboardData = { loaded: true, error: "", sources, households, facilities };
+          mapReportStore.sync();
+          if (view === "reports") renderReports();
           renderDashboard();
           renderSourceOverview();
           setDataLabel();
@@ -1410,6 +1612,7 @@
         };
         try {
           await dashboardApiUpdate(`/api/sources/${encodeURIComponent(source.id)}`, payload);
+          mapReportStore.updateSource(String(source.id), { capacity: n(value) });
           if (await loadDashboardData()) toast("Source volume saved to the backend.");
           else toast("Source volume was saved, but Dashboard data could not be refreshed.");
         } catch (error) {
@@ -2363,6 +2566,7 @@
             const response = await fetch(`${API_BASE}/api/map`);
             if (!response.ok) throw new Error(`The backend returned HTTP ${response.status}.`);
             backendMap = await response.json();
+            mapReportStore.sync();
             const names = [...new Set(backendMap.barangays.features.map(f => f.properties.name))].sort();
             const colorOf = name => DB_COLORS[Math.max(0, names.indexOf(name)) % DB_COLORS.length];
             backendMap.households.features.forEach(f => { f.properties.color = colorOf(f.properties.barangay); });
@@ -3393,10 +3597,14 @@
       }
 
       function updateMapTotals() {
-        const totalsNow = lastSimulation || totals();
-        document.getElementById("mapSupply").textContent = `${num(totalsNow.supply)} L/day`;
-        document.getElementById("mapDemand").textContent = `${num(totalsNow.demand)} L/day`;
-        document.getElementById("mapDeficit").textContent = `${balanceText(totalsNow.balance)} L/day`;
+        const store = mapReportStore.get();
+        const supply = store.sources.reduce((sum, source) => sum + (source.active ? n(source.capacity) : 0), 0);
+        const population = store.areas.reduce((sum, area) => sum + n(area.population), 0);
+        const demand = population * n(store.litersPerPerson) + n(store.commercial) + n(store.public);
+        const balance = supply - demand;
+        document.getElementById("mapSupply").textContent = `${num(supply)} L/day`;
+        document.getElementById("mapDemand").textContent = `${num(demand)} L/day`;
+        document.getElementById("mapDeficit").textContent = `${balanceText(balance)} L/day`;
         document.getElementById("mapBarangayCount").textContent = `${mapBoundaries.length} / ${barangayNames.length}`;
         const statuses = mapBoundaries.map(feature => waterStatusFor(feature.properties.name)).filter(Boolean);
         document.getElementById("mapShortageCount").textContent = `${statuses.filter(status => status === "sufficient").length} sufficient · ${statuses.filter(status => status === "low").length} warning · ${statuses.filter(status => status === "shortage").length} shortage`;
@@ -3448,10 +3656,11 @@
           ? "OpenStreetMap administrative boundary"
           : location ? `OpenStreetMap ${location.type} place point · no boundary mapped`
             : "No verified OpenStreetMap location is available";
-        const area = state.areas.find(item => item.name.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
-        const assigned = state.sources.filter(source => source.barangay?.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
-        const demand = area ? n(area.population) * n(state.perPerson) : null;
-        const supply = assigned.length ? sum(assigned, "available") : null;
+        const store = mapReportStore.get();
+        const area = store.areas.find(item => item.name.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
+        const assigned = store.sources.filter(source => source.active && source.barangay?.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
+        const demand = area ? n(area.population) * n(store.litersPerPerson) : null;
+        const supply = assigned.length ? sum(assigned, "capacity") : null;
         const status = demand !== null && supply !== null
           ? demand > supply ? "shortage" : supply <= demand * (1 + n(state.threshold) / 100) ? "low" : "sufficient"
           : "";
@@ -3579,27 +3788,163 @@
         chart.innerHTML = `<svg viewBox="0 0 760 247" role="img" aria-labelledby="forecast-chart-title forecast-chart-description"><title id="forecast-chart-title">Projected daily water demand and supply</title><desc id="forecast-chart-description">Compare demand and supply for the 1-year, 5-year, and 10-year forecasts. Focus or hover over a bar for its value.</desc>${grid}${bars}</svg>`;
       }
 
+      function niceReportScale(maxValue) {
+        if (!Number.isFinite(maxValue) || maxValue <= 0) return 50000;
+        const rough = maxValue / 6;
+        const power = Math.pow(10, Math.floor(Math.log10(rough)));
+        const normalized = rough / power;
+        const step = (normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10) * power;
+        return Math.max(step, Math.ceil(maxValue / step) * step);
+      }
+
+      function reportControlMarkup(key, label, value, min, max, unit, active) {
+        const sourceControl = key.startsWith("source-")
+          ? `<label class="report-source-toggle"><input type="checkbox" data-report-active="${html(key)}" ${active ? "checked" : ""}> Active</label>`
+          : "";
+        return `<div class="report-control"><div class="report-control-label"><label for="report-${html(key)}">${html(label)}</label><span>${html(unit)}</span></div><div class="report-control-inputs"><input id="report-${html(key)}" type="number" min="${min}" max="${max}" step="any" value="${n(value)}" data-report-key="${html(key)}"><input type="range" min="${min}" max="${max}" step="1" value="${n(value)}" data-report-range="${html(key)}" aria-label="${html(label)} slider"></div>${sourceControl}<small class="report-control-hint" id="report-${html(key)}-hint"></small></div>`;
+      }
+
+      function bindReportControls() {
+        document.querySelectorAll("[data-report-key], [data-report-range]").forEach(control => {
+          control.addEventListener("input", event => {
+            const input = event.currentTarget;
+            const key = input.dataset.reportKey || input.dataset.reportRange;
+            const raw = input.value;
+            const value = raw.trim() === "" ? 0 : Number(raw);
+            const min = Number(input.min), max = Number(input.max);
+            const hint = document.getElementById(`report-${key}-hint`);
+            if (!Number.isFinite(value) || value < min || value > max) {
+              if (hint) hint.textContent = `Enter a number from ${num(min)} to ${num(max)}.`;
+              input.setAttribute("aria-invalid", "true");
+              return;
+            }
+            if (hint) hint.textContent = "";
+            input.removeAttribute("aria-invalid");
+            document.querySelectorAll(`[data-report-key="${key}"], [data-report-range="${key}"]`).forEach(sibling => {
+              if (sibling !== input) sibling.value = value;
+            });
+            if (key.startsWith("source-")) {
+              const index = Number(key.slice(7));
+              const source = mapReportStore.get().sources[index];
+              if (source) mapReportStore.updateSource(source.id, { capacity: value });
+            } else {
+              mapReportStore.update({ [key]: value });
+            }
+          });
+        });
+        document.querySelectorAll("[data-report-active]").forEach(toggle => {
+          toggle.addEventListener("change", event => {
+            const key = event.currentTarget.dataset.reportActive;
+            const index = Number(key.slice(7));
+            const source = mapReportStore.get().sources[index];
+            if (source) mapReportStore.updateSource(source.id, { active: event.currentTarget.checked });
+          });
+        });
+        document.getElementById("resetReport")?.addEventListener("click", () => mapReportStore.reset());
+      }
+
+      function refreshMapStoreView() {
+        const store = mapReportStore.get();
+        state.perPerson = n(store.litersPerPerson);
+        state.commercial = n(store.commercial);
+        state.public = n(store.public);
+        state.popGrowth = n(store.populationGrowth);
+        state.supplyChange = n(store.supplyChange);
+        store.sources.forEach(source => {
+          const dashboardSource = dashboardData.sources.find(row => String(row.id) === source.id);
+          if (dashboardSource) {
+            dashboardSource.available_lpd = source.capacity;
+            dashboardSource.status = source.active ? (dashboardSource.status && !["inactive", "closed", "offline"].includes(String(dashboardSource.status).toLocaleLowerCase()) ? dashboardSource.status : "active") : "inactive";
+          }
+          if (backendMap?.sources?.features) {
+            const feature = backendMap.sources.features.find(item => String(item.properties.id) === source.id);
+            if (feature) {
+              feature.properties.available_lpd = source.capacity;
+              feature.properties.status = source.active ? "active" : "inactive";
+              feature.properties.active = source.active;
+            }
+          }
+        });
+        if (mapLoaded && mapInstance?.getSource("db-sources") && backendMap?.sources) {
+          mapInstance.getSource("db-sources").setData(backendMap.sources);
+        }
+        if (typeof updateMapTotals === "function") updateMapTotals();
+        if (selectedBarangay && typeof selectBarangay === "function") selectBarangay(selectedBarangay, false);
+        if (view === "reports") renderReports();
+      }
+
+      mapReportStore.subscribe(() => {});
+
       function renderReports() {
-        const t = totals(), rows = forecastRows(), ten = rows[2];
-        const sim = lastSimulation || {
-          label: "Current baseline",
-          supply: t.supply,
-          households: t.households,
-          population: t.population,
-          residential: t.residential,
-          other: t.other,
-          demand: t.demand,
-          balance: t.balance,
-          status: t.status,
-          coverage: t.demand > 0 ? t.supply / t.demand * 100 : 100
-        };
-        const advice = t.status === "shortage"
-          ? "Verify production and consumption inputs, review distribution losses, prioritize essential services, and evaluate conservation measures or additional verified supply."
-          : t.status === "low"
-            ? "Monitor seasonal source performance, validate consumption assumptions, and prepare conservation measures for reduced-supply periods."
-            : "Continue validating source reliability and demand records; test reduced-supply and higher-growth scenarios for contingency planning.";
+        const store = mapReportStore.get();
+        const supply = store.sources.reduce((sum, source) => sum + (source.active ? n(source.capacity) : 0), 0);
+        const population = store.areas.reduce((sum, area) => sum + n(area.population), 0);
+        const residential = population * n(store.litersPerPerson);
+        const demand = residential + n(store.commercial) + n(store.public);
+        const balance = supply - demand;
+        const coverage = demand > 0 ? supply / demand * 100 : null;
+        const projectedPopulation = population * Math.pow(1 + n(store.populationGrowth) / 100, 10);
+        const projectedSupply = supply * Math.pow(1 + n(store.supplyChange) / 100, 10);
+        const projectedDemand = projectedPopulation * n(store.litersPerPerson) + n(store.commercial) + n(store.public);
+        const projectedBalance = projectedSupply - projectedDemand;
         const date = new Date().toLocaleDateString("en-PH", { year: "numeric", month: "long", day: "numeric" });
-        document.getElementById("reportBody").innerHTML = `<div class="report-summary"><div class="report-box"><span>Available daily supply</span><strong>${num(t.supply)} L/day</strong></div><div class="report-box"><span>Estimated daily demand</span><strong>${num(t.demand)} L/day</strong></div><div class="report-box"><span>Current modeled status</span><strong style="color:${t.status === "shortage" ? "var(--red)" : t.status === "low" ? "var(--orange)" : "var(--green)"}">${labelStatus(t.status)}</strong></div></div><section class="panel"><div class="panel-head"><div><h2 class="panel-title">Water supply and demand report</h2><p class="panel-sub">Generated ${date}</p></div></div><div class="report-copy"><p><strong>Data classification:</strong> ${state.sample ? "Illustrative sample data; not verified municipal statistics." : "User-entered data; not independently verified."} This summary describes the current model assumptions.</p><h3>Daily water supply and demand</h3><p>Available supply is ${num(t.supply)} L/day across ${state.sources.length} source records. Total estimated demand is ${num(t.demand)} L/day: ${num(t.residential)} residential, ${num(state.commercial)} commercial, and ${num(state.public)} public-facility demand. Daily balance is <strong>${balanceText(t.balance)} L/day</strong>.</p><h3>Monthly and annual consumption estimates</h3><p>At a constant daily-demand assumption, 30-day demand is <strong>${num(t.demand * 30)} liters</strong>; 365-day demand is <strong>${num(t.demand * 365)} liters</strong>. These are extrapolated estimates, not observed monthly or annual consumption records.</p><h3>Simulation results · ${html(sim.label)}</h3><p>Scenario inputs: ${num(sim.households)} households, ${num(sim.population)} residents, and ${num(sim.supply)} L/day available supply. Estimated demand is ${num(sim.demand)} L/day (${num(sim.residential)} residential + ${num(sim.other)} other); balance is <strong>${balanceText(sim.balance)} L/day</strong> with <strong>${labelStatus(sim.status)}</strong> status and ${sim.coverage.toFixed(1)}% supply coverage.</p><h3>Shortage analysis and forecast</h3><p>Current modeled status is <strong>${labelStatus(t.status)}</strong> using a ${num(state.threshold)}% low-supply buffer. The 10-year scenario estimates ${num(ten.demand)} L/day demand and ${num(ten.supply)} L/day supply; balance ${balanceText(ten.balance)} L/day.</p><h3>Planning recommendations</h3><p>${advice}</p><p>Replace sample assumptions with verified production, household/population, metering, and facility data before decisions. The model does not account for treatment losses, network leakage, storage dynamics, or daily seasonality.</p></div></section>`;
+        const sufficient = balance >= 0;
+        const breakdown = [
+          { name: "Residential", value: residential, color: "#2a7de1" },
+          { name: "Commercial", value: n(store.commercial), color: "#f4742f" },
+          { name: "Public", value: n(store.public), color: "#12b886" }
+        ];
+        const largest = Math.max(supply, demand, projectedSupply, projectedDemand);
+        const scale = niceReportScale(largest);
+        const step = scale <= 300000 ? 50000 : scale / 6;
+        let grid = "";
+        for (let value = 0; value <= scale + step * 0.001; value += step) {
+          const y = 210 - value / scale * 194;
+          grid += `<line class="bar-grid" x1="52" y1="${y}" x2="540" y2="${y}"/><text class="bar-axis" x="44" y="${y + 4}" text-anchor="end">${num(value)}</text>`;
+        }
+        const barHeight = value => value / scale * 194;
+        const barChart = `<section class="report-card"><h2>Supply versus demand</h2><p class="report-card-subtitle">Current baseline and 10-year scenario (L/day)</p><div class="report-chart-legend" aria-hidden="true"><span class="legend-item"><span class="legend-swatch" style="background:#2a7de1"></span>Supply</span><span class="legend-item"><span class="legend-swatch" style="background:#f4742f"></span>Demand</span></div><svg class="report-svg" viewBox="0 0 560 250" role="img" aria-label="Grouped bar chart comparing supply and demand today and at year 10">${grid}<g fill="#2a7de1"><rect class="report-bar" x="148" y="${210 - barHeight(supply)}" width="34" height="${barHeight(supply)}" rx="2" tabindex="0" role="img" aria-label="Today supply ${num(supply)} liters per day"><title>Today supply: ${num(supply)} L/day</title></rect><rect class="report-bar" x="343" y="${210 - barHeight(projectedSupply)}" width="34" height="${barHeight(projectedSupply)}" rx="2" tabindex="0" role="img" aria-label="Year 10 supply ${num(projectedSupply)} liters per day"><title>Year 10 supply: ${num(projectedSupply)} L/day</title></rect></g><g fill="#f4742f"><rect class="report-bar" x="190" y="${210 - barHeight(demand)}" width="34" height="${barHeight(demand)}" rx="2" tabindex="0" role="img" aria-label="Today demand ${num(demand)} liters per day"><title>Today demand: ${num(demand)} L/day</title></rect><rect class="report-bar" x="385" y="${210 - barHeight(projectedDemand)}" width="34" height="${barHeight(projectedDemand)}" rx="2" tabindex="0" role="img" aria-label="Year 10 demand ${num(projectedDemand)} liters per day"><title>Year 10 demand: ${num(projectedDemand)} L/day</title></rect></g><text class="bar-label" x="169" y="234" text-anchor="middle">Today</text><text class="bar-label" x="364" y="234" text-anchor="middle">Year 10</text></svg></section>`;
+        const circumference = 2 * Math.PI * 65;
+        let offset = 0, segments = "";
+        breakdown.forEach(item => {
+          const portion = demand > 0 ? item.value / demand : 0;
+          const dash = portion * circumference;
+          segments += `<circle class="report-donut-segment" cx="110" cy="110" r="65" fill="none" stroke="${item.color}" stroke-width="50" stroke-dasharray="${dash} ${circumference - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 110 110)" tabindex="0" role="img" aria-label="${item.name} ${num(item.value)} liters per day, ${(portion * 100).toFixed(1)} percent"><title>${item.name}: ${num(item.value)} L/day (${(portion * 100).toFixed(1)}%)</title></circle>`;
+          offset += dash;
+        });
+        const donutLegend = breakdown.map(item => {
+          const percent = demand > 0 ? item.value / demand * 100 : 0;
+          return `<span class="legend-item"><span class="legend-swatch" style="background:${item.color}"></span>${item.name} ${percent.toFixed(0)}%</span>`;
+        }).join("");
+        const donutChart = `<section class="report-card"><h2>Demand breakdown</h2><p class="report-card-subtitle">Share of ${num(demand)} L/day</p><div class="report-chart-legend" aria-hidden="true">${donutLegend}</div><div class="donut-wrap"><svg class="report-donut" viewBox="0 0 220 220" role="img" aria-label="Donut chart showing residential, commercial, and public demand shares">${segments}</svg></div></section>`;
+        const areaRows = store.areas.map(area => {
+          const areaNameKey = String(area.name).trim().toLocaleLowerCase();
+          const supplyShare = store.sources.reduce((sum, source) =>
+            sum + (source.active && String(source.barangay).trim().toLocaleLowerCase() === areaNameKey ? n(source.capacity) : 0), 0);
+          const areaDemand = n(area.population) * n(store.litersPerPerson);
+          const areaBalance = supplyShare - areaDemand;
+          return { ...area, supplyShare, demand: areaDemand, balance: areaBalance };
+        });
+        const areaTable = `<section class="report-card report-area-card"><h2>By area</h2><p class="report-card-subtitle">Residential demand and supply assigned by barangay</p><div class="table-wrap"><table class="report-area-table"><thead><tr><th>Area</th><th>Households</th><th>Population</th><th>Demand</th><th>Supply share</th><th>Balance</th><th>Status</th></tr></thead><tbody>${areaRows.map(area =>
+          `<tr class="${area.balance < 0 ? "deficit" : ""}"><td><strong>${html(area.name)}</strong></td><td>${num(area.households)}</td><td>${num(area.population)}</td><td>${num(area.demand)} L/day</td><td>${num(area.supplyShare)} L/day</td><td>${balanceText(area.balance)} L/day</td><td>${area.balance >= 0 ? "Sufficient" : "Deficit"}</td></tr>`).join("")}</tbody></table></div></section>`;
+        const controls = [
+          reportControlMarkup("litersPerPerson", "Liters per person per day", store.litersPerPerson, 0, 2000, "L/person/day"),
+          reportControlMarkup("populationGrowth", "Population growth", store.populationGrowth, -100, 100, "%/year"),
+          reportControlMarkup("supplyChange", "Supply change", store.supplyChange, -100, 100, "%/year"),
+          reportControlMarkup("commercial", "Commercial demand", store.commercial, 0, 100000000, "L/day"),
+          reportControlMarkup("public", "Public facilities demand", store.public, 0, 100000000, "L/day"),
+          ...store.sources.map((source, index) => reportControlMarkup(`source-${index}`, `${source.name} capacity`, source.capacity, 0, 1000000000, "L/day", source.active))
+        ];
+        const controlsCard = `<section class="report-adjust-card"><div class="report-adjust-head"><div><h2>Adjust assumptions</h2><p>Changes update the shared map and report data.</p></div><button type="button" class="btn" id="resetReport">Reset to defaults</button></div><div class="report-controls">${controls.join("")}</div></section>`;
+        const findings = [
+          `Available active supply is ${num(supply)} L/day and estimated demand is ${num(demand)} L/day, producing a daily ${balance >= 0 ? "surplus" : "deficit"} of ${num(Math.abs(balance))} L/day.`,
+          `Supply coverage is ${coverage === null ? "N/A" : coverage.toFixed(1) + "%"}; the system is ${sufficient ? "sufficient" : "in deficit"} under the current baseline.`,
+          `The 10-year outlook is ${projectedBalance >= 0 ? "a modeled surplus" : "a modeled deficit"} of ${num(Math.abs(projectedBalance))} L/day.`,
+          ...store.sources.filter(source => !source.active).map(source => `${source.name} is inactive, reducing supply by ${num(source.capacity)} L/day.`),
+          ...areaRows.filter(area => area.balance < 0).map(area => `${area.name} is in deficit by ${num(Math.abs(area.balance))} L/day.`)
+        ];
+        document.getElementById("reportBody").innerHTML = `<article class="water-report"><header class="water-report-header"><div class="water-report-title"><h1>Water supply and demand report</h1><p>Municipality of Ginatilan · Generated ${date} · ${state.sample ? "Illustrative sample data" : "User-entered data"}</p></div><div class="report-status ${sufficient ? "sufficient" : "deficit"}">Status: ${sufficient ? "Sufficient" : "Deficit"}</div></header>${controlsCard}<section class="report-kpis" aria-label="Key water report metrics"><div class="report-kpi"><span class="report-kpi-label">Available supply</span><strong class="report-kpi-value">${num(supply)}</strong><span class="report-kpi-caption">L/day · ${store.sources.filter(source => source.active).length} ${store.sources.filter(source => source.active).length === 1 ? "source" : "sources"}</span></div><div class="report-kpi"><span class="report-kpi-label">Estimated demand</span><strong class="report-kpi-value">${num(demand)}</strong><span class="report-kpi-caption">L/day</span></div><div class="report-kpi"><span class="report-kpi-label">Daily balance</span><strong class="report-kpi-value ${balance >= 0 ? "report-positive" : "report-negative"}">${balance >= 0 ? "+" : "−"}${num(Math.abs(balance))}</strong><span class="report-kpi-caption">${balance >= 0 ? "L/day surplus" : "L/day deficit"}</span></div><div class="report-kpi"><span class="report-kpi-label">Supply coverage</span><strong class="report-kpi-value">${coverage === null ? "N/A" : coverage.toFixed(1) + "%"}</strong><div class="coverage-track" role="progressbar" aria-label="Supply coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${coverage === null ? 0 : Math.min(100, coverage).toFixed(1)}"><div class="coverage-fill" style="width:${coverage === null ? 0 : Math.min(100, coverage)}%"></div></div></div></section><section class="report-charts" aria-label="Water supply and demand charts">${barChart}${donutChart}</section>${areaTable}<section class="report-summaries" aria-label="Demand and outlook summaries"><div class="report-summary"><span class="report-summary-label">Monthly demand (30 days)</span><strong class="report-summary-value">${num(demand * 30)} L</strong></div><div class="report-summary"><span class="report-summary-label">Annual demand (365 days)</span><strong class="report-summary-value">${num(demand * 365)} L</strong></div><div class="report-summary ${projectedBalance >= 0 ? "positive" : "warning"}"><span class="report-summary-label">Year-10 outlook</span><strong class="report-summary-value">${projectedBalance >= 0 ? "+" : "−"}${num(Math.abs(projectedBalance))} L/day</strong></div></section><section class="report-findings"><h2>What changed / key findings</h2><ul>${findings.map(finding => `<li>${html(finding)}</li>`).join("")}</ul></section></article>`;
+        bindReportControls();
       }
 
       function renderSettings() {
@@ -3997,6 +4342,75 @@
         window.setTimeout(() => form.remove(), 5000);
         window.setTimeout(() => frame.remove(), 120000);
       }
+      function csvReportCell(value) {
+        const text = String(value ?? "");
+        return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+      }
+
+      function downloadReportCsv() {
+        const store = mapReportStore.get();
+        const population = store.areas.reduce((sum, area) => sum + n(area.population), 0);
+        const residential = population * n(store.litersPerPerson);
+        const supply = store.sources.reduce((sum, source) => sum + (source.active ? n(source.capacity) : 0), 0);
+        const demand = residential + n(store.commercial) + n(store.public);
+        const balance = supply - demand;
+        const coverage = demand > 0 ? supply / demand * 100 : null;
+        const projectedPopulation = population * Math.pow(1 + n(store.populationGrowth) / 100, 10);
+        const projectedSupply = supply * Math.pow(1 + n(store.supplyChange) / 100, 10);
+        const projectedDemand = projectedPopulation * n(store.litersPerPerson) + n(store.commercial) + n(store.public);
+        const projectedBalance = projectedSupply - projectedDemand;
+        const now = new Date();
+        const dateValue = now.toLocaleDateString("en-CA");
+        const rows = [["Section", "Label", "Value", "Unit"]];
+        rows.push(["Generated date", "Generated date", dateValue, "date"]);
+        rows.push(["Assumptions", "Population", population, "people"]);
+        rows.push(["Assumptions", "Liters per person per day", store.litersPerPerson, "L/person/day"]);
+        rows.push(["Assumptions", "Population growth", store.populationGrowth, "%/year"]);
+        rows.push(["Assumptions", "Supply change", store.supplyChange, "%/year"]);
+        rows.push(["Assumptions", "Commercial demand", store.commercial, "L/day"]);
+        rows.push(["Assumptions", "Public facilities demand", store.public, "L/day"]);
+        store.sources.forEach(source => {
+          rows.push(["Sources", `${source.name} capacity`, source.capacity, "L/day"]);
+          rows.push(["Sources", `${source.name} active`, source.active ? "Yes" : "No", ""]);
+        });
+        store.areas.forEach(area => {
+          const nameKey = String(area.name).trim().toLocaleLowerCase();
+          const supplyShare = store.sources.reduce((sum, source) =>
+            sum + (source.active && String(source.barangay).trim().toLocaleLowerCase() === nameKey ? n(source.capacity) : 0), 0);
+          const areaDemand = n(area.population) * n(store.litersPerPerson);
+          const areaBalance = supplyShare - areaDemand;
+          rows.push(["Areas", `${area.name} households`, area.households, "households"]);
+          rows.push(["Areas", `${area.name} population`, area.population, "people"]);
+          rows.push(["Areas", `${area.name} demand`, areaDemand, "L/day"]);
+          rows.push(["Areas", `${area.name} supply share`, supplyShare, "L/day"]);
+          rows.push(["Areas", `${area.name} balance`, areaBalance, "L/day"]);
+        });
+        rows.push(["KPIs", "Available supply", supply, "L/day"]);
+        rows.push(["KPIs", "Estimated demand", demand, "L/day"]);
+        rows.push(["KPIs", "Daily balance", balance, "L/day"]);
+        rows.push(["KPIs", "Supply coverage", coverage === null ? "N/A" : coverage.toFixed(1), coverage === null ? "" : "%"]);
+        rows.push(["KPIs", "Monthly demand", demand * 30, "L"]);
+        rows.push(["KPIs", "Annual demand", demand * 365, "L"]);
+        rows.push(["Chart data", "Today supply", supply, "L/day"]);
+        rows.push(["Chart data", "Today demand", demand, "L/day"]);
+        rows.push(["Chart data", "Year 10 supply", projectedSupply, "L/day"]);
+        rows.push(["Chart data", "Year 10 demand", projectedDemand, "L/day"]);
+        [["Residential", residential], ["Commercial", n(store.commercial)], ["Public", n(store.public)]].forEach(([label, value]) => {
+          const share = demand > 0 ? value / demand * 100 : 0;
+          rows.push(["Demand breakdown", label, value, `L/day (${share.toFixed(1)}%)`]);
+        });
+        const csv = "\uFEFF" + rows.map(row => row.map(csvReportCell).join(",")).join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `water-report-${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
       function downloadReportFiles() {
         try {
           const serializedReport = JSON.stringify(buildReportSnapshot());
@@ -4200,7 +4614,7 @@
       });
       document.getElementById("exportSources").addEventListener("click", exportSourceCsv);
       document.getElementById("exportAreas").addEventListener("click", exportAreaCsv);
-      document.getElementById("downloadReport").addEventListener("click", downloadReportFiles);
+      document.getElementById("downloadReport").addEventListener("click", downloadReportCsv);
       document.getElementById("printReport").addEventListener("click", () => window.print());
       document.getElementById("backupData").addEventListener("click", () => download("ginatilan-water-data-backup.json", JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 2), "application/json"));
       document.getElementById("resetData").addEventListener("click", () => {
