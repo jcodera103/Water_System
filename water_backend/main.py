@@ -43,13 +43,17 @@ class SourceIn(BaseModel):
 class HouseholdIn(BaseModel):
     barangay: str
     code: Optional[str] = None
-    name: Optional[str] = None
-    members: Optional[int] = None
+    name: Optional[str] = Field(default=None, max_length=160)
+    members: Optional[int] = Field(default=None, ge=0, le=50)
     meter_no: Optional[str] = None
     status: Optional[str] = None
     lat: Optional[float] = None
     lon: Optional[float] = None
     elevation_m: Optional[float] = None
+
+class HouseholdUpdateIn(BaseModel):
+    name: Optional[str] = Field(default=None, max_length=160)
+    members: Optional[int] = Field(default=None, ge=0, le=50)
 
 class FacilityPositionIn(BaseModel):
     lat: Optional[float] = None
@@ -257,6 +261,10 @@ def list_households():
 @app.post("/api/households")
 def add_household(h: HouseholdIn):
     validate_elevation(h.elevation_m)
+    if (h.lat is None) != (h.lon is None):
+        raise HTTPException(400, "Provide both latitude and longitude.")
+    if h.lat is not None:
+        validate_coordinates(h.lat, h.lon)
     with connect() as con:
         bid = barangay_id(con, h.barangay)
         cur = con.execute("""INSERT INTO households
@@ -332,6 +340,29 @@ def move_household(household_id: int, position: HouseholdPositionIn):
                     coordinates[-1] = [position.lon, position.lat]
                 con.execute("UPDATE pipes SET coordinates=? WHERE id=?",
                             (json.dumps(coordinates), hose["id"]))
+        return {"updated": household_id}
+
+@app.patch("/api/households/{household_id}")
+def update_household(household_id: int, household: HouseholdUpdateIn):
+    fields_set = getattr(household, "model_fields_set", household.__fields_set__)
+    updates = []
+    values = []
+    if "name" in fields_set:
+        updates.append("name=?")
+        name = household.name.strip() if household.name is not None else ""
+        values.append(name or None)
+    if "members" in fields_set:
+        updates.append("members=?")
+        values.append(household.members)
+    if not updates:
+        raise HTTPException(400, "Provide a household name or member count to update.")
+    with connect() as con:
+        cur = con.execute(
+            f"UPDATE households SET {', '.join(updates)} WHERE id=?",
+            [*values, household_id],
+        )
+        if not cur.rowcount:
+            raise HTTPException(404, "Household not found")
         return {"updated": household_id}
 
 

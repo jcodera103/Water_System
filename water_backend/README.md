@@ -12,8 +12,9 @@ Open http://localhost:8000/docs to try every endpoint.
 Copy your index.html into this folder to have it served at http://localhost:8000/
 
 Key endpoints: /api/map (GeoJSON layers), /api/barangays, /api/sources,
-/api/households, /api/facilities, /api/pipes, /api/consumption, /api/shortages,
-/api/summary/{barangay}
+/api/households (GET/POST), /api/households/{id} (PATCH household name/member count;
+PUT position/elevation; DELETE scenario households only), /api/facilities, /api/pipes,
+/api/consumption, /api/shortages, /api/summary/{barangay}
 
 Add a household:  POST /api/households  {"barangay":"Palanas","name":"Dela Cruz","lat":9.553,"lon":123.316}
 Update a facility position: PUT /api/facilities/{id} {"lat":9.553,"lon":123.316}
