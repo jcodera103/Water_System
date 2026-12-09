@@ -144,6 +144,74 @@
     .dashboard-volume-input { width: 130px; height: 30px; padding: 0 7px; border: 1px solid #dce5ef; border-radius: 6px; color: #263953; background: #fff; font-size: 10px; }
     .dashboard-volume-input:focus { outline: 2px solid rgb(40 116 223 / 15%); border-color: #74a3e6; }
     .dashboard-volume-status { display: inline-block; color: #8491a4; font-size: 9px; white-space: nowrap; }
+    #view-sources .source-hero { position: relative; display: flex; min-height: 158px; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 15px; padding: 25px 28px; overflow: hidden; border: 1px solid #cce5f4; border-radius: 17px; background: linear-gradient(115deg, #0d477d 0%, #126d9c 56%, #37a8c0 100%); box-shadow: 0 12px 30px rgb(22 92 137 / 13%); }
+    #view-sources .source-hero::before, #view-sources .source-hero::after { position: absolute; right: 100px; bottom: -155px; width: 310px; height: 310px; border: 1px solid rgb(255 255 255 / 13%); border-radius: 50%; box-shadow: 0 0 0 22px rgb(255 255 255 / 5%), 0 0 0 48px rgb(255 255 255 / 4%); content: ""; pointer-events: none; }
+    #view-sources .source-hero::after { right: -80px; bottom: -208px; width: 360px; height: 360px; }
+    #view-sources .source-hero-copy, #view-sources .source-hero .head-actions { position: relative; z-index: 1; }
+    #view-sources .source-kicker { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 8px; color: #c3f4f3; font-size: 9px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    #view-sources .source-kicker span { width: 7px; height: 7px; border-radius: 50%; background: #8cf0dc; box-shadow: 0 0 0 4px rgb(140 240 220 / 15%); }
+    #view-sources .source-hero h1 { color: #fff; font-size: clamp(24px, 2.8vw, 32px); letter-spacing: -.8px; }
+    #view-sources .source-hero .subtitle { max-width: 520px; margin-top: 7px; color: rgb(238 251 255 / 82%); font-size: 11px; line-height: 1.6; }
+    #view-sources .source-add-button { min-height: 42px; padding: 0 16px; border-color: #fff; border-radius: 10px; color: #12577e; background: #fff; box-shadow: 0 7px 18px rgb(6 39 74 / 20%); font-size: 11px; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; white-space: nowrap; }
+    #view-sources .source-add-button:hover { border-color: #e8fbff; color: #0e4568; background: #e8fbff; box-shadow: 0 10px 22px rgb(6 39 74 / 26%); transform: translateY(-2px); }
+    #view-sources .source-add-button svg { width: 16px; height: 16px; }
+    #view-sources .source-notice { margin-bottom: 15px; padding: 11px 14px; border-color: #d7ecf6; border-radius: 10px; color: #52758b; background: linear-gradient(100deg, #f1faff, #f7fcff); }
+    #view-sources .source-notice svg { color: #1985a4; }
+    #view-sources .source-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-bottom: 16px; }
+    #view-sources .source-metrics .metric { position: relative; min-height: 116px; padding: 16px 17px 13px; overflow: hidden; border-color: #dfedf4; border-radius: 14px; box-shadow: 0 7px 22px rgb(25 74 105 / 6%); transition: transform .18s ease, box-shadow .18s ease; }
+    #view-sources .source-metrics .metric:hover { box-shadow: 0 13px 27px rgb(25 74 105 / 11%); transform: translateY(-3px); }
+    #view-sources .source-metrics .metric-icon { width: 35px; height: 35px; border: 1px solid #d6edf3; border-radius: 11px; color: #15819a; background: linear-gradient(145deg, #e8f8f8, #edf6ff); }
+    #view-sources .source-metrics .metric-icon.green { color: #17816d; background: linear-gradient(145deg, #e7f8f1, #e9f8fb); }
+    #view-sources .source-metrics .metric-icon.orange { color: #3a78a0; background: linear-gradient(145deg, #eaf5ff, #eff9fb); }
+    #view-sources .source-metrics .metric-value { margin-top: 8px; color: #17486c; font-size: 24px; }
+    #view-sources .source-metrics .metric-unit { color: #748fa1; font-size: 9px; }
+    #view-sources .source-metrics .metric-foot { color: #19869a; font-size: 9px; font-weight: 650; }
+    #view-sources .source-overview-panel { padding: 0; overflow: hidden; border-color: #dcebf1; border-radius: 15px; box-shadow: 0 9px 26px rgb(25 74 105 / 6%); }
+    #view-sources .source-overview-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 19px; border-bottom: 1px solid #e8f0f4; background: linear-gradient(110deg, #fff, #f8fcfe); }
+    #view-sources .source-overview-title { display: flex; min-width: 0; align-items: center; gap: 11px; }
+    #view-sources .source-panel-icon { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border: 1px solid #d8edf2; border-radius: 12px; color: #16849d; background: linear-gradient(145deg, #e8f8f8, #f0f7ff); }
+    #view-sources .source-panel-icon svg { width: 21px; height: 21px; }
+    #view-sources .source-overview-head .panel-title { color: #20415b; font-size: 14px; letter-spacing: -.15px; }
+    #view-sources .source-overview-head .panel-sub { margin-top: 5px; color: #8198a6; font-size: 10px; }
+    #view-sources .source-overview-tools { display: flex; align-items: center; gap: 10px; }
+    #view-sources .source-network-tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid #d8efe8; border-radius: 99px; color: #347d6b; background: #f0fbf7; font-size: 9px; font-weight: 750; white-space: nowrap; }
+    #view-sources .source-network-tag i { width: 6px; height: 6px; border-radius: 50%; background: #2eae83; box-shadow: 0 0 0 3px rgb(46 174 131 / 13%); }
+    #view-sources .source-manage-button { min-height: 34px; padding: 0 12px; border-color: #d4e5ec; border-radius: 9px; color: #276581; background: #fff; font-size: 10px; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+    #view-sources .source-manage-button:hover { border-color: #9dcbd8; background: #f1fbfd; transform: translateY(-1px); }
+    #view-sources .source-table-wrap { overflow-x: auto; }
+    #view-sources .dashboard-volume-table { min-width: 800px; }
+    #view-sources .dashboard-volume-table thead th { padding: 12px 15px; color: #7892a2; background: #f5fafc; font-size: 8px; letter-spacing: .65px; }
+    #view-sources .dashboard-volume-table td { padding: 12px 15px; border-top-color: #edf3f6; color: #546d7c; font-size: 10px; }
+    #view-sources .source-record-row { transition: background .16s ease; }
+    #view-sources .source-record-row:hover { background: #f7fcfe; }
+    #view-sources .source-name-cell { display: flex; min-width: 190px; align-items: center; gap: 9px; }
+    #view-sources .source-drop-icon { display: grid; width: 29px; height: 29px; flex: none; place-items: center; border: 1px solid #d6edf2; border-radius: 9px; color: #1887a0; background: linear-gradient(145deg, #e8f8fb, #eff7ff); }
+    #view-sources .source-drop-icon svg { width: 15px; height: 15px; }
+    #view-sources .source-name-cell strong { display: block; color: #294d64; font-size: 10px; font-weight: 750; }
+    #view-sources .source-type-label { display: block; margin-top: 3px; color: #91a4af; font-size: 8px; }
+    #view-sources .source-barangay { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid #e0edf3; border-radius: 99px; color: #4a7489; background: #f5fafc; font-size: 9px; font-weight: 650; white-space: nowrap; }
+    #view-sources .source-barangay svg { width: 11px; height: 11px; color: #298ba0; }
+    #view-sources .source-volume-cell { display: flex; align-items: center; gap: 7px; }
+    #view-sources .dashboard-volume-input { width: 142px; height: 34px; padding: 0 9px; border-color: #d9e8ee; border-radius: 8px; color: #24495f; background: #fff; font-size: 10px; transition: border-color .15s ease, box-shadow .15s ease; }
+    #view-sources .dashboard-volume-input:focus { outline: none; border-color: #56a9bd; box-shadow: 0 0 0 3px rgb(48 156 180 / 13%); }
+    #view-sources .source-volume-unit { color: #879ca8; font-size: 8px; white-space: nowrap; }
+    #view-sources .source-value-status { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 99px; color: #8396a1; background: #f3f6f7; font-size: 9px; font-weight: 650; white-space: nowrap; }
+    #view-sources .source-value-status i { width: 6px; height: 6px; border-radius: 50%; background: #a9b8bf; }
+    #view-sources .source-value-status.is-saved { color: #278069; background: #edf9f4; }
+    #view-sources .source-value-status.is-saved i { background: #35a982; }
+    #view-sources .source-row-actions { display: flex; align-items: center; gap: 7px; }
+    #view-sources .source-save-button { min-height: 32px; padding: 0 10px; border-color: #cde8ed; border-radius: 8px; color: #176f86; background: #effafd; font-size: 9px; transition: border-color .15s ease, color .15s ease, background .15s ease, transform .15s ease; white-space: nowrap; }
+    #view-sources .source-save-button:hover { border-color: #91ced9; color: #115c73; background: #e2f7fa; transform: translateY(-1px); }
+    #view-sources .source-edit-button { width: 31px; height: 31px; border-color: #deeaef; border-radius: 8px; color: #608195; font-size: 14px; }
+    #view-sources .source-edit-button:hover { color: #147c93; border-color: #a8d7e0; background: #f1fbfd; }
+    #view-sources .source-group-row td { padding: 9px 15px; border-top: 1px solid #e4f0f4; background: linear-gradient(90deg, #f0f9fc, #f8fcfd); }
+    #view-sources .source-group-label { display: flex; align-items: center; gap: 8px; }
+    #view-sources .source-group-label > strong { color: #315d73; font-size: 9px; font-weight: 800; }
+    #view-sources .source-group-count { color: #8097a4; font-size: 8px; }
+    #view-sources .source-group-total { margin-left: auto; color: #33778c; font-size: 9px; font-weight: 750; white-space: nowrap; }
+    #view-sources .source-group-icon { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 7px; color: #24879b; background: #e1f3f6; }
+    #view-sources .source-group-icon svg { width: 12px; height: 12px; }
+    #view-sources .source-loading { padding: 24px; color: #718b99; font-size: 10px; text-align: center; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
     th { padding: 10px 13px; color: #8491a4; background: #f8fafc; font-size: 8px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap; }
     td { padding: 11px 13px; border-top: 1px solid #edf1f5; color: #506177; font-size: 10px; vertical-align: middle; }
@@ -301,6 +369,9 @@
       .map-info { grid-template-columns: repeat(2, minmax(0,1fr)); }
       .map-info .map-disclaimer { grid-column: 1 / -1; }
       .status-wrap { min-height: 160px; }
+      #view-sources .source-hero { min-height: 145px; padding: 21px; }
+      #view-sources .source-hero::before { right: 20px; }
+      #view-sources .source-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 520px) {
       main { padding: 18px 12px 28px; }
@@ -326,6 +397,15 @@
       .barangay-panel { min-height: auto; }
       .barangay-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 200px; }
       th, td { padding-right: 10px; padding-left: 10px; }
+      #view-sources .source-hero { align-items: flex-start; flex-direction: column; gap: 18px; padding: 20px 18px; }
+      #view-sources .source-hero .head-actions, #view-sources .source-add-button { width: 100%; }
+      #view-sources .source-hero::before { right: -90px; bottom: -190px; }
+      #view-sources .source-metrics { grid-template-columns: 1fr; gap: 9px; }
+      #view-sources .source-metrics .metric { min-height: 98px; }
+      #view-sources .source-overview-head { align-items: flex-start; flex-direction: column; padding: 14px; }
+      #view-sources .source-overview-tools { width: 100%; justify-content: space-between; }
+      #view-sources .source-group-label { flex-wrap: wrap; }
+      #view-sources .source-group-total { margin-left: auto; }
     }
     @media print {
       .sidebar, .topbar, .head-actions, .notice, .footer-note, .btn, .actions, .scenario-list, .map-toolbar { display: none !important; }
@@ -857,9 +937,26 @@
         </section>
 
         <section class="view" id="view-sources">
-          <div class="page-head"><div><h1>Water sources</h1><p class="subtitle">Track modeled source production, available daily volume, storage, and distribution.</p></div><div class="head-actions"><button class="btn btn-primary" id="addSource">＋ Add water source</button></div></div>
-          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Available supply is summed from each record's <strong>daily available</strong> value. Storage capacity is informational and is not added to daily supply; avoid double counting source production and reservoir storage.</div></div>
-          <section class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 class="panel-title">Water source overview</h2><p class="panel-sub">Edit daily available volume; blank values count as zero</p></div><button class="btn" id="manageDashboardSources">Manage sources</button></div><div id="sourceOverview"></div></section>
+          <div class="source-hero">
+            <div class="source-hero-copy">
+              <div class="source-kicker"><span></span> Water resource network</div>
+              <h1>Water sources</h1>
+              <p class="subtitle">Monitor the community’s water sources, daily availability, and service areas from one clear overview.</p>
+            </div>
+            <div class="head-actions"><button class="btn btn-primary source-add-button" id="addSource"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> Add water source</button></div>
+          </div>
+          <div class="notice source-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Available supply is summed from each source’s <strong>saved daily volume</strong>. Blank values count as zero; storage capacity is informational and is not added to daily supply.</div></div>
+          <div class="metric-grid source-metrics" id="sourceMetrics" aria-live="polite"></div>
+          <section class="panel source-overview-panel">
+            <div class="source-overview-head">
+              <div class="source-overview-title">
+                <span class="source-panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3S5.8 9.8 5.8 14.3a6.2 6.2 0 0 0 12.4 0C18.2 9.8 12 3 12 3Z"/><path d="M9 14.8a3 3 0 0 0 3 2.4"/></svg></span>
+                <div><h2 class="panel-title">Daily source volumes</h2><p class="panel-sub">Grouped by barangay · edit a daily volume and save it to the backend</p></div>
+              </div>
+              <div class="source-overview-tools"><span class="source-network-tag"><i></i> Backend records</span><button class="btn source-manage-button" id="manageDashboardSources">Manage sources</button></div>
+            </div>
+            <div id="sourceOverview"></div>
+          </section>
         </section>
 
         <section class="view" id="view-records">
@@ -1625,15 +1722,43 @@
 
       function renderSourceOverview() {
         const overview = document.getElementById("sourceOverview");
+        const metrics = document.getElementById("sourceMetrics");
         if (!dashboardData.loaded) {
-          overview.innerHTML = `<div class="empty">${html(dashboardData.error || "Loading source records…")}</div>`;
+          const message = dashboardData.error
+            ? `Source data could not be loaded: ${dashboardData.error}`
+            : "Loading water source records…";
+          metrics.innerHTML = metric("Total water sources", "—", "backend source records", "Waiting for source data", "droplet", "") +
+            metric("Total daily volume", "—", "saved availability per day", "Waiting for source data", "balance", "green") +
+            metric("Barangays covered", "—", "source service areas", "Waiting for source data", "homes", "orange");
+          overview.innerHTML = `<div class="source-loading">${html(message)}</div>`;
           return;
         }
+
+        const groupsByBarangay = new Map();
+        dashboardData.sources.forEach(source => {
+          const barangay = String(source.barangay || "").trim() || "Unassigned";
+          const key = barangay.toLocaleLowerCase();
+          if (!groupsByBarangay.has(key)) groupsByBarangay.set(key, { name: barangay, sources: [] });
+          groupsByBarangay.get(key).sources.push(source);
+        });
+        const groups = Array.from(groupsByBarangay.values()).sort((left, right) => left.name.localeCompare(right.name));
+        const sourcesWithVolume = dashboardData.sources.filter(source =>
+          source.available_lpd !== null && source.available_lpd !== undefined && source.available_lpd !== ""
+        ).length;
+        const coveredBarangays = groups.filter(group => group.name !== "Unassigned").length;
+        metrics.innerHTML =
+          metric("Total water sources", num(dashboardData.sources.length), "registered source records", `${num(groups.length)} barangay groups`, "droplet", "") +
+          metric("Total daily volume", `${num(sum(dashboardData.sources, "available_lpd"))} L`, "saved availability per day", `${num(sourcesWithVolume)} of ${num(dashboardData.sources.length)} values entered`, "balance", "green") +
+          metric("Barangays covered", num(coveredBarangays), "source service areas", `${num(groups.length)} groups including unassigned`, "homes", "orange");
+
         overview.innerHTML = dashboardData.sources.length
-          ? `<div class="table-wrap"><table class="dashboard-volume-table"><thead><tr><th>Source</th><th>Barangay</th><th>Daily volume (L/day)</th><th>Saved value</th><th>Actions</th></tr></thead><tbody>${dashboardData.sources.map(source => {
+          ? `<div class="table-wrap source-table-wrap"><table class="dashboard-volume-table"><thead><tr><th>Water source</th><th>Barangay</th><th>Daily volume</th><th>Saved value</th><th>Actions</th></tr></thead><tbody>${groups.map(group => {
+            const groupRows = group.sources.map(source => {
             const value = source.available_lpd;
             const valueEntered = value !== null && value !== undefined && value !== "";
-            return `<tr><td><strong>${html(source.name)}</strong></td><td>${html(source.barangay || "—")}</td><td><input class="dashboard-volume-input" type="number" min="0" max="1000000000" step="1" value="${valueEntered ? html(value) : ""}" placeholder="No volume entered" aria-label="Daily available volume for ${html(source.name)}" data-source-volume="${html(source.id)}"></td><td><span class="dashboard-volume-status">${valueEntered ? `${num(value)} L/day` : "No volume entered"}</span></td><td><div class="actions"><button class="btn" data-save-source-volume="${html(source.id)}">Save volume</button><button class="icon-btn" data-edit-dashboard-source="${html(source.id)}" aria-label="Edit ${html(source.name)}" title="Edit source details">✎</button></div></td></tr>`;
+            return `<tr class="source-record-row"><td><div class="source-name-cell"><span class="source-drop-icon">${icon("droplet")}</span><div><strong>${html(source.name)}</strong><span class="source-type-label">${html(source.type || "Water source")}</span></div></div></td><td><span class="source-barangay">${icon("homes")}${html(source.barangay || "Unassigned")}</span></td><td><div class="source-volume-cell"><input class="dashboard-volume-input" type="number" min="0" max="1000000000" step="1" value="${valueEntered ? html(value) : ""}" placeholder="Enter L/day" aria-label="Daily available volume for ${html(source.name)}" data-source-volume="${html(source.id)}"><span class="source-volume-unit">L/day</span></div></td><td><span class="source-value-status ${valueEntered ? "is-saved" : "is-empty"}"><i></i>${valueEntered ? `${num(value)} L/day` : "No volume entered"}</span></td><td><div class="source-row-actions"><button class="btn source-save-button" data-save-source-volume="${html(source.id)}">Save volume</button><button class="icon-btn source-edit-button" data-edit-dashboard-source="${html(source.id)}" aria-label="Edit ${html(source.name)}" title="Edit source details">✎</button></div></td></tr>`;
+            }).join("");
+            return `<tr class="source-group-row"><td colspan="5"><div class="source-group-label"><span class="source-group-icon">${icon("droplet")}</span><strong>${html(group.name)}</strong><span class="source-group-count">${num(group.sources.length)} ${group.sources.length === 1 ? "source" : "sources"}</span><span class="source-group-total">${num(sum(group.sources, "available_lpd"))} L/day saved</span></div></td></tr>${groupRows}`;
           }).join("")}</tbody></table></div>`
           : '<div class="empty">No source records are available from the backend.</div>';
       }
