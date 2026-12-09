@@ -395,6 +395,51 @@
   </style>
 <style>.map-legend { max-height: calc(100% - 24px); overflow-y: auto; }</style>
 <style>
+  #monthlyM3Section { margin-top: 13px; padding: 0; overflow: hidden; border-color: #e2eaf1; }
+  #monthlyM3Section .monthly-m3-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border-bottom: 1px solid var(--line); background: linear-gradient(100deg, #fff, #f7fbfd); }
+  #monthlyM3Section .monthly-m3-toolbar .panel-title { font-size: 14px; }
+  #monthlyM3Section .monthly-m3-kicker { display: block; margin-bottom: 5px; color: #16829b; font-size: 8px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; }
+  #monthlyM3Section #saveMonthlyM3 { min-height: 36px; border-radius: 8px; white-space: nowrap; }
+  #monthlyM3Section #saveMonthlyM3 svg { width: 14px; height: 14px; }
+  #monthlyM3Section .monthly-m3-note { margin: 12px 18px 0; padding: 9px 11px; border: 1px solid #dcecf2; border-radius: 8px; color: #58758a; background: #f2fafc; font-size: 9px; line-height: 1.5; }
+  #monthlyM3Section .monthly-m3-summary { display: grid; grid-template-columns: minmax(185px, .7fr) minmax(0, 2fr); gap: 10px; margin: 12px 18px 14px; }
+  #monthlyM3Section .monthly-annual-card { display: flex; min-height: 73px; flex-direction: column; justify-content: center; padding: 11px 14px; border: 1px solid #cfe7ed; border-radius: 10px; background: linear-gradient(130deg, #eaf8fb, #f7fcfd); }
+  #monthlyM3Section .monthly-annual-card span { color: #57778a; font-size: 9px; font-weight: 700; }
+  #monthlyM3Section .monthly-annual-card strong { margin-top: 3px; color: #145e7d; font-size: 20px; font-variant-numeric: tabular-nums; }
+  #monthlyM3Section .monthly-annual-card small { margin-top: 2px; color: #8195a3; font-size: 8px; }
+  #monthlyM3Section .monthly-month-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  #monthlyM3Section .monthly-month-total { display: grid; align-content: center; gap: 3px; min-width: 0; padding: 7px 8px; border: 1px solid #e8eef3; border-radius: 8px; background: #fff; }
+  #monthlyM3Section .monthly-month-total span { color: #8292a2; font-size: 8px; font-weight: 700; text-transform: uppercase; }
+  #monthlyM3Section .monthly-month-total strong { overflow: hidden; color: #354c64; font-size: 10px; font-variant-numeric: tabular-nums; text-overflow: ellipsis; }
+  #monthlyM3Section .monthly-m3-table-wrap { max-height: 620px; overflow: auto; border-top: 1px solid #edf1f5; }
+  #monthlyM3Section .monthly-m3-table { width: max(100%, 1260px); table-layout: fixed; }
+  #monthlyM3Section .monthly-m3-table th, #monthlyM3Section .monthly-m3-table td { padding: 7px 6px; text-align: right; white-space: nowrap; }
+  #monthlyM3Section .monthly-m3-table thead th { position: sticky; z-index: 3; top: 0; color: #61798d; background: #f0f7fa; font-size: 8px; }
+  #monthlyM3Section .monthly-m3-table thead th:first-child { left: 0; z-index: 5; width: 285px; text-align: left; }
+  #monthlyM3Section .monthly-m3-table tbody th.monthly-m3-name, #monthlyM3Section .monthly-m3-table tbody tr.monthly-subtotal th { position: sticky; z-index: 2; left: 0; width: 285px; overflow: hidden; text-align: left; text-overflow: ellipsis; }
+  #monthlyM3Section .monthly-m3-table tbody th.monthly-m3-name { color: #344c65; background: #fff; font-size: 9px; font-weight: 650; }
+  #monthlyM3Section .monthly-m3-table tbody tr:hover th.monthly-m3-name, #monthlyM3Section .monthly-m3-table tbody tr:hover td { background: #f5fbfd; }
+  #monthlyM3Section .monthly-m3-table tbody tr.monthly-category-row th { padding: 10px 12px; color: #145e7d; background: #eaf5f8; font-size: 9px; font-weight: 800; letter-spacing: .4px; text-align: left; text-transform: uppercase; }
+  #monthlyM3Section .monthly-m3-table tbody tr.monthly-subtotal th, #monthlyM3Section .monthly-m3-table tbody tr.monthly-subtotal td { border-top: 1px solid #dbe8ee; color: #245c76; background: #f5fafc; font-size: 9px; font-weight: 800; }
+  #monthlyM3Section .monthly-m3-table tbody tr.monthly-subtotal th { background: #f5fafc; }
+  #monthlyM3Section .monthly-m3-table td input { width: 68px; height: 29px; padding: 0 5px; border: 1px solid #e1e9ef; border-radius: 6px; color: #354d64; background: #fff; font-size: 9px; font-variant-numeric: tabular-nums; text-align: right; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; }
+  #monthlyM3Section .monthly-m3-table td input:hover { border-color: #b6d6e1; background: #fbfeff; }
+  #monthlyM3Section .monthly-m3-table td input:focus { border-color: #3296ad; outline: 0; box-shadow: 0 0 0 3px rgb(39 170 189 / 13%); }
+  #monthlyM3Section .monthly-m3-table tfoot th, #monthlyM3Section .monthly-m3-table tfoot td { position: sticky; z-index: 2; bottom: 0; border-top: 2px solid #bfd9e2; color: #174e6b; background: #eaf5f8; font-size: 9px; font-weight: 800; }
+  #monthlyM3Section .monthly-m3-table tfoot th { left: 0; z-index: 4; text-align: left; }
+  @media (max-width: 900px) {
+    #monthlyM3Section .monthly-m3-summary { grid-template-columns: 1fr; }
+    #monthlyM3Section .monthly-month-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    #monthlyM3Section .monthly-m3-toolbar { align-items: flex-start; flex-direction: column; }
+    #monthlyM3Section #saveMonthlyM3 { width: 100%; }
+    #monthlyM3Section .monthly-m3-note { margin-right: 12px; margin-left: 12px; }
+    #monthlyM3Section .monthly-m3-summary { margin-right: 12px; margin-left: 12px; }
+    #monthlyM3Section .monthly-month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
+<style>
   #view-forecast { max-width: 1280px; margin: 0 auto; }
   #view-forecast .forecast-hero {
     position: relative; display: flex; min-height: 184px; align-items: center; overflow: hidden;
@@ -684,6 +729,21 @@
             <tr><td>12</td><td>ANTONIO SINGCO SENIOR HIGH SCHOOL</td></tr>
             <tr><td>13</td><td>MANGACO INTEGRATED SCHOOL</td></tr>
           </tbody></table></div></section>
+          <section class="panel monthly-m3-section" id="monthlyM3Section">
+            <div class="monthly-m3-toolbar">
+              <div><span class="monthly-m3-kicker">Monthly consumption · m³</span><h2 class="panel-title">Monthly cubic meter rates</h2><p class="panel-sub">Reference values are shown where provided; blank cells mean data is unavailable.</p></div>
+              <button class="btn btn-primary" id="saveMonthlyM3" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7"/></svg>Save monthly values</button>
+            </div>
+            <p class="monthly-m3-note">Values are transcribed from the supplied image (January–November; year not specified). December is left blank, and unavailable cells are excluded from totals. Changes are saved in this browser and do not update the backend database.</p>
+            <div class="monthly-m3-summary" id="monthlyM3Summary" aria-live="polite"></div>
+            <div class="monthly-m3-table-wrap">
+              <table class="monthly-m3-table" id="monthlyM3Table">
+                <thead><tr><th scope="col">Category / establishment</th><th scope="col">January</th><th scope="col">February</th><th scope="col">March</th><th scope="col">April</th><th scope="col">May</th><th scope="col">June</th><th scope="col">July</th><th scope="col">August</th><th scope="col">September</th><th scope="col">October</th><th scope="col">November</th><th scope="col">December</th></tr></thead>
+                <tbody id="monthlyM3Rows"></tbody>
+                <tfoot id="monthlyM3Totals"></tfoot>
+              </table>
+            </div>
+          </section>
         </section>
 
         <section class="view" id="view-simulation">
@@ -822,6 +882,58 @@
       "use strict";
       const KEY = "ginatilan-water-demo-v1";
       const MONITOR_KEY = "ginatilan-barangay-water-records-v1";
+      const MONTHLY_M3_STORAGE_KEY = "ginatilan-monthly-m3-v1";
+      const MONTHLY_M3_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const MONTHLY_M3_REFERENCE = [
+        { id: "schools", name: "Schools", records: [
+          { id: "school1", name: "GINATILAN INTEGRATED SCHOOL", values: [48, 56, 66, 13, 27, 16, 208, 124, 143, 133, 129, null] },
+          { id: "school2", name: "GINATILAN INTEGRATED SCHOOL 2", values: [73, 64, 73, 47, 14, 16, 9, 12, 4, 314, 379, null] },
+          { id: "school3", name: "CANORONG ELEMENTARY SCHOOL", values: [8, 0, -22, 0, 36, 41, 52, 0, 0, 0, null, null] },
+          { id: "school4", name: "GUIWANON ELEMENTARY SCHOOL", values: [95, 113, 344, 33, 160, 116, 134, 225, 183, 313, 216, null] },
+          { id: "school5", name: "GUIWANON HIGH SCHOOL", values: [203, 110, 71, 52, 58, 387, -149, 163, 97, 71, null, null] },
+          { id: "school6", name: "KABATUAN ELEMENTARY SCHOOL", values: [0, 0, null, null, -2, 0, 2, -4, 0, -4, null, null] },
+          { id: "school7", name: "KABATUAN ELEMENTARY SCHOOL 2", values: [222, 116, 134, 96, 93, 217, 286, 203, 157, 284, null, null] },
+          { id: "school8", name: "PALANAS DAY CARE CENTER", values: [0, 0, 2, 0, 1, 1, 2, 4, 3, 12, 0, null] },
+          { id: "school9", name: "PALANAS ELEMENTARY SCHOOL", values: [162, 104, 114, 158, 76, 98, 117, 46, 89, 95, 65, null] },
+          { id: "school10", name: "SALAMANCA ELEMENTARY SCHOOL", values: [1055, 90, 16, null, null, null, null, null, null, null, null, null] },
+          { id: "school11", name: "SALAMANCA HIGH SCHOOL", values: [610, 391, 33, null, null, null, null, null, null, null, null, null] },
+          { id: "school12", name: "ANTONIO SINGCO SHS", values: [75, 49, 46, 23, 78, 121, 31, 60, 57, 108, null, null] },
+          { id: "school13", name: "MANGACO INTEGRATED SCHOOL", values: [0, 0, 0, 0, null, null, null, 0, 2, 0, 1, null] }
+        ] },
+        { id: "barangayHalls", name: "Barangay Halls", records: [
+          { id: "hall1", name: "GUIWANON BRGY. HALL", values: [16, 9, 11, 30, 7, 12, 26, 28, 97, 137, null, null] },
+          { id: "hall2", name: "GUIWANON COVERED COURT", values: [298, 395, 49, 63, 45, 41, 15, 98, 88, 42, 38, null] },
+          { id: "hall3", name: "PALANAS BRGY. HALL", values: [38, 164, 207, 173, 166, 71, 74, 44, 12, 13, 15, null] },
+          { id: "hall4", name: "POBLACION BRGY. HALL", values: [0, 8, 62, 318, 34, 81, 65, 96, 147, 107, null, null] },
+          { id: "hall5", name: "SALAMANCA BRGY. HALL", values: [13, 13, 8, null, null, null, -5, 23, 12, 3, null, null] },
+          { id: "hall6", name: "SAN ROQUE BRGY. HALL", values: [null, null, null, null, null, null, null, null, 8, 48, null, null] }
+        ] },
+        { id: "commercial", name: "Commercial Establishments", records: [
+          { id: "commercial1", name: "ALOBA, RUNIQUIZA", values: [17, 7, 6, 7, 11, 21, 18, 12, 11, 9, null, null] },
+          { id: "commercial2", name: "ARANAS, JESUS", values: [75, 44, 63, 56, 39, 40, 45, 58, 47, 64, null, null] },
+          { id: "commercial3", name: "ATILLO, MERILYN (PURELYN) 6", values: [92, 88, 75, 84, 96, 83, 16, 10, 5, 6, 5, null] },
+          { id: "commercial4", name: "ATILLO, MERILYN (PURELYN) 5", values: [422, 347, 268, 254, 172, 176, 34, 5, 75, 177, 157, null] },
+          { id: "commercial5", name: "BAHENTING, MARGARITA (BEACH)", values: [301, 215, 135, 180, 153, 157, 240, 174, 171, 76, null, null] },
+          { id: "commercial6", name: "BARRIGA, RIZA (ECO OIL)", values: [84, 54, 76, 38, 2, 98, 55, 63, 62, 84, null, null] },
+          { id: "commercial7", name: "BILOCURA, MARICEL (MOUNTAIN RESORT)", values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 156, null, null] },
+          { id: "commercial8", name: "BITANGGA, KIM BRYAN", values: [null, null, null, null, null, null, null, null, 61, 71, 53, null] },
+          { id: "commercial9", name: "PETRO GAZZ VENTURE PHILS.", values: [6, 4, 2, 8, 3, 4, 4, 3, 3, 14, null, null] },
+          { id: "commercial10", name: "DONQUE, MARBIEN", values: [42, 27, 29, 22, 28, 21, 22, 100, -62, 17, 13, null] },
+          { id: "commercial11", name: "FEHRINGER, MARICEL BEACH", values: [308, 286, 349, 239, 874, 106, 0, 0, 128, 289, 197, null] },
+          { id: "commercial12", name: "FLORES, VICTORINO", values: [77, 73, 90, 119, 86, 113, 92, 91, 122, 51, null, null] },
+          { id: "commercial13", name: "HANDOG, MARITES", values: [206, 380, 309, 172, 133, 142, 74, 143, 192, 306, 286, null] },
+          { id: "commercial14", name: "M. LHUILLER PAWNSHOP", values: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null, null] },
+          { id: "commercial15", name: "MATAS, TAMMY MACAPOBRE (BAJENTING RESORT)", values: [8, 83, 116, 4, 6, 1, 2, 46, 90, 157, null, null] },
+          { id: "commercial16", name: "PALAWAN PAWNSHOP", values: [3, 5, 4, 4, 4, 4, 4, 3, 4, 4, null, null] },
+          { id: "commercial17", name: "QUINTANA, ROGER", values: [127, 123, 69, 0, 74, 74, 74, 144, 133, 99, null, null] },
+          { id: "commercial18", name: "SINGCO, WELFIE JOHN (BAKESHOP)", values: [356, 228, 347, 252, 335, 304, 334, 255, 277, 263, 168, null] },
+          { id: "commercial19", name: "SINGCO, WILFRED", values: [5, 6, 9, 6, 8, 11, 6, 7, 6, 6, null, null] },
+          { id: "commercial20", name: "SINGO, WILFIE JOHN", values: [0, 0, 0, 0, 42, 0, 0, 2, 0, 0, null, null] },
+          { id: "commercial21", name: "THIBERT, MARIDEE (SEAJOUR BEACH RESORT)", values: [51, 228, 202, 197, 219, 216, 185, 213, 263, null, null, null] },
+          { id: "commercial22", name: "TOLABING, ALDWIN", values: [281, 201, 171, 152, 165, 308, 241, 268, 316, 368, 29, null] },
+          { id: "commercial23", name: "TULABING, EDWIN", values: [40, 20, 231, -42, 1, 0, 1, 0, 4, 0, 9, null] }
+        ] }
+      ];
       const MONITOR_PERIODS = [
         { key: "2023", label: "2023" },
         { key: "2024", label: "2024" },
@@ -1022,6 +1134,7 @@
       const balanceText = value => `${n(value) < 0 ? "−" : ""}${num(Math.abs(n(value)))}`;
       const sum = (arr, key) => arr.reduce((acc, item) => acc + n(item[key]), 0);
       let state = load();
+      let monthlyM3Data = loadMonthlyM3Data();
       let dashboardData = { loaded: false, error: "", sources: [], households: [], facilities: [] };
       let view = "dashboard";
       let modalType = "";
@@ -1069,6 +1182,51 @@
         } catch (error) {
           console.error("Could not save demonstration data.", error);
           toast("Could not save data in browser storage.");
+          return false;
+        }
+      }
+
+      function loadMonthlyM3Data() {
+        try {
+          const saved = localStorage.getItem(MONTHLY_M3_STORAGE_KEY);
+          if (!saved) return copy(MONTHLY_M3_REFERENCE);
+          const data = JSON.parse(saved);
+          if (!Array.isArray(data)) throw new Error("Saved monthly consumption has an invalid structure.");
+          return MONTHLY_M3_REFERENCE.map(category => {
+            const savedCategory = data.find(item => item.id === category.id);
+            if (savedCategory && !Array.isArray(savedCategory.records)) throw new Error(`Saved ${category.name.toLocaleLowerCase()} consumption has an invalid structure.`);
+            return {
+              ...category,
+              records: category.records.map(record => {
+                const savedRecord = savedCategory?.records.find(item => item.id === record.id);
+                if (!savedRecord) return { ...record, values: record.values.slice() };
+                if (!Array.isArray(savedRecord.values) || savedRecord.values.length !== MONTHLY_M3_MONTHS.length) {
+                  throw new Error(`Saved monthly values for ${record.name} have an invalid structure.`);
+                }
+                const values = savedRecord.values.map(value => {
+                  if (value === null || value === "") return null;
+                  const number = Number(value);
+                  if (!Number.isFinite(number)) throw new Error(`Saved monthly values for ${record.name} contain an invalid number.`);
+                  return number;
+                });
+                return { ...record, values };
+              })
+            };
+          });
+        } catch (error) {
+          console.error("Could not load monthly cubic meter data.", error);
+          setTimeout(() => toast("Saved monthly cubic meter values could not be read; reference values were loaded."), 0);
+          return copy(MONTHLY_M3_REFERENCE);
+        }
+      }
+
+      function saveMonthlyM3Data(data) {
+        try {
+          localStorage.setItem(MONTHLY_M3_STORAGE_KEY, JSON.stringify(data));
+          return true;
+        } catch (error) {
+          console.error("Could not save monthly cubic meter values.", error);
+          toast("Could not save monthly values in this browser.");
           return false;
         }
       }
@@ -1553,6 +1711,96 @@
           `<tr><td><strong>${html(area.name)}</strong></td><td>${num(area.households)}</td><td>${num(area.population)}</td><td>${area.households ? (n(area.population) / n(area.households)).toFixed(1) : "—"}</td><td><div class="actions"><button class="icon-btn" aria-label="Edit ${html(area.name)}" data-edit-area="${html(area.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg></button><button class="icon-btn delete" aria-label="Delete ${html(area.name)}" data-delete-area="${html(area.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></td></tr>`).join("") : '<tr><td colspan="5" class="empty">No area records. Add one to get started.</td></tr>';
         document.getElementById("commercial").value = n(state.commercial);
         document.getElementById("publicDemand").value = n(state.public);
+        if (!document.querySelector("#monthlyM3Table [data-monthly-value]")) renderMonthlyM3();
+      }
+
+      function formatMonthlyM3(value) {
+        return value === null || value === undefined || value === "" || !Number.isFinite(Number(value))
+          ? "—"
+          : Number(value).toLocaleString("en-PH", { maximumFractionDigits: 2 });
+      }
+
+      function monthlyM3ColumnTotal(records, monthIndex) {
+        const values = records.map(record => record.values[monthIndex])
+          .filter(value => value !== null && value !== "" && Number.isFinite(Number(value)))
+          .map(Number);
+        return values.length ? values.reduce((total, value) => total + value, 0) : null;
+      }
+
+      function calculateMonthlyM3Totals(data) {
+        const categories = data.map(category => ({
+          id: category.id,
+          values: MONTHLY_M3_MONTHS.map((month, index) => monthlyM3ColumnTotal(category.records, index))
+        }));
+        const allRecords = data.flatMap(category => category.records);
+        const grand = MONTHLY_M3_MONTHS.map((month, index) => monthlyM3ColumnTotal(allRecords, index));
+        const recordedMonths = grand.filter(value => value !== null);
+        return {
+          categories,
+          grand,
+          annual: recordedMonths.length ? recordedMonths.reduce((total, value) => total + value, 0) : null
+        };
+      }
+
+      function monthlyM3DraftFromInputs() {
+        const draft = copy(monthlyM3Data);
+        document.querySelectorAll("#monthlyM3Table [data-monthly-value]").forEach(input => {
+          const category = draft.find(item => item.id === input.dataset.category);
+          const record = category?.records.find(item => item.id === input.dataset.record);
+          if (!record) return;
+          const raw = input.value.trim();
+          record.values[Number(input.dataset.monthIndex)] = raw === "" ? null : Number(raw);
+        });
+        return draft;
+      }
+
+      function renderMonthlyM3Totals(data) {
+        const totals = calculateMonthlyM3Totals(data);
+        totals.categories.forEach(category => category.values.forEach((value, index) => {
+          const cell = document.querySelector(`[data-monthly-category-total="${category.id}"][data-month-index="${index}"]`);
+          if (cell) cell.textContent = formatMonthlyM3(value);
+        }));
+        totals.grand.forEach((value, index) => {
+          const cell = document.querySelector(`[data-monthly-grand-total][data-month-index="${index}"]`);
+          if (cell) cell.textContent = formatMonthlyM3(value);
+        });
+        document.getElementById("monthlyM3Summary").innerHTML =
+          `<div class="monthly-annual-card"><span>Annual recorded consumption</span><strong>${formatMonthlyM3(totals.annual)} m³</strong><small>Entered months only; blanks excluded</small></div><div class="monthly-month-grid">${MONTHLY_M3_MONTHS.map((month, index) =>
+            `<div class="monthly-month-total"><span>${html(month.slice(0, 3))}</span><strong>${formatMonthlyM3(totals.grand[index])} m³</strong></div>`).join("")}</div>`;
+      }
+
+      function renderMonthlyM3() {
+        document.getElementById("monthlyM3Rows").innerHTML = monthlyM3Data.map(category =>
+          `<tr class="monthly-category-row"><th colspan="${MONTHLY_M3_MONTHS.length + 1}" scope="rowgroup">${html(category.name)}</th></tr>${category.records.map(record =>
+            `<tr><th class="monthly-m3-name" scope="row" title="${html(record.name)}">${html(record.name)}</th>${record.values.map((value, index) =>
+              `<td><input type="number" step="any" inputmode="decimal" value="${value === null || value === undefined ? "" : html(value)}" aria-label="${html(MONTHLY_M3_MONTHS[index])} m³ for ${html(record.name)}" data-monthly-value data-category="${html(category.id)}" data-record="${html(record.id)}" data-month-index="${index}"></td>`).join("")}</tr>`).join("")}<tr class="monthly-subtotal"><th scope="row">${html(category.name)} total</th>${MONTHLY_M3_MONTHS.map((month, index) =>
+            `<td data-monthly-category-total="${html(category.id)}" data-month-index="${index}">—</td>`).join("")}</tr>`).join("");
+        document.getElementById("monthlyM3Totals").innerHTML =
+          `<tr><th scope="row">Grand total</th>${MONTHLY_M3_MONTHS.map((month, index) =>
+            `<td data-monthly-grand-total data-month-index="${index}">—</td>`).join("")}</tr>`;
+        renderMonthlyM3Totals(monthlyM3Data);
+      }
+
+      function updateMonthlyM3Totals() {
+        renderMonthlyM3Totals(monthlyM3DraftFromInputs());
+      }
+
+      function saveMonthlyM3Values() {
+        const draft = copy(monthlyM3Data);
+        for (const input of document.querySelectorAll("#monthlyM3Table [data-monthly-value]")) {
+          const raw = input.value.trim();
+          const value = raw === "" ? null : Number(raw);
+          if (value !== null && !Number.isFinite(value)) {
+            return toast(`Enter a valid number for ${input.getAttribute("aria-label")}, or leave it blank.`);
+          }
+          const category = draft.find(item => item.id === input.dataset.category);
+          const record = category?.records.find(item => item.id === input.dataset.record);
+          if (record) record.values[Number(input.dataset.monthIndex)] = value;
+        }
+        if (!saveMonthlyM3Data(draft)) return;
+        monthlyM3Data = draft;
+        renderMonthlyM3();
+        toast("Monthly cubic meter values saved in this browser.");
       }
 
       function renderMap() {
@@ -3999,6 +4247,8 @@
       document.getElementById("monitorPrint").addEventListener("click", () => window.print());
       document.getElementById("monitorExportAllCsv").addEventListener("click", exportAllMonitorCsv);
       document.getElementById("monitorExportExcel").addEventListener("click", exportMonitorExcel);
+      document.getElementById("monthlyM3Table").addEventListener("input", updateMonthlyM3Totals);
+      document.getElementById("saveMonthlyM3").addEventListener("click", saveMonthlyM3Values);
       renderDashboard();
       setDataLabel();
       loadDashboardData();
