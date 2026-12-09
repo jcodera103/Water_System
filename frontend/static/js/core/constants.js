@@ -109,6 +109,7 @@ const initial = {
   perPerson: 68,
   commercial: 10000,
   public: 7000,
+  dashOverrides: {},
   threshold: 10,
   popGrowth: 1.2,
   useGrowth: 0.4,

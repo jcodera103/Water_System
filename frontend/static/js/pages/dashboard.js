@@ -65,6 +65,8 @@ function promptOverride(store, key, label, current, afterChange) {
   if (text === "") {
     delete store()[key];
   } else {
+    const numberPattern = /^\+?(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)$/;
+    if (!numberPattern.test(text)) return toast("Please enter a valid number (0 or higher).");
     const value = Number(text.replace(/,/g, ""));
     if (!Number.isFinite(value) || value < 0) return toast("Please enter a valid number (0 or higher).");
     store()[key] = value;
@@ -75,7 +77,7 @@ function promptOverride(store, key, label, current, afterChange) {
 }
 
 function tileHtml(key, label, valueText, isEdited, valueStyle, isStatic) {
-  return `<div class="dx-tile${isStatic ? " static" : ""}" data-key="${html(key)}" title="${isStatic ? "Calculated from supply and demand" : "Click to edit this value"}">` +
+  return `<div class="dx-tile${isStatic ? " static" : ""}" data-key="${html(key)}" title="${isStatic ? "Calculated from supply and demand" : "Click to edit"}">` +
     `<p class="dx-label">${html(label)}${isEdited ? " <em>· edited</em>" : ""}</p>` +
     `<p class="dx-value"${valueStyle ? ` style="${valueStyle}"` : ""}>${valueText}</p></div>`;
 }
