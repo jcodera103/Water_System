@@ -1,12 +1,61 @@
 "use strict";
 
-function renderRecords() {
+// Totals with optional manual overrides (no override = calculated from area records)
+function metricTotals() {
   const t = totals();
+  const o = state.overrides || {};
+  const households = o.households ?? t.households;
+  const population = o.population ?? t.population;
+  const residential = o.residential ?? population * n(state.perPerson);
+  return { households, population, residential, perPerson: n(state.perPerson) };
+}
+
+const METRIC_LABELS = {
+  households: "Total households",
+  population: "Total population",
+  residential: "Residential demand (liters per day)",
+  perPerson: "Average daily consumption (liters per person)"
+};
+
+function editMetric(key) {
+  const current = metricTotals()[key];
+  const input = prompt(`Enter new value for ${METRIC_LABELS[key]}.\nLeave blank to reset to the calculated value.`, current);
+  if (input === null) return;
+  state.overrides = state.overrides || {};
+  const text = input.trim();
+
+  if (text === "") {
+    if (key === "perPerson") return toast("Enter a number for daily consumption.");
+    delete state.overrides[key];
+  } else {
+    const value = Number(text.replace(/,/g, ""));
+    if (!Number.isFinite(value) || value < 0) return toast("Please enter a valid number (0 or higher).");
+    if (key === "perPerson") state.perPerson = value;
+    else state.overrides[key] = value;
+  }
+  touchData();
+  renderRecords();
+  toast("Value updated.");
+}
+
+function renderRecords() {
+  const t = metricTotals();
+  const o = state.overrides || {};
+  const manual = key => o[key] !== undefined;
   document.getElementById("populationMetrics").innerHTML =
-    metric("Total households", num(t.households), "modeled households", `${state.areas.length} area records`, "homes", "") +
-    metric("Total population", num(t.population), "estimated residents", `${t.households ? (t.population / t.households).toFixed(1) : "0.0"} average per household`, "people", "green") +
-    metric("Residential demand", short(t.residential), "estimated liters per day", `${num(t.population)} × ${num(state.perPerson)} L/person/day`, "demand", "orange") +
-    metric("Average daily consumption", `${num(state.perPerson)} L`, "per person per day", "User-configurable assumption", "droplet", "");
+    metric("Total households", num(t.households), "modeled households", manual("households") ? "Manually set · click to edit" : `${state.areas.length} area records · click to edit`, "homes", "") +
+    metric("Total population", num(t.population), "estimated residents", manual("population") ? "Manually set · click to edit" : `${t.households ? (t.population / t.households).toFixed(1) : "0.0"} average per household · click to edit`, "people", "green") +
+    metric("Residential demand", short(t.residential), "estimated liters per day", manual("residential") ? "Manually set · click to edit" : `${num(t.population)} × ${num(t.perPerson)} L/person/day`, "demand", "orange") +
+    metric("Average daily consumption", `${num(t.perPerson)} L`, "per person per day", "User-configurable · click to edit", "droplet", "");
+
+  // Make each of the four cards clickable to edit its number
+  const keys = ["households", "population", "residential", "perPerson"];
+  document.querySelectorAll("#populationMetrics > *").forEach((card, i) => {
+    card.style.cursor = "pointer";
+    card.title = "Click to edit this value";
+    card.onclick = () => editMetric(keys[i]);
+  });
+
   document.getElementById("areaCount").textContent = `${state.areas.length} area record${state.areas.length === 1 ? "" : "s"} · totals summed from records`;
   document.getElementById("areasTable").innerHTML = state.areas.length ? state.areas.map(area =>
     `<tr><td><strong>${html(area.name)}</strong></td><td>${num(area.households)}</td><td>${num(area.population)}</td><td>${area.households ? (n(area.population) / n(area.households)).toFixed(1) : "—"}</td><td><div class="actions"><button class="icon-btn" aria-label="Edit ${html(area.name)}" data-edit-area="${html(area.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg></button><button class="icon-btn delete" aria-label="Delete ${html(area.name)}" data-delete-area="${html(area.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></td></tr>`).join("") : '<tr><td colspan="5" class="empty">No area records. Add one to get started.</td></tr>';
