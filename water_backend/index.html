@@ -790,6 +790,254 @@
     #view-forecast .forecast-stat-card, #view-forecast #saveForecast, #view-forecast .forecast-table tbody tr { transition: none; }
   }
 </style>
+<style>
+  #view-dashboard {
+    --dash-deep: #103c58;
+    --dash-teal: #087f8c;
+    --dash-aqua: #51d5c1;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  #view-dashboard .page-head {
+    position: relative;
+    min-height: 158px;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 18px;
+    padding: 26px 30px;
+    border: 1px solid #145d77;
+    border-radius: 21px;
+    color: #fff;
+    background: linear-gradient(112deg, #123c5b 0%, #12647b 58%, #159c9c 100%);
+    box-shadow: 0 16px 34px rgb(15 76 101 / 17%);
+  }
+  #view-dashboard .page-head::before,
+  #view-dashboard .page-head::after {
+    position: absolute;
+    border: 1px solid rgb(226 255 255 / 15%);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+  }
+  #view-dashboard .page-head::before {
+    top: -145px;
+    right: 105px;
+    width: 320px;
+    height: 320px;
+    box-shadow: 0 0 0 24px rgb(226 255 255 / 5%), 0 0 0 50px rgb(226 255 255 / 4%);
+  }
+  #view-dashboard .page-head::after {
+    right: -88px;
+    bottom: -240px;
+    width: 430px;
+    height: 430px;
+    box-shadow: 0 0 0 25px rgb(226 255 255 / 5%), 0 0 0 53px rgb(226 255 255 / 4%);
+  }
+  #view-dashboard .page-head > div { position: relative; z-index: 1; }
+  #view-dashboard h1 { color: #fff; font-size: clamp(25px, 2.7vw, 34px); letter-spacing: -1px; }
+  #view-dashboard .subtitle { max-width: 520px; margin-top: 8px; color: rgb(236 252 255 / 82%); font-size: 12px; line-height: 1.6; }
+  #view-dashboard .head-actions { position: relative; z-index: 1; }
+  #view-dashboard .head-actions .btn {
+    min-height: 41px;
+    padding: 0 15px;
+    border-color: rgb(255 255 255 / 48%);
+    border-radius: 11px;
+    color: #f3fcff;
+    background: rgb(255 255 255 / 10%);
+    font-size: 11px;
+    backdrop-filter: blur(8px);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  #view-dashboard .head-actions .btn:hover { border-color: rgb(255 255 255 / 75%); background: rgb(255 255 255 / 18%); box-shadow: 0 8px 18px rgb(5 42 65 / 18%); transform: translateY(-2px); }
+  #view-dashboard .head-actions .btn-primary {
+    border-color: #b6fff1;
+    color: #104c5d;
+    background: linear-gradient(135deg, #d9fff6, #a4f3e5);
+    box-shadow: 0 7px 17px rgb(5 42 65 / 17%);
+  }
+  #view-dashboard .head-actions .btn-primary:hover { border-color: #fff; color: #103f51; background: #eafffa; }
+  #view-dashboard .notice {
+    margin-bottom: 17px;
+    padding: 13px 15px;
+    border-color: #cbe8ec;
+    border-radius: 13px;
+    color: #4a7180;
+    background: linear-gradient(100deg, #effbfb, #f7fbff);
+    box-shadow: 0 5px 14px rgb(19 92 111 / 4%);
+    font-size: 10px;
+  }
+  #view-dashboard .notice svg { color: #0c8b9b; }
+  #view-dashboard .notice strong { color: #17637a; }
+  #view-dashboard .metric-grid { gap: 14px; margin-bottom: 17px; }
+  #view-dashboard .metric {
+    position: relative;
+    min-height: 140px;
+    overflow: hidden;
+    padding: 17px 18px 15px;
+    border-color: #deeaee;
+    border-radius: 17px;
+    background: linear-gradient(150deg, #fff 20%, #f8fcfd);
+    box-shadow: 0 7px 22px rgb(22 66 84 / 6%);
+    animation: dashboard-enter .45s both;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  #view-dashboard .metric:nth-child(2) { animation-delay: .05s; }
+  #view-dashboard .metric:nth-child(3) { animation-delay: .1s; }
+  #view-dashboard .metric:nth-child(4) { animation-delay: .15s; }
+  #view-dashboard .metric::after {
+    position: absolute;
+    top: -37px;
+    right: -31px;
+    width: 102px;
+    height: 102px;
+    border: 1px solid rgb(34 150 161 / 9%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 14px rgb(34 150 161 / 3%), 0 0 0 29px rgb(34 150 161 / 2%);
+    content: "";
+    pointer-events: none;
+  }
+  #view-dashboard .metric:hover { border-color: #b9dbe0; box-shadow: 0 14px 28px rgb(22 87 101 / 11%); transform: translateY(-4px); }
+  #view-dashboard .metric-head { color: #597485; font-size: 11px; }
+  #view-dashboard .metric-icon {
+    width: 39px;
+    height: 39px;
+    border: 1px solid #d5edf0;
+    border-radius: 13px;
+    color: #087f91;
+    background: linear-gradient(145deg, #e0f8f6, #e9f4ff);
+  }
+  #view-dashboard .metric-icon.green { border-color: #d3eee3; color: #138469; background: linear-gradient(145deg, #e3f8ee, #e4f8f8); }
+  #view-dashboard .metric-icon.orange { border-color: #f2e4d2; color: #c37b2d; background: linear-gradient(145deg, #fff4e5, #fff9ed); }
+  #view-dashboard .metric-icon.red { border-color: #f2dada; color: #ca5357; background: linear-gradient(145deg, #fff0ef, #fff7f4); }
+  #view-dashboard .metric-icon svg { width: 19px; height: 19px; }
+  #view-dashboard .metric-value { position: relative; z-index: 1; margin-top: 12px; color: #123f59; font-size: clamp(25px, 2.4vw, 32px); font-variant-numeric: tabular-nums; letter-spacing: -1.1px; }
+  #view-dashboard .metric-unit { color: #77909b; font-size: 10px; }
+  #view-dashboard .metric-foot { position: relative; z-index: 1; margin-top: 9px; color: #438092; font-size: 9px; line-height: 1.45; }
+  #view-dashboard .two-up { grid-template-columns: minmax(0, 1.45fr) minmax(275px, .85fr); gap: 15px; margin-bottom: 16px; }
+  #view-dashboard .panel {
+    border-color: #e0ebee;
+    border-radius: 17px;
+    box-shadow: 0 8px 24px rgb(20 68 87 / 6%);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  #view-dashboard .panel:hover { border-color: #d2e5e9; box-shadow: 0 12px 29px rgb(20 68 87 / 9%); }
+  #view-dashboard .two-up > .panel { min-width: 0; min-height: 280px; padding: 19px; }
+  #view-dashboard .panel-head { align-items: center; margin-bottom: 15px; }
+  #view-dashboard .panel-title { color: #17455d; font-size: 14px; letter-spacing: -.2px; }
+  #view-dashboard .panel-sub { margin-top: 5px; color: #7a929d; font-size: 10px; line-height: 1.5; }
+  #view-dashboard .legend { gap: 13px; color: #607c88; font-size: 10px; }
+  #view-dashboard .legend i { width: 9px; height: 9px; background: #148fa5; box-shadow: 0 0 0 3px #e4f5f6; }
+  #view-dashboard .legend i.orange { background: #ef9a56; box-shadow: 0 0 0 3px #fff2e4; }
+  #view-dashboard .chart-box { min-height: 205px; padding: 3px 4px 0; }
+  #view-dashboard .chart-svg { height: auto; min-height: 203px; overflow: visible; }
+  #view-dashboard .chart-svg text { fill: #69818d; font-size: 10px; }
+  #view-dashboard .chart-svg .chart-label { fill: #486676; font-weight: 600; }
+  #view-dashboard .chart-svg .chart-value { fill: #315d6e; font-size: 9px; font-weight: 750; }
+  #view-dashboard .chart-svg .chart-track { fill: #edf4f5; }
+  #view-dashboard .chart-svg .chart-bar.supply { fill: url(#dashboardSupplyGradient); }
+  #view-dashboard .chart-svg .chart-bar.demand { fill: url(#dashboardDemandGradient); }
+  #view-dashboard .chart-svg .chart-gridline { stroke: #dce9eb; stroke-dasharray: 3 5; stroke-width: 1; }
+  #view-dashboard .status-wrap { min-height: 204px; }
+  #view-dashboard .status-number { margin-top: 13px; color: #154a62; font-size: clamp(34px, 3.2vw, 48px); font-variant-numeric: tabular-nums; letter-spacing: -1.5px; }
+  #view-dashboard .status-caption { color: #78909a; font-size: 10px; }
+  #view-dashboard .status-explain { max-width: 290px; color: #5f7c88; font-size: 10px; line-height: 1.65; }
+  #view-dashboard .badge { padding: 7px 11px; font-size: 10px; box-shadow: inset 0 0 0 1px rgb(20 84 78 / 5%); }
+  #view-dashboard .lower-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  #view-dashboard .lower-grid > .panel { padding: 18px 20px; }
+  #view-dashboard .quick-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+  #view-dashboard .quick-item {
+    min-height: 67px;
+    padding: 11px 12px;
+    border-color: #e3edef;
+    border-radius: 13px;
+    background: linear-gradient(140deg, #fff, #f8fcfd);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  #view-dashboard .quick-item:hover { border-color: #a9d8dd; background: #f1fbfa; box-shadow: 0 8px 17px rgb(18 100 117 / 9%); transform: translateY(-2px); }
+  #view-dashboard .quick-icon { width: 36px; height: 36px; border: 1px solid #d4eef0; border-radius: 11px; color: #087f91; background: linear-gradient(145deg, #e1f8f5, #eaf5ff); }
+  #view-dashboard .quick-icon svg { width: 17px; height: 17px; }
+  #view-dashboard .quick-title { color: #214e61; font-size: 11px; }
+  #view-dashboard .quick-sub { color: #78909a; font-size: 9px; line-height: 1.45; }
+  #view-dashboard > .panel { margin-top: 15px !important; padding: 19px; }
+  #view-dashboard .dashboard-volume-table { min-width: 700px; }
+  #view-dashboard .dashboard-volume-table th { padding: 12px 13px; color: #567988; background: #f0f8f8; font-size: 9px; letter-spacing: .55px; }
+  #view-dashboard .dashboard-volume-table td { padding: 11px 13px; border-top-color: #edf3f4; color: #4e6a77; font-size: 10px; }
+  #view-dashboard .dashboard-volume-table tbody tr:hover td { background: #f6fbfb; }
+  #view-dashboard .dashboard-volume-table td strong { color: #234e61; }
+  #view-dashboard .dashboard-volume-input { width: 145px; height: 35px; border-color: #d8e7e9; border-radius: 9px; color: #244f60; background: #fbfefe; font-size: 10px; transition: border-color .16s ease, box-shadow .16s ease; }
+  #view-dashboard .dashboard-volume-input:focus { outline: 0; border-color: #36a5aa; box-shadow: 0 0 0 3px rgb(45 166 171 / 13%); }
+  #view-dashboard .dashboard-volume-table .btn { min-height: 34px; border-radius: 9px; }
+  #view-dashboard .monitor-grid { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 11px; margin: 15px 0; }
+  #view-dashboard .monitor-summary {
+    min-height: 100px;
+    padding: 14px;
+    border-color: #deeaed;
+    border-radius: 13px;
+    background: linear-gradient(150deg, #fff, #f7fbfc);
+    box-shadow: 0 4px 13px rgb(24 79 95 / 4%);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  #view-dashboard .monitor-summary:hover { box-shadow: 0 9px 18px rgb(24 79 95 / 8%); transform: translateY(-2px); }
+  #view-dashboard .monitor-summary span { color: #65818d; font-size: 10px; }
+  #view-dashboard .monitor-summary strong { margin-top: 8px; color: #16566b; font-size: 20px; font-variant-numeric: tabular-nums; letter-spacing: -.4px; }
+  #view-dashboard .monitor-summary small { color: #8299a2; font-size: 9px; }
+  #view-dashboard .monitor-inline-select { min-height: 36px; border-color: #d6e6e9; border-radius: 9px; color: #355f70; font-size: 10px; }
+  #view-dashboard .monitor-chart { min-height: 230px; padding: 12px; border: 1px solid #e8f0f1; border-radius: 13px; background: linear-gradient(145deg, #fbfefe, #f7fbfc); }
+  #view-dashboard .monitor-chart text { fill: #66828d; font-size: 10px; }
+  #view-dashboard .monitor-chart .monitor-value { fill: #285d70; font-size: 11px; font-weight: 750; }
+  #view-dashboard .monitor-chart .monitor-bar { fill: url(#dashboardConsumptionGradient); filter: drop-shadow(0 3px 3px rgb(13 127 143 / 15%)); }
+  #view-dashboard .monitor-chart .monitor-gridline { stroke: #e1edef; stroke-dasharray: 3 5; }
+  #view-dashboard .monitor-note { border-color: #f0dfc2; border-radius: 11px; }
+  #view-dashboard .footer-note { margin-top: 16px; padding: 11px 14px; border: 1px solid #dcebed; border-radius: 11px; color: #63808a; background: #f4fbfb; font-size: 10px; line-height: 1.5; }
+  @keyframes dashboard-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 1050px) {
+    #view-dashboard .metric-grid { gap: 11px; }
+    #view-dashboard .two-up { grid-template-columns: minmax(0, 1.25fr) minmax(240px, .85fr); }
+  }
+  @media (max-width: 900px) {
+    #view-dashboard .two-up { grid-template-columns: minmax(0, 1fr); }
+    #view-dashboard .quick-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    #view-dashboard .two-up { grid-template-columns: minmax(0, 1fr); }
+    #view-dashboard .two-up > .panel { min-height: 0; }
+    #view-dashboard .quick-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #view-dashboard .page-head { min-height: 150px; }
+  }
+  @media (max-width: 520px) {
+    #view-dashboard .page-head { min-height: 190px; align-items: flex-start; gap: 16px; padding: 22px 19px; }
+    #view-dashboard .page-head::before { right: -75px; }
+    #view-dashboard .page-head::after { right: -175px; }
+    #view-dashboard .page-head .head-actions { width: 100%; }
+    #view-dashboard .head-actions .btn { min-height: 39px; }
+    #view-dashboard .metric-grid { gap: 9px; }
+    #view-dashboard .metric { min-height: 126px; padding: 13px; }
+    #view-dashboard .metric-head { font-size: 9px; }
+    #view-dashboard .metric-icon { width: 32px; height: 32px; border-radius: 11px; }
+    #view-dashboard .metric-value { margin-top: 10px; font-size: 22px; }
+    #view-dashboard .metric-foot { font-size: 8px; }
+    #view-dashboard .two-up > .panel, #view-dashboard > .panel, #view-dashboard .lower-grid > .panel { padding: 15px; }
+    #view-dashboard .panel-head { align-items: flex-start; flex-wrap: wrap; }
+    #view-dashboard .legend { gap: 8px; }
+    #view-dashboard .chart-box { overflow-x: auto; }
+    #view-dashboard .chart-svg { min-width: 540px; }
+    #view-dashboard .quick-list { grid-template-columns: minmax(0, 1fr); }
+    #view-dashboard .quick-item { min-height: 62px; }
+    #view-dashboard .monitor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    #view-dashboard .monitor-summary { min-height: 91px; padding: 11px; }
+    #view-dashboard .monitor-summary strong { font-size: 17px; }
+    #view-dashboard #monitorDashboardPeriod { width: 100%; }
+    #view-dashboard .monitor-chart { min-height: 190px; padding: 7px; overflow-x: auto; }
+    #view-dashboard .monitor-chart svg { min-width: 500px; }
+  }
+  @media (max-width: 380px) {
+    #view-dashboard .metric-grid, #view-dashboard .monitor-grid { grid-template-columns: minmax(0, 1fr); }
+    #view-dashboard .metric { min-height: 116px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #view-dashboard *, #view-dashboard *::before, #view-dashboard *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
 </head>
 <body>
   <div class="shell">
@@ -1823,10 +2071,14 @@
         const width = 620, left = 139, right = 54, span = width - left - right;
         const rows = categories.map((item, index) => {
           const y = 16 + index * 28, w = item.value ? Math.max(2, item.value / max * span) : 0;
-          const fill = item.type === "supply" ? "#438be3" : "#ee9860";
-          return `<text x="0" y="${y + 11}">${html(item.name)}</text><rect x="${left}" y="${y}" width="${span}" height="13" rx="4" fill="#f0f3f7"/><rect x="${left}" y="${y}" width="${w}" height="13" rx="4" fill="${fill}"/><text x="${Math.min(width - 1, left + w + 6)}" y="${y + 11}">${short(item.value)}</text>`;
+          const valueX = Math.min(width - 48, left + w + 7);
+          return `<text class="chart-label" x="0" y="${y + 11}">${html(item.name)}</text><rect class="chart-track" x="${left}" y="${y}" width="${span}" height="13" rx="6.5"/><rect class="chart-bar ${item.type}" x="${left}" y="${y}" width="${w}" height="13" rx="6.5"/><text class="chart-value" x="${valueX}" y="${y + 11}">${short(item.value)}</text>`;
         }).join("");
-        document.getElementById("supplyChart").innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} 203" role="img" aria-label="Bar chart comparing database supply and estimated demand in liters per day">${rows}<text x="${left}" y="198">L/day · rounded for display</text></svg>`;
+        const grid = [1, 2, 3].map(step => {
+          const x = left + span * step / 4;
+          return `<line class="chart-gridline" x1="${x}" y1="8" x2="${x}" y2="184"/>`;
+        }).join("");
+        document.getElementById("supplyChart").innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} 203" role="img" aria-label="Bar chart comparing database supply and estimated demand in liters per day"><defs><linearGradient id="dashboardSupplyGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#167f99"/><stop offset="1" stop-color="#42c1b2"/></linearGradient><linearGradient id="dashboardDemandGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e99145"/><stop offset="1" stop-color="#ffc16b"/></linearGradient></defs>${grid}${rows}<text x="${left}" y="198">L/day · rounded for display</text></svg>`;
       }
 
       function renderMonitorDashboard() {
@@ -1848,7 +2100,8 @@
           const height = value / max * 145;
           return `<rect class="monitor-bar" x="${x}" y="${170 - height}" width="62" height="${height}" rx="4"/><text class="monitor-value" x="${x + 31}" y="${160 - height}" text-anchor="middle">${num(value)}</text><text x="${x + 31}" y="192" text-anchor="middle">${["2023", "2024", "2025", "Jan–Aug 2026"][index]}</text>`;
         }).join("");
-        document.getElementById("monitorDashboardChart").innerHTML = `<svg viewBox="0 0 600 215" role="img" aria-label="Comparison of reported water consumption totals for 2023, 2024, 2025 and January to August 2026"><line x1="38" y1="170" x2="568" y2="170" stroke="#e6ecf3"/>${bars}</svg>`;
+        const chartGrid = [26, 62, 98, 134].map(y => `<line class="monitor-gridline" x1="38" y1="${y}" x2="568" y2="${y}"/>`).join("");
+        document.getElementById("monitorDashboardChart").innerHTML = `<svg viewBox="0 0 600 215" role="img" aria-label="Comparison of reported water consumption totals for 2023, 2024, 2025 and January to August 2026"><defs><linearGradient id="dashboardConsumptionGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39b9b1"/><stop offset="1" stop-color="#1682a1"/></linearGradient></defs>${chartGrid}<line x1="38" y1="170" x2="568" y2="170" stroke="#cfdee1"/>${bars}</svg>`;
         const rankRows = monitorData.consumption.filter(row => row[selectedPeriod] !== "" && row[selectedPeriod] !== null && row[selectedPeriod] !== undefined).slice().sort((a, b) => n(b[selectedPeriod]) - n(a[selectedPeriod]));
         document.getElementById("monitorDashboardRank").textContent = rankRows.length
           ? `${MONITOR_PERIODS.find(period => period.key === selectedPeriod).label}: highest ${rankRows[0].name} (${num(rankRows[0][selectedPeriod])} m³); lowest ${rankRows[rankRows.length - 1].name} (${num(rankRows[rankRows.length - 1][selectedPeriod])} m³).`
