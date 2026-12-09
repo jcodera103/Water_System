@@ -395,48 +395,96 @@
   </style>
 <style>.map-legend { max-height: calc(100% - 24px); overflow-y: auto; }</style>
 <style>
-  #monthlyM3Section { margin-top: 13px; padding: 0; overflow: hidden; border-color: #e2eaf1; }
-  #monthlyM3Section .monthly-m3-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border-bottom: 1px solid var(--line); background: linear-gradient(100deg, #fff, #f7fbfd); }
-  #monthlyM3Section .monthly-m3-toolbar .panel-title { font-size: 14px; }
-  #monthlyM3Section .monthly-m3-kicker { display: block; margin-bottom: 5px; color: #16829b; font-size: 8px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; }
-  #monthlyM3Section #saveMonthlyM3 { min-height: 36px; border-radius: 8px; white-space: nowrap; }
-  #monthlyM3Section #saveMonthlyM3 svg { width: 14px; height: 14px; }
-  #monthlyM3Section .monthly-m3-note { margin: 12px 18px 0; padding: 9px 11px; border: 1px solid #dcecf2; border-radius: 8px; color: #58758a; background: #f2fafc; font-size: 9px; line-height: 1.5; }
-  #monthlyM3Section .monthly-m3-summary { display: grid; grid-template-columns: minmax(185px, .7fr) minmax(0, 2fr); gap: 10px; margin: 12px 18px 14px; }
-  #monthlyM3Section .monthly-annual-card { display: flex; min-height: 73px; flex-direction: column; justify-content: center; padding: 11px 14px; border: 1px solid #cfe7ed; border-radius: 10px; background: linear-gradient(130deg, #eaf8fb, #f7fcfd); }
-  #monthlyM3Section .monthly-annual-card span { color: #57778a; font-size: 9px; font-weight: 700; }
-  #monthlyM3Section .monthly-annual-card strong { margin-top: 3px; color: #145e7d; font-size: 20px; font-variant-numeric: tabular-nums; }
-  #monthlyM3Section .monthly-annual-card small { margin-top: 2px; color: #8195a3; font-size: 8px; }
-  #monthlyM3Section .monthly-month-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-  #monthlyM3Section .monthly-month-total { display: grid; align-content: center; gap: 3px; min-width: 0; padding: 7px 8px; border: 1px solid #e8eef3; border-radius: 8px; background: #fff; }
-  #monthlyM3Section .monthly-month-total span { color: #8292a2; font-size: 8px; font-weight: 700; text-transform: uppercase; }
-  #monthlyM3Section .monthly-month-total strong { overflow: hidden; color: #354c64; font-size: 10px; font-variant-numeric: tabular-nums; text-overflow: ellipsis; }
-  #monthlyM3Section .monthly-m3-table-wrap { max-height: 620px; overflow: auto; border-top: 1px solid #edf1f5; }
+  #monthlyM3Section { margin-top: 18px; padding: 0; overflow: hidden; border-color: #d7eaf0; border-radius: 20px; background: #fff; box-shadow: 0 18px 46px rgb(20 91 120 / 10%); }
+  #monthlyM3Section .monthly-m3-toolbar { position: relative; display: flex; min-height: 182px; align-items: center; justify-content: space-between; gap: 22px; overflow: hidden; padding: 27px 30px; border-bottom: 1px solid #cce9ec; color: #fff; background: linear-gradient(116deg, #103f70 0%, #126c91 54%, #16a0a4 100%); }
+  #monthlyM3Section .monthly-m3-toolbar::before, #monthlyM3Section .monthly-m3-toolbar::after { position: absolute; content: ""; pointer-events: none; }
+  #monthlyM3Section .monthly-m3-toolbar::before { top: -158px; right: -52px; width: 390px; height: 300px; border: 1px solid rgb(222 255 255 / 19%); border-radius: 50%; box-shadow: 0 0 0 24px rgb(222 255 255 / 5%), 0 0 0 50px rgb(222 255 255 / 4%); }
+  #monthlyM3Section .monthly-m3-toolbar::after { right: 3%; bottom: -62px; width: 52%; height: 108px; border: 1px solid rgb(255 255 255 / 15%); border-radius: 50% 50% 0 0; background: linear-gradient(180deg, rgb(255 255 255 / 8%), transparent); transform: rotate(-4deg); }
+  #monthlyM3Section .monthly-m3-heading, #monthlyM3Section #saveMonthlyM3 { position: relative; z-index: 1; }
+  #monthlyM3Section .monthly-m3-title-row { display: flex; align-items: center; gap: 15px; }
+  #monthlyM3Section .monthly-m3-icon { display: grid; width: 54px; height: 54px; flex: none; place-items: center; border: 1px solid rgb(255 255 255 / 33%); border-radius: 17px; color: #e2ffff; background: rgb(255 255 255 / 14%); box-shadow: inset 0 1px rgb(255 255 255 / 20%); backdrop-filter: blur(8px); }
+  #monthlyM3Section .monthly-m3-icon svg { width: 29px; height: 29px; }
+  #monthlyM3Section .monthly-m3-toolbar .panel-title { color: #fff; font-size: clamp(22px, 2.4vw, 29px); font-weight: 780; letter-spacing: -.7px; }
+  #monthlyM3Section .monthly-m3-kicker { display: block; margin-bottom: 5px; color: #a9f0e9; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+  #monthlyM3Section .monthly-m3-toolbar .panel-sub { margin-top: 8px; color: rgb(239 255 255 / 80%); font-size: 12px; line-height: 1.5; }
+  #monthlyM3Section #saveMonthlyM3 { min-height: 43px; padding: 0 17px; border: 1px solid rgb(255 255 255 / 70%); border-radius: 12px; color: #135c79; background: linear-gradient(135deg, #fff, #e4fbf7); box-shadow: 0 7px 18px rgb(6 40 77 / 20%); font-size: 12px; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; white-space: nowrap; }
+  #monthlyM3Section #saveMonthlyM3:hover { border-color: #fff; color: #0c4569; background: #fff; box-shadow: 0 11px 22px rgb(6 40 77 / 25%); transform: translateY(-2px); }
+  #monthlyM3Section #saveMonthlyM3:focus-visible { outline: 3px solid rgb(218 255 249 / 75%); outline-offset: 3px; }
+  #monthlyM3Section #saveMonthlyM3 svg { width: 16px; height: 16px; }
+  #monthlyM3Section .monthly-m3-note { position: relative; margin: 17px 22px 0; padding: 12px 15px 12px 43px; border: 1px solid #d5edf0; border-radius: 12px; color: #557588; background: linear-gradient(100deg, #f0fbfc, #f8fcff); font-size: 11px; line-height: 1.6; }
+  #monthlyM3Section .monthly-m3-note::before { position: absolute; top: 50%; left: 15px; display: grid; width: 18px; height: 18px; place-items: center; border: 1px solid #8ccfd0; border-radius: 50%; color: #087c91; content: "i"; font-size: 11px; font-weight: 800; transform: translateY(-50%); }
+  #monthlyM3Section .monthly-m3-summary { display: grid; grid-template-columns: minmax(220px, .72fr) minmax(0, 2.2fr); gap: 12px; margin: 17px 22px 20px; }
+  #monthlyM3Section .monthly-annual-card { position: relative; display: flex; min-height: 154px; flex-direction: column; justify-content: center; overflow: hidden; padding: 19px 21px; border: 1px solid #bce3e5; border-radius: 17px; background: linear-gradient(135deg, #e4f8f8 0%, #effaff 57%, #f5f9ff 100%); box-shadow: inset 0 1px #fff, 0 7px 17px rgb(20 103 124 / 6%); }
+  #monthlyM3Section .monthly-annual-card::after { position: absolute; right: -14px; bottom: -35px; width: 118px; height: 118px; border: 1px solid rgb(25 140 161 / 11%); border-radius: 50%; box-shadow: 0 0 0 15px rgb(25 140 161 / 4%), 0 0 0 31px rgb(25 140 161 / 3%); content: ""; pointer-events: none; }
+  #monthlyM3Section .monthly-annual-head { display: flex; align-items: center; gap: 8px; color: #4a7788; font-size: 11px; font-weight: 750; }
+  #monthlyM3Section .monthly-annual-icon { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 8px; color: #07889b; background: #d5f1f0; }
+  #monthlyM3Section .monthly-annual-icon svg { width: 15px; height: 15px; }
+  #monthlyM3Section .monthly-annual-card strong { position: relative; z-index: 1; margin-top: 10px; color: #105b78; font-size: clamp(26px, 2.3vw, 34px); font-variant-numeric: tabular-nums; letter-spacing: -.8px; }
+  #monthlyM3Section .monthly-annual-card small { margin-top: 5px; color: #718e9d; font-size: 10px; }
+  #monthlyM3Section .monthly-month-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; }
+  #monthlyM3Section .monthly-month-total { position: relative; display: grid; min-width: 0; min-height: 72px; align-content: center; gap: 7px; overflow: hidden; padding: 10px 12px; border: 1px solid #e1edf1; border-radius: 13px; background: linear-gradient(145deg, #fff, #f7fbfd); box-shadow: 0 3px 10px rgb(31 77 103 / 4%); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  #monthlyM3Section .monthly-month-total::after { position: absolute; top: 12px; right: 12px; width: 9px; height: 12px; border-radius: 70% 12% 65% 55%; background: linear-gradient(145deg, #4bc7c5, #2589bb); content: ""; opacity: .63; transform: rotate(38deg); }
+  #monthlyM3Section .monthly-month-total:hover { border-color: #b5dfe3; box-shadow: 0 8px 17px rgb(29 111 135 / 10%); transform: translateY(-2px); }
+  #monthlyM3Section .monthly-month-total span { color: #708b9b; font-size: 10px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
+  #monthlyM3Section .monthly-month-total strong { overflow: hidden; color: #23465d; font-size: 14px; font-variant-numeric: tabular-nums; text-overflow: ellipsis; }
+  #monthlyM3Section .monthly-m3-table-wrap { max-height: 640px; overflow: auto; border-top: 1px solid #e5eff2; scrollbar-color: #9dcbd1 #edf6f7; scrollbar-width: thin; }
+  #monthlyM3Section .monthly-m3-table-wrap::-webkit-scrollbar { width: 9px; height: 9px; }
+  #monthlyM3Section .monthly-m3-table-wrap::-webkit-scrollbar-thumb { border: 2px solid #edf6f7; border-radius: 99px; background: #9dcbd1; }
   #monthlyM3Section .monthly-m3-table { width: max(100%, 1260px); table-layout: fixed; }
-  #monthlyM3Section .monthly-m3-table th, #monthlyM3Section .monthly-m3-table td { padding: 7px 6px; text-align: right; white-space: nowrap; }
-  #monthlyM3Section .monthly-m3-table thead th { position: sticky; z-index: 3; top: 0; color: #61798d; background: #f0f7fa; font-size: 8px; }
+  #monthlyM3Section .monthly-m3-table th, #monthlyM3Section .monthly-m3-table td { padding: 9px 7px; text-align: right; white-space: nowrap; }
+  #monthlyM3Section .monthly-m3-table thead th { position: sticky; z-index: 3; top: 0; border-bottom: 1px solid #cce2e8; color: #426c80; background: #eaf6f8; font-size: 9px; font-weight: 800; letter-spacing: .55px; }
   #monthlyM3Section .monthly-m3-table thead th:first-child { left: 0; z-index: 5; width: 285px; text-align: left; }
   #monthlyM3Section .monthly-m3-table tbody th.monthly-m3-name, #monthlyM3Section .monthly-m3-table tbody tr.monthly-subtotal th { position: sticky; z-index: 2; left: 0; width: 285px; overflow: hidden; text-align: left; text-overflow: ellipsis; }
-  #monthlyM3Section .monthly-m3-table tbody th.monthly-m3-name { color: #344c65; background: #fff; font-size: 9px; font-weight: 650; }
-  #monthlyM3Section .monthly-m3-table tbody tr:hover th.monthly-m3-name, #monthlyM3Section .monthly-m3-table tbody tr:hover td { background: #f5fbfd; }
-  #monthlyM3Section .monthly-m3-table tbody tr.monthly-category-row th { padding: 10px 12px; color: #145e7d; background: #eaf5f8; font-size: 9px; font-weight: 800; letter-spacing: .4px; text-align: left; text-transform: uppercase; }
-  #monthlyM3Section .monthly-m3-table tbody tr.monthly-subtotal th, #monthlyM3Section .monthly-m3-table tbody tr.monthly-subtotal td { border-top: 1px solid #dbe8ee; color: #245c76; background: #f5fafc; font-size: 9px; font-weight: 800; }
-  #monthlyM3Section .monthly-m3-table tbody tr.monthly-subtotal th { background: #f5fafc; }
-  #monthlyM3Section .monthly-m3-table td input { width: 68px; height: 29px; padding: 0 5px; border: 1px solid #e1e9ef; border-radius: 6px; color: #354d64; background: #fff; font-size: 9px; font-variant-numeric: tabular-nums; text-align: right; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; }
-  #monthlyM3Section .monthly-m3-table td input:hover { border-color: #b6d6e1; background: #fbfeff; }
-  #monthlyM3Section .monthly-m3-table td input:focus { border-color: #3296ad; outline: 0; box-shadow: 0 0 0 3px rgb(39 170 189 / 13%); }
-  #monthlyM3Section .monthly-m3-table tfoot th, #monthlyM3Section .monthly-m3-table tfoot td { position: sticky; z-index: 2; bottom: 0; border-top: 2px solid #bfd9e2; color: #174e6b; background: #eaf5f8; font-size: 9px; font-weight: 800; }
+  #monthlyM3Section .monthly-m3-table tbody th.monthly-m3-name { color: #354e63; background: #fff; font-size: 11px; font-weight: 650; }
+  #monthlyM3Section .monthly-m3-table tbody tr:not(.monthly-category-row):not(.monthly-subtotal) td { border-top: 1px solid #f0f5f7; background: #fff; }
+  #monthlyM3Section .monthly-m3-table tbody tr:hover th.monthly-m3-name, #monthlyM3Section .monthly-m3-table tbody tr:hover td { background: #f1fbfc; }
+  #monthlyM3Section .monthly-m3-table tbody tr.monthly-category-row th { padding: 11px 15px; color: #16677d; background: linear-gradient(90deg, #eaf7f9, #f7fcfd); font-size: 11px; font-weight: 850; letter-spacing: .8px; text-align: left; text-transform: uppercase; }
+  #monthlyM3Section .monthly-category-icon { display: inline-grid; width: 29px; height: 29px; margin-right: 10px; place-items: center; border: 1px solid #cae7eb; border-radius: 9px; color: #087b95; background: #fff; vertical-align: middle; }
+  #monthlyM3Section .monthly-category-icon svg { width: 16px; height: 16px; }
+  #monthlyM3Section .monthly-category-schools th { color: #21678e !important; background: linear-gradient(90deg, #eaf5ff, #f7fbff) !important; }
+  #monthlyM3Section .monthly-category-schools .monthly-category-icon { border-color: #cfe1f2; color: #367fb1; background: #f3f8ff; }
+  #monthlyM3Section .monthly-category-barangayHalls th { color: #167c79 !important; background: linear-gradient(90deg, #e9f8f5, #f7fcfb) !important; }
+  #monthlyM3Section .monthly-category-barangayHalls .monthly-category-icon { border-color: #c9e8e2; color: #258f87; background: #f0fbf8; }
+  #monthlyM3Section .monthly-category-commercial th { color: #257297 !important; background: linear-gradient(90deg, #e9f7fb, #f7fcfd) !important; }
+  #monthlyM3Section .monthly-category-commercial .monthly-category-icon { border-color: #cbe7ee; color: #2586a4; background: #f0fafd; }
+  #monthlyM3Section .monthly-m3-table tbody tr.monthly-subtotal th, #monthlyM3Section .monthly-m3-table tbody tr.monthly-subtotal td { border-top: 1px solid #d4e9ed; border-bottom: 1px solid #e5f0f2; color: #28647b; background: #f2f9fa; font-size: 10px; font-weight: 800; }
+  #monthlyM3Section .monthly-m3-table tbody tr.monthly-subtotal th { background: #f2f9fa; }
+  #monthlyM3Section .monthly-m3-table td input { width: 70px; height: 34px; padding: 0 7px; border: 1px solid #dbe8ed; border-radius: 9px; color: #315268; background: #fbfdfe; font-size: 11px; font-variant-numeric: tabular-nums; text-align: right; transition: border-color .16s ease, box-shadow .16s ease, background .16s ease; }
+  #monthlyM3Section .monthly-m3-table td input:hover { border-color: #9bcfd5; background: #f4fcfd; }
+  #monthlyM3Section .monthly-m3-table td input:focus { border-color: #28a0a8; outline: 0; background: #fff; box-shadow: 0 0 0 3px rgb(39 170 189 / 17%); }
+  #monthlyM3Section .monthly-m3-table tfoot th, #monthlyM3Section .monthly-m3-table tfoot td { position: sticky; z-index: 2; bottom: 0; border-top: 2px solid #267e97; color: #fff; background: linear-gradient(90deg, #125b7b, #16849a); font-size: 10px; font-weight: 850; }
   #monthlyM3Section .monthly-m3-table tfoot th { left: 0; z-index: 4; text-align: left; }
+  #monthlyM3Section .monthly-m3-table tfoot td { border-left: 1px solid rgb(255 255 255 / 12%); }
   @media (max-width: 900px) {
     #monthlyM3Section .monthly-m3-summary { grid-template-columns: 1fr; }
     #monthlyM3Section .monthly-month-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
+  @media (max-width: 760px) {
+    #monthlyM3Section .monthly-m3-toolbar { min-height: 165px; padding: 23px; }
+    #monthlyM3Section .monthly-m3-table thead th:first-child, #monthlyM3Section .monthly-m3-table tbody th.monthly-m3-name, #monthlyM3Section .monthly-m3-table tbody tr.monthly-subtotal th { width: 245px; }
+  }
   @media (max-width: 520px) {
-    #monthlyM3Section .monthly-m3-toolbar { align-items: flex-start; flex-direction: column; }
+    #monthlyM3Section { border-radius: 15px; }
+    #monthlyM3Section .monthly-m3-toolbar { align-items: flex-start; flex-direction: column; gap: 18px; padding: 22px 18px; }
+    #monthlyM3Section .monthly-m3-title-row { gap: 11px; }
+    #monthlyM3Section .monthly-m3-icon { width: 45px; height: 45px; border-radius: 14px; }
+    #monthlyM3Section .monthly-m3-icon svg { width: 24px; height: 24px; }
+    #monthlyM3Section .monthly-m3-toolbar .panel-title { font-size: 22px; }
+    #monthlyM3Section .monthly-m3-toolbar .panel-sub { font-size: 11px; }
     #monthlyM3Section #saveMonthlyM3 { width: 100%; }
-    #monthlyM3Section .monthly-m3-note { margin-right: 12px; margin-left: 12px; }
-    #monthlyM3Section .monthly-m3-summary { margin-right: 12px; margin-left: 12px; }
+    #monthlyM3Section .monthly-m3-note { margin-right: 12px; margin-left: 12px; padding: 11px 12px 11px 38px; font-size: 10px; }
+    #monthlyM3Section .monthly-m3-note::before { left: 12px; }
+    #monthlyM3Section .monthly-m3-summary { gap: 10px; margin-right: 12px; margin-left: 12px; }
+    #monthlyM3Section .monthly-annual-card { min-height: 130px; padding: 16px; }
     #monthlyM3Section .monthly-month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #monthlyM3Section .monthly-month-total { min-height: 68px; padding: 9px; }
+    #monthlyM3Section .monthly-month-total strong { font-size: 12px; }
+    #monthlyM3Section .monthly-m3-table thead th:first-child, #monthlyM3Section .monthly-m3-table tbody th.monthly-m3-name, #monthlyM3Section .monthly-m3-table tbody tr.monthly-subtotal th { width: 205px; }
+    #monthlyM3Section .monthly-m3-table tbody th.monthly-m3-name { font-size: 10px; }
+    #monthlyM3Section .monthly-m3-table td input { width: 66px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #monthlyM3Section *, #monthlyM3Section *::before, #monthlyM3Section *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
   }
 </style>
 <style>
@@ -731,7 +779,13 @@
           </tbody></table></div></section>
           <section class="panel monthly-m3-section" id="monthlyM3Section">
             <div class="monthly-m3-toolbar">
-              <div><span class="monthly-m3-kicker">Monthly consumption · m³</span><h2 class="panel-title">Monthly cubic meter rates</h2><p class="panel-sub">Reference values are shown where provided; blank cells mean data is unavailable.</p></div>
+              <div class="monthly-m3-heading">
+                <div class="monthly-m3-title-row">
+                  <span class="monthly-m3-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C9.4 6.7 6.5 9.9 6.5 14a5.5 5.5 0 0 0 11 0C17.5 9.9 14.6 6.7 12 3Z"/><path d="M9.5 14.5a2.8 2.8 0 0 0 2.8 2.8"/></svg></span>
+                  <div><span class="monthly-m3-kicker">Monthly consumption · m³</span><h2 class="panel-title">Monthly cubic meter rates</h2></div>
+                </div>
+                <p class="panel-sub">Reference values are shown where provided; blank cells mean data is unavailable.</p>
+              </div>
               <button class="btn btn-primary" id="saveMonthlyM3" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5 9.2 17 19 7"/></svg>Save monthly values</button>
             </div>
             <p class="monthly-m3-note">Values are transcribed from the supplied image (January–November; year not specified). December is left blank, and unavailable cells are excluded from totals. Changes are saved in this browser and do not update the backend database.</p>
@@ -1765,13 +1819,13 @@
           if (cell) cell.textContent = formatMonthlyM3(value);
         });
         document.getElementById("monthlyM3Summary").innerHTML =
-          `<div class="monthly-annual-card"><span>Annual recorded consumption</span><strong>${formatMonthlyM3(totals.annual)} m³</strong><small>Entered months only; blanks excluded</small></div><div class="monthly-month-grid">${MONTHLY_M3_MONTHS.map((month, index) =>
+          `<div class="monthly-annual-card"><div class="monthly-annual-head"><span class="monthly-annual-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C9.4 6.7 6.5 9.9 6.5 14a5.5 5.5 0 0 0 11 0C17.5 9.9 14.6 6.7 12 3Z"/></svg></span><span>Annual recorded consumption</span></div><strong>${formatMonthlyM3(totals.annual)} m³</strong><small>Entered months only; blanks excluded</small></div><div class="monthly-month-grid">${MONTHLY_M3_MONTHS.map((month, index) =>
             `<div class="monthly-month-total"><span>${html(month.slice(0, 3))}</span><strong>${formatMonthlyM3(totals.grand[index])} m³</strong></div>`).join("")}</div>`;
       }
 
       function renderMonthlyM3() {
         document.getElementById("monthlyM3Rows").innerHTML = monthlyM3Data.map(category =>
-          `<tr class="monthly-category-row"><th colspan="${MONTHLY_M3_MONTHS.length + 1}" scope="rowgroup">${html(category.name)}</th></tr>${category.records.map(record =>
+          `<tr class="monthly-category-row monthly-category-${html(category.id)}"><th colspan="${MONTHLY_M3_MONTHS.length + 1}" scope="rowgroup"><span class="monthly-category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7l8-4 8 4v13M2 20h20M8 9v2m4-2v2m4-2v2M8 14v2m4-2v2m4-2v2"/></svg></span>${html(category.name)}</th></tr>${category.records.map(record =>
             `<tr><th class="monthly-m3-name" scope="row" title="${html(record.name)}">${html(record.name)}</th>${record.values.map((value, index) =>
               `<td><input type="number" step="any" inputmode="decimal" value="${value === null || value === undefined ? "" : html(value)}" aria-label="${html(MONTHLY_M3_MONTHS[index])} m³ for ${html(record.name)}" data-monthly-value data-category="${html(category.id)}" data-record="${html(record.id)}" data-month-index="${index}"></td>`).join("")}</tr>`).join("")}<tr class="monthly-subtotal"><th scope="row">${html(category.name)} total</th>${MONTHLY_M3_MONTHS.map((month, index) =>
             `<td data-monthly-category-total="${html(category.id)}" data-month-index="${index}">—</td>`).join("")}</tr>`).join("");
