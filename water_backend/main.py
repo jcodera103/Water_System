@@ -1,11 +1,23 @@
+import csv
 import json
 import math
+from io import BytesIO, StringIO
 from pathlib import Path
 from typing import List, Optional
+from urllib.parse import parse_qs
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
+from docx import Document
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Font, PatternFill
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.units import mm
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from db import connect, init_db
 from sim_core import create_scenario_household
@@ -669,3 +681,214 @@ def home():
     if INDEX.exists():
         return FileResponse(INDEX)
     return {"message": "API running. Put index.html next to main.py, or open /docs."}
+
+
+REPORT_EXPORTS = {
+    "docx": (
+        "ginatilan-water-report.docx",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ),
+    "xlsx": (
+        "ginatilan-water-report.xlsx",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ),
+    "pdf": ("ginatilan-water-report.pdf", "application/pdf"),
+    "csv": ("ginatilan-water-report.csv", "text/csv; charset=utf-8"),
+}
+
+
+async def read_report_snapshot(request: Request):
+    content_type = request.headers.get("content-type", "").split(";", 1)[0].lower()
+    body = await request.body()
+    try:
+        if content_type == "application/x-www-form-urlencoded":
+            fields = parse_qs(body.decode("utf-8"), max_num_fields=5)
+            serialized_report = fields.get("report", [None])[0]
+            if serialized_report is None:
+                raise HTTPException(400, "The report form field is required.")
+            report = json.loads(serialized_report)
+        elif content_type == "application/json":
+            report = json.loads(body)
+        else:
+            raise HTTPException(415, "Send the report as JSON or a report form field.")
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise HTTPException(400, "The report payload is not valid JSON.") from error
+
+    if (
+        not isinstance(report, dict)
+        or not isinstance(report.get("title"), str)
+        or not isinstance(report.get("generated"), str)
+        or not isinstance(report.get("sections"), list)
+        or not report["sections"]
+    ):
+        raise HTTPException(422, "The report must include a sections list.")
+    for section in report["sections"]:
+        if (
+            not isinstance(section, dict)
+            or not isinstance(section.get("title"), str)
+            or not isinstance(section.get("headers"), list)
+            or not all(isinstance(header, str) for header in section["headers"])
+            or not isinstance(section.get("rows"), list)
+        ):
+            raise HTTPException(422, "Each report section needs a title, headers, and rows.")
+        if any(
+            not isinstance(row, list)
+            or len(row) != len(section["headers"])
+            or any(value is not None and not isinstance(value, (str, int, float, bool)) for value in row)
+            for row in section["rows"]
+        ):
+            raise HTTPException(422, "Report rows must match their section headings.")
+    return report
+
+
+def build_report_csv(report):
+    output = StringIO(newline="")
+    writer = csv.writer(output, lineterminator="\r\n")
+    writer.writerow([report.get("title", "Ginatilan Water System Report")])
+    writer.writerow(["Generated", report.get("generated", "")])
+    writer.writerow([])
+    for section in report["sections"]:
+        writer.writerow([section["title"]])
+        writer.writerow(section["headers"])
+        writer.writerows(section["rows"])
+        writer.writerow([])
+    return ("\ufeff" + output.getvalue()).encode("utf-8")
+
+
+def build_report_xlsx(report):
+    workbook = Workbook()
+    workbook.remove(workbook.active)
+    header_fill = PatternFill("solid", fgColor="173B70")
+    header_font = Font(color="FFFFFF", bold=True)
+    for index, section in enumerate(report["sections"], start=1):
+        sheet_name = section["title"][:31] or f"Report {index}"
+        sheet = workbook.create_sheet(sheet_name)
+        sheet.append([report.get("title", "Ginatilan Water System Report")])
+        sheet.append(["Generated", report.get("generated", "")])
+        sheet.append([])
+        sheet.append(section["headers"])
+        for row in section["rows"]:
+            sheet.append(row)
+        for cell in sheet[4]:
+            cell.fill = header_fill
+            cell.font = header_font
+            cell.alignment = Alignment(wrap_text=True, vertical="top")
+        for column_cells in sheet.columns:
+            width = max(
+                (len(str(cell.value or "")) for cell in column_cells),
+                default=10,
+            )
+            sheet.column_dimensions[column_cells[0].column_letter].width = min(width + 2, 45)
+        sheet.freeze_panes = "A5"
+    output = BytesIO()
+    workbook.save(output)
+    return output.getvalue()
+
+
+def build_report_docx(report):
+    document = Document()
+    document.add_heading(report.get("title", "Ginatilan Water System Report"), 0)
+    document.add_paragraph(f"Generated: {report.get('generated', '')}")
+    for section in report["sections"]:
+        document.add_heading(section["title"], level=1)
+        headers = section["headers"]
+        if not headers:
+            continue
+        table = document.add_table(rows=1, cols=len(headers))
+        table.style = "Table Grid"
+        for cell, value in zip(table.rows[0].cells, headers):
+            cell.text = str(value)
+        for row in section["rows"]:
+            cells = table.add_row().cells
+            for index, cell in enumerate(cells):
+                cell.text = "" if index >= len(row) or row[index] is None else str(row[index])
+    output = BytesIO()
+    document.save(output)
+    return output.getvalue()
+
+
+def build_report_pdf(report):
+    output = BytesIO()
+    styles = getSampleStyleSheet()
+    styles.add(ParagraphStyle(
+        name="ReportCell",
+        parent=styles["BodyText"],
+        fontName="Helvetica",
+        fontSize=7,
+        leading=9,
+        spaceAfter=0,
+    ))
+    document = SimpleDocTemplate(
+        output,
+        pagesize=landscape(A4),
+        rightMargin=15 * mm,
+        leftMargin=15 * mm,
+        topMargin=15 * mm,
+        bottomMargin=15 * mm,
+    )
+    story = [
+        Paragraph(report.get("title", "Ginatilan Water System Report"), styles["Title"]),
+        Paragraph(f"Generated: {report.get('generated', '')}", styles["BodyText"]),
+        Spacer(1, 8 * mm),
+    ]
+    page_width = landscape(A4)[0] - 30 * mm
+    for section in report["sections"]:
+        story.append(Paragraph(section["title"], styles["Heading2"]))
+        headers = section["headers"]
+        if not headers:
+            continue
+        rows = [headers, *section["rows"]]
+        cell_rows = [
+            [
+                Paragraph(
+                    str(value if value is not None else "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br/>"),
+                    styles["ReportCell"],
+                )
+                for value in row
+            ]
+            for row in rows
+        ]
+        table = Table(
+            cell_rows,
+            colWidths=[page_width / len(headers)] * len(headers),
+            repeatRows=1,
+            hAlign="LEFT",
+        )
+        table.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#173B70")),
+            ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+            ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+            ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#AAB7C7")),
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 4),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+            ("TOPPADDING", (0, 0), (-1, -1), 3),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ]))
+        story.extend([table, Spacer(1, 5 * mm)])
+    document.build(story)
+    return output.getvalue()
+
+
+@app.post("/api/reports/export/{file_format}")
+async def export_report(file_format: str, request: Request):
+    if file_format not in REPORT_EXPORTS:
+        raise HTTPException(404, "Unsupported report format.")
+    report = await read_report_snapshot(request)
+    builders = {
+        "docx": build_report_docx,
+        "xlsx": build_report_xlsx,
+        "pdf": build_report_pdf,
+        "csv": build_report_csv,
+    }
+    content = await run_in_threadpool(builders[file_format], report)
+    filename, media_type = REPORT_EXPORTS[file_format]
+    return Response(
+        content=content,
+        media_type=media_type,
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
