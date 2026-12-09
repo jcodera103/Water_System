@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS households (
     barangay_id INTEGER NOT NULL REFERENCES barangays(id),
     members INTEGER, meter_no TEXT, status TEXT, lat REAL, lon REAL,
     simulated INTEGER NOT NULL DEFAULT 0,  -- 1 = generated position, not surveyed
-    position_source TEXT NOT NULL DEFAULT 'random'  -- random | osm_building | osm_road
+    position_source TEXT NOT NULL DEFAULT 'random',  -- random | osm_building | osm_road
+    is_scenario INTEGER NOT NULL DEFAULT 0 CHECK (is_scenario IN (0, 1))
 );
 CREATE TABLE IF NOT EXISTS facilities (
     id INTEGER PRIMARY KEY,
@@ -45,11 +46,15 @@ CREATE TABLE IF NOT EXISTS pipes (
     id INTEGER PRIMARY KEY, name TEXT, source_id INTEGER REFERENCES water_sources(id),
     barangay_id INTEGER REFERENCES barangays(id),
     diameter_mm REAL, material TEXT, status TEXT,
-    coordinates TEXT NOT NULL                     -- JSON [[lon,lat],[lon,lat],...]
+    coordinates TEXT NOT NULL,                    -- JSON [[lon,lat],[lon,lat],...]
+    is_scenario INTEGER NOT NULL DEFAULT 0 CHECK (is_scenario IN (0, 1))
 );
 CREATE TABLE IF NOT EXISTS shortages (
     id INTEGER PRIMARY KEY, barangay_id INTEGER NOT NULL REFERENCES barangays(id),
     year INTEGER NOT NULL, period TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sim_settings (
+    name TEXT PRIMARY KEY, value REAL NOT NULL
 );
 """
 
@@ -67,6 +72,22 @@ def init_db():
             con.execute("ALTER TABLE households ADD COLUMN simulated INTEGER NOT NULL DEFAULT 0")
         if "position_source" not in cols:
             con.execute("ALTER TABLE households ADD COLUMN position_source TEXT NOT NULL DEFAULT 'random'")
+        if "is_scenario" not in cols:
+            con.execute("ALTER TABLE households ADD COLUMN is_scenario INTEGER NOT NULL DEFAULT 0 CHECK (is_scenario IN (0, 1))")
+        pipe_cols = [r["name"] for r in con.execute("PRAGMA table_info(pipes)")]
+        if "is_scenario" not in pipe_cols:
+            con.execute("ALTER TABLE pipes ADD COLUMN is_scenario INTEGER NOT NULL DEFAULT 0 CHECK (is_scenario IN (0, 1))")
+        for table in ("households", "water_sources", "facilities"):
+            table_cols = [r["name"] for r in con.execute(f"PRAGMA table_info({table})")]
+            if "elevation_m" not in table_cols:
+                con.execute(f"ALTER TABLE {table} ADD COLUMN elevation_m REAL")
+            if "elevation_source" not in table_cols:
+                con.execute(f"ALTER TABLE {table} ADD COLUMN elevation_source TEXT")
         facility_cols = [r["name"] for r in con.execute("PRAGMA table_info(facilities)")]
         if "daily_demand_lpd" not in facility_cols:
             con.execute("ALTER TABLE facilities ADD COLUMN daily_demand_lpd REAL")
+        con.executemany(
+            "INSERT OR IGNORE INTO sim_settings (name, value) VALUES (?, ?)",
+            (("min_psi", 7), ("low_psi", 15), ("max_psi", 100),
+             ("peak_factor", 3), ("minor_loss_m", 1))
+        )

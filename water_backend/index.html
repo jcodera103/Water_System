@@ -155,7 +155,7 @@
     .icon-btn.delete:hover { color: var(--red); border-color: #efc7c7; }
     .icon-btn svg { width: 13px; height: 13px; }
     .empty { padding: 26px; color: #8794a7; text-align: center; }
-    .map-layout { display: grid; grid-template-columns: 178px minmax(0, 1fr) 230px; gap: 10px; }
+    .map-layout { display: grid; grid-template-columns: 178px minmax(0, 1fr) minmax(280px, 320px); gap: 10px; }
     .map-box { position: relative; min-height: 560px; overflow: hidden; border: 1px solid #cfdfec; border-radius: 10px; background: #dce8e7; }
     .map-art { position: absolute; inset: 0; width: 100%; height: 100%; }
     .map-canvas { position: absolute; inset: 0; }
@@ -188,6 +188,58 @@
     .map-dot.house { border-radius: 2px; background: #344f70; }
     .map-info { display: grid; align-content: start; gap: 11px; }
     .map-info .panel { padding: 14px; }
+    .simulation-panel { min-width: 0; }
+    .simulation-panel > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #263852; font-size: 12px; font-weight: 750; cursor: pointer; list-style: none; }
+    .simulation-panel > summary::-webkit-details-marker { display: none; }
+    .simulation-panel > summary::after { content: "＋"; color: #74839a; font-size: 14px; }
+    .simulation-panel[open] > summary::after { content: "−"; }
+    .simulation-panel-body { display: grid; gap: 10px; margin-top: 12px; }
+    .simulation-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .simulation-tab { min-height: 30px; border: 1px solid #dfe7f0; border-radius: 6px; color: #52647a; background: #fff; font-size: 9px; font-weight: 750; }
+    .simulation-tab.active { border-color: #9abbe7; color: #205da8; background: #eef5ff; }
+    .simulation-tab-content[hidden] { display: none; }
+    .pressure-settings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .pressure-settings label { display: grid; gap: 4px; color: #52647a; font-size: 8px; }
+    .pressure-settings input, .pressure-placement input, .pressure-auto input, .pressure-auto select { width: 100%; min-width: 0; height: 29px; padding: 0 6px; border: 1px solid #dce5ef; border-radius: 6px; color: #263953; background: #fff; font-size: 9px; }
+    .pressure-placement, .pressure-auto { display: grid; gap: 7px; }
+    .pressure-button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .pressure-button-row .btn { padding: 6px 5px; font-size: 8px; }
+    .pressure-control-list { display: grid; gap: 5px; max-height: 170px; overflow: auto; }
+    .pressure-control-row { padding: 6px 7px; border: 1px solid #edf1f5; border-radius: 6px; }
+    .pressure-control-row .simulation-slider { gap: 2px; }
+    .pressure-table { width: 100%; border-collapse: collapse; font-size: 8px; }
+    .pressure-table th, .pressure-table td { padding: 5px 3px; border-bottom: 1px solid #edf1f5; text-align: left; }
+    .pressure-table th { color: #8290a4; font-weight: 700; }
+    .pressure-status { font-weight: 750; text-transform: capitalize; }
+    .pressure-status.no-service { color: #d94f54; }
+    .pressure-status.low { color: #e58b32; }
+    .pressure-status.ok { color: #15966c; }
+    .pressure-status.excess { color: #7b52b9; }
+    .pressure-status.no-elevation, .pressure-status.disconnected { color: #8794a7; }
+    .pressure-table-wrap { max-height: 205px; overflow: auto; }
+    .simulation-note { margin: 0; color: #8794a7; font-size: 9px; line-height: 1.45; }
+    .simulation-conditions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .simulation-condition { min-height: 28px; padding: 4px; border: 1px solid #dfe7f0; border-radius: 6px; color: #52647a; background: #fff; font-size: 8px; font-weight: 700; }
+    .simulation-condition.active { border-color: #9abbe7; color: #205da8; background: #eef5ff; }
+    .simulation-slider { display: grid; gap: 4px; color: #52647a; font-size: 9px; }
+    .simulation-slider label { display: flex; justify-content: space-between; gap: 8px; }
+    .simulation-slider input { width: 100%; margin: 3px 0 0; accent-color: var(--blue); }
+    .simulation-totals { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
+    .simulation-total { padding: 8px; border: 1px solid #e8edf3; border-radius: 7px; background: #fbfcfe; }
+    .simulation-total span { display: block; color: #8290a4; font-size: 8px; }
+    .simulation-total strong { display: block; margin-top: 4px; color: #263852; font-size: 10px; }
+    .simulation-status { font-weight: 750; text-transform: capitalize; }
+    .simulation-status.sufficient { color: var(--green); }
+    .simulation-status.low { color: var(--orange); }
+    .simulation-status.shortage { color: var(--red); }
+    .simulation-groups { display: grid; gap: 8px; max-height: 360px; overflow: auto; }
+    .simulation-group { padding-top: 8px; border-top: 1px solid #edf1f5; }
+    .simulation-group-head { display: flex; justify-content: space-between; gap: 8px; color: #31445e; font-size: 9px; font-weight: 750; }
+    .simulation-group-meta { margin-top: 4px; color: #68788e; font-size: 8px; line-height: 1.5; }
+    .simulation-warning { margin-top: 4px; color: var(--red); font-size: 8px; font-weight: 700; }
+    .simulation-sources { display: grid; gap: 3px; margin-top: 5px; }
+    .simulation-source { display: flex; justify-content: space-between; gap: 8px; color: #8794a7; font-size: 8px; }
+    .simulation-source strong { color: #52647a; font-weight: 650; }
     .info-value { margin-top: 6px; color: #263953; font-size: 13px; font-weight: 750; }
     .info-label { color: #8592a4; font-size: 9px; }
     .map-disclaimer { margin: 0; color: #8291a3; font-size: 9px; line-height: 1.5; }
@@ -294,7 +346,7 @@
     .maplibregl-canvas { cursor: grab; }
     .maplibregl-canvas:active { cursor: grabbing; }
     @media (max-width: 1050px) and (min-width: 761px) {
-      .map-layout { grid-template-columns: minmax(0, 1fr) 220px; }
+      .map-layout { grid-template-columns: minmax(0, 1fr) minmax(280px, 320px); }
       .barangay-panel { grid-column: 1 / -1; min-height: auto; }
       .barangay-list { grid-template-columns: repeat(4, minmax(0, 1fr)); max-height: 135px; }
     }
@@ -417,9 +469,70 @@
                 <div class="map-controls"><button aria-label="Zoom in" id="zoomIn">＋</button><button aria-label="Zoom out" id="zoomOut">−</button><button aria-label="Reset north orientation" id="compassMap"><svg class="compass-arrow" id="compassNeedle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 17 21 12 17 7 21 12 2Z"/></svg></button><button aria-label="Reset camera" id="resetMap">⌂</button><button aria-label="Toggle fullscreen" id="fullscreenMap">⛶</button><button aria-label="Switch between 2D and 3D" id="toggle3d">2D</button></div>
               </div>
               <div class="map-status" id="mapStatus" role="status">Loading map…</div>
-              <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="boundaries"> Barangay boundaries &amp; locations</label><label><input type="checkbox" checked data-layer="destinations"> Destinations &amp; Street View</label><label><input type="checkbox" checked data-layer="sources"> Geolocated water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="routes"> Mapped water pipes <i class="map-dot" style="background:#009cff"></i></label><label><input type="checkbox" checked id="toggleDbSteelMains"> Steel mains <i style="display:inline-block;width:16px;height:4px;background:#b7c0cb;border:1px solid #3d4651"></i></label><label><input type="checkbox" checked id="toggleDbServiceHoses"> Service hoses <i style="display:inline-block;width:16px;height:3px;background:#2f9bff"></i></label><label><input type="checkbox" checked id="toggleDbFacilityLines"> Facility lines <i style="display:inline-block;width:16px;height:4px;background:linear-gradient(90deg,#d9822b 0 33%,#7a5cc8 33% 66%,#1fa37a 66% 100%);border:1px solid #fff"></i></label><label><input type="checkbox" checked id="toggleDbBarangays"> Barangays (shortage = red outline)</label><label><input type="checkbox" checked id="toggleDbHouseholds"> Households (simulated) <i class="map-dot" style="background:#e6194b"></i></label><label><input type="checkbox" checked id="toggleDbSources"> Water sources (simulated) <img src="/static/spring-icon.png" alt="" aria-hidden="true" style="width:32px;height:18px;object-fit:contain;vertical-align:middle"></label><label><input type="checkbox" checked id="toggleFacilitySchool"> Schools <i class="map-dot" style="background:#a96f49"></i></label><label><input type="checkbox" checked id="toggleFacilityHall"> Barangay halls <i class="map-dot" style="background:#527e55"></i></label><label><input type="checkbox" checked id="toggleFacilityCommercial"> Commercial <i class="map-dot" style="background:#c9906b"></i></label></div>
+              <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="boundaries"> Barangay boundaries &amp; locations</label><label><input type="checkbox" checked data-layer="destinations"> Destinations &amp; Street View</label><label><input type="checkbox" checked data-layer="sources"> Geolocated water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="routes"> Mapped water pipes <i class="map-dot" style="background:#009cff"></i></label><label><input type="checkbox" checked id="toggleDbSteelMains"> Steel mains <i style="display:inline-block;width:16px;height:4px;background:#b7c0cb;border:1px solid #3d4651"></i></label><label><input type="checkbox" checked id="toggleDbServiceHoses"> Service hoses <i style="display:inline-block;width:16px;height:3px;background:#2f9bff"></i></label><label><input type="checkbox" checked id="toggleDbFacilityLines"> Facility lines <i style="display:inline-block;width:16px;height:4px;background:linear-gradient(90deg,#d9822b 0 33%,#7a5cc8 33% 66%,#1fa37a 66% 100%);border:1px solid #fff"></i></label><label><input type="checkbox" checked id="toggleDbBarangays"> Barangays (shortage = red outline)</label><label><input type="checkbox" checked id="toggleDbHouseholds"> Households (simulated) <i class="map-dot" style="background:#e6194b"></i></label><label>Added household (draggable) <i class="map-dot" style="background:transparent;border:2px solid #ffc72c"></i></label><label><input type="checkbox" checked id="toggleDbSources"> Water sources (simulated) <img src="/static/spring-icon.png" alt="" aria-hidden="true" style="width:32px;height:18px;object-fit:contain;vertical-align:middle"></label><label><input type="checkbox" checked id="toggleFacilitySchool"> Schools <i class="map-dot" style="background:#a96f49"></i></label><label><input type="checkbox" checked id="toggleFacilityHall"> Barangay halls <i class="map-dot" style="background:#527e55"></i></label><label><input type="checkbox" checked id="toggleFacilityCommercial"> Commercial <i class="map-dot" style="background:#c9906b"></i></label></div>
             </section>
             <aside class="map-info">
+              <details class="panel simulation-panel" id="simulationPanel" open>
+                <summary>Simulation lab</summary>
+                <div class="simulation-panel-body">
+                  <div class="simulation-tabs" role="tablist" aria-label="Simulation views">
+                    <button class="simulation-tab active" type="button" id="simulationTabButton" role="tab" aria-selected="true">Supply</button>
+                    <button class="simulation-tab" type="button" id="pressureTabButton" role="tab" aria-selected="false">Pressure</button>
+                  </div>
+                  <div class="simulation-tab-content" id="simulationTabContent" role="tabpanel">
+                  <p class="simulation-note">Spring capacities are assumed unless measured.</p>
+                  <p class="simulation-note">Unmeasured springs use 10,000 L/day; pipe capacity is estimated from diameter.</p>
+                  <div class="simulation-conditions" id="simulationConditions" aria-label="Water condition">
+                    <button class="simulation-condition" type="button" data-condition="wet">Wet</button>
+                    <button class="simulation-condition active" type="button" data-condition="normal">Normal</button>
+                    <button class="simulation-condition" type="button" data-condition="dry">Dry</button>
+                    <button class="simulation-condition" type="button" data-condition="drought">Drought</button>
+                    <button class="simulation-condition" type="button" data-condition="severe_drought">Severe drought</button>
+                  </div>
+                  <div class="simulation-slider"><label for="simulationYield">Custom spring yield <strong id="simulationYieldValue">100%</strong></label><input id="simulationYield" type="range" min="0" max="150" value="100" step="1"></div>
+                  <div class="simulation-slider"><label for="simulationGrowth">Population growth <strong id="simulationGrowthValue">0%</strong></label><input id="simulationGrowth" type="range" min="0" max="100" value="0" step="1"></div>
+                  <div class="head-actions"><button class="btn btn-primary" type="button" id="addScenarioHousehold">Add household + pipe</button><button class="btn btn-danger" type="button" id="resetScenario">Reset scenario</button></div>
+                  <div id="simulationTotals" class="simulation-totals" aria-live="polite"></div>
+                  <div id="simulationResults" class="simulation-groups"><p class="simulation-note">Loading simulation results…</p></div>
+                  </div>
+                  <div class="simulation-tab-content" id="pressureTabContent" role="tabpanel" hidden>
+                    <p class="simulation-note">Pressure limits are assumed, not a regulation. Spring capacities are assumed unless measured.</p>
+                    <div class="pressure-settings" aria-label="Pressure assumptions">
+                      <label>Minimum psi<input id="pressureMinPsi" type="number" min="0" max="300" step="0.5"></label>
+                      <label>Low psi<input id="pressureLowPsi" type="number" min="0" max="300" step="0.5"></label>
+                      <label>Maximum psi<input id="pressureMaxPsi" type="number" min="0" max="300" step="0.5"></label>
+                      <label>Peak factor<input id="pressurePeakFactor" type="number" min="0.1" max="20" step="0.1"></label>
+                      <label>Minor loss (m)<input id="pressureMinorLoss" type="number" min="0" max="100" step="0.1"></label>
+                    </div>
+                    <div class="pressure-placement">
+                      <label class="simulation-note" for="pressurePlacementElevation">Scenario elevation override (m, optional; leave blank to look up)</label>
+                      <input id="pressurePlacementElevation" type="number" min="-500" max="10000" step="0.1" placeholder="Elevation m">
+                      <div class="pressure-button-row">
+                        <button class="btn btn-primary" type="button" id="addHillHousehold">Add household on hill</button>
+                        <button class="btn btn-primary" type="button" id="addLowlandHousehold">Add household in lowland</button>
+                      </div>
+                    </div>
+                    <div class="pressure-auto">
+                      <div class="pressure-settings" style="grid-template-columns: 1fr 2fr">
+                        <label>Count<input id="autoHouseholdCount" type="number" min="1" max="100" value="1"></label>
+                        <label>Barangay<select id="pressureBarangay"></select></label>
+                      </div>
+                      <div class="pressure-button-row">
+                        <button class="btn" type="button" id="autoHillHousehold">Auto hill</button>
+                        <button class="btn" type="button" id="autoLowlandHousehold">Auto lowland</button>
+                      </div>
+                      <div class="pressure-button-row">
+                        <button class="btn" type="button" id="autoMixedHousehold">Auto mixed</button>
+                        <button class="btn" type="button" id="fillElevations">Fill elevations</button>
+                      </div>
+                    </div>
+                    <div class="panel-sub">SPRING HEAD BOOST (M)</div>
+                    <div id="springHeadBoostControls" class="pressure-control-list"><p class="simulation-note">Loading springs…</p></div>
+                    <div id="pressureSummary" class="simulation-totals" aria-live="polite"></div>
+                    <div class="pressure-table-wrap" id="pressureBarangaySummary"></div>
+                  </div>
+                </div>
+              </details>
               <div class="panel"><div class="panel-sub">SELECTED BARANGAY</div><div class="info-value" id="mapSelected">Select a mapped barangay</div><div class="info-label" id="mapSelectedType">Click a boundary or barangay name</div><div class="map-supply-status" id="mapSelectedStatus"></div><div class="map-destination" id="mapSelectedAmount"></div></div>
               <div class="panel"><div class="panel-sub">MODEL TOTALS</div><div class="info-value" id="mapSupply">—</div><div class="info-label">Illustrative available L/day</div><div class="info-value" id="mapDemand">—</div><div class="info-label">Illustrative demand L/day</div><div class="info-value" id="mapDeficit">—</div><div class="info-label">Modeled balance L/day</div><div class="info-value" id="mapBarangayCount">0 / 14</div><div class="info-label">Mapped barangay boundaries</div><div class="info-value" id="mapShortageCount">—</div><div class="info-label">Barangay statuses with linked records</div></div>
               <div class="panel"><div class="panel-sub">MAPPED PLACES &amp; STREET VIEW</div><div class="map-destination" id="destinationList">Loading OpenStreetMap places…</div></div>
@@ -691,6 +804,22 @@
       const mapDefaultView = { zoom: 13, pitch: 55, bearing: -18 };
       let mapInstance = null;
       let mapLoaded = false;
+      let addingScenarioHousehold = false;
+      let scenarioPressurePlacement = null;
+      let skipLayerClick = false;
+      let activeHouseholdDrag = null;
+      let skipHouseholdClick = false;
+      let simulationConditions = { wet: 115, normal: 100, dry: 75, drought: 50, severe_drought: 30 };
+      let selectedSimulationCondition = "normal";
+      let customSimulationYield = false;
+      let sourceYieldOverrides = {};
+      let simulationResult = null;
+      let simulationTimer = null;
+      let pressureResult = null;
+      let pressureTimer = null;
+      let pressureSettings = { min_psi: 7, low_psi: 15, max_psi: 100, peak_factor: 3, minor_loss_m: 1 };
+      let headBoostM = {};
+      let prvPsi = {};
       let mapFeaturesRequested = false;
       let map3dEnabled = false;
       let mapBoundaries = [];
@@ -1539,15 +1668,53 @@
           else if (event?.sourceId === "terrain-dem") setMapStatus("Elevation tiles are unavailable. The map can still be viewed in 2D; terrain is not simulated.", true);
           if (event?.error) console.warn("Map service reported an error.", event.error);
         });
+        mapInstance.on("click", async event => {
+          if (!addingScenarioHousehold) return;
+          event.preventDefault();
+          skipLayerClick = true;
+          setTimeout(() => { skipLayerClick = false; }, 0);
+          addingScenarioHousehold = false;
+          const pressureZone = scenarioPressurePlacement;
+          scenarioPressurePlacement = null;
+          mapInstance.getCanvas().style.cursor = "grab";
+          try {
+            const payload = { lat: event.lngLat.lat, lon: event.lngLat.lng };
+            const elevationInput = document.getElementById("pressurePlacementElevation").value.trim();
+            if (pressureZone && elevationInput !== "") {
+              const elevation = Number(elevationInput);
+              if (!Number.isFinite(elevation) || elevation < -500 || elevation > 10000) {
+                toast("Elevation must be between -500 and 10,000 m.");
+                return;
+              }
+              payload.elevation_m = elevation;
+            }
+            const result = await simulationApi("/api/sim/household", "POST", payload);
+            let elevationMessage = "";
+            if (pressureZone && payload.elevation_m === undefined) {
+              const fill = await simulationApi("/api/elevation/fill", "POST");
+              elevationMessage = fill.skipped ? " Elevation lookup skipped for some points." : "";
+            }
+            await refreshMapAndSimulation();
+            toast(result.warning
+              ? `${result.code}: ${result.warning}`
+              : `${result.code} added · hose ${num(result.hose_length_m)} m.${elevationMessage}`);
+          } catch (error) {
+            console.error("Could not add the scenario household.", error);
+            toast(`Could not add household: ${error.message}`);
+          }
+        });
         mapInstance.on("click", "barangay-fills", event => {
+          if (addingScenarioHousehold || skipLayerClick) return;
           const feature = event.features?.[0];
           if (feature) selectBarangay(feature.properties.name, true);
         });
         mapInstance.on("click", "barangay-location-points", event => {
+          if (addingScenarioHousehold || skipLayerClick) return;
           const feature = event.features?.[0];
           if (feature) selectBarangay(feature.properties.name, true);
         });
         mapInstance.on("click", "destination-points", event => {
+          if (addingScenarioHousehold || skipLayerClick) return;
           const feature = event.features?.[0];
           if (!feature) return;
           const coordinates = feature.geometry.coordinates;
@@ -1566,6 +1733,7 @@
           new maplibregl.Popup({ closeButton: true, maxWidth: "260px" }).setLngLat(coordinates).setHTML(`<strong>${name}</strong><br>${html(feature.properties.kind)} · OpenStreetMap<br><a href="${osmUrl}" target="_blank" rel="noopener">View source</a> · <a href="${directionsUrl}" target="_blank" rel="noopener">Directions</a>`).addTo(mapInstance);
         });
         mapInstance.on("click", "water-sources", event => {
+          if (addingScenarioHousehold || skipLayerClick) return;
           const feature = event.features?.[0];
           if (!feature) return;
           const point = feature.geometry.coordinates;
@@ -1594,7 +1762,7 @@
           if (dbRestoring || !backendMap || mapInstance.getLayer("db-households")) return;
           dbRestoring = true;
           loadBackendLayers().then(() => {
-            [["toggleDbSteelMains", ["db-pipes-steel-casing", "db-pipes-steel-core"]], ["toggleDbServiceHoses", ["db-pipes-service-hoses"]], ["toggleDbFacilityLines", ["db-facility-lines-casing", "db-facility-lines"]], ["toggleDbHouseholds", ["db-households"]], ["toggleDbSources", ["db-sources", "db-source-labels"]], ["toggleDbBarangays", ["db-barangays"]], ["toggleFacilitySchool", ["db-facility-school", "db-facility-school-labels"]], ["toggleFacilityHall", ["db-facility-barangay_hall", "db-facility-barangay_hall-labels"]], ["toggleFacilityCommercial", ["db-facility-commercial", "db-facility-commercial-labels"]]].forEach(([cid, ids]) => {
+            [["toggleDbSteelMains", ["db-pipes-steel-casing", "db-pipes-steel-core"]], ["toggleDbServiceHoses", ["db-pipes-service-hoses"]], ["toggleDbFacilityLines", ["db-facility-lines-casing", "db-facility-lines"]], ["toggleDbHouseholds", ["db-households", "db-scenario-household-ring"]], ["toggleDbSources", ["db-sources", "db-source-labels"]], ["toggleDbBarangays", ["db-barangays"]], ["toggleFacilitySchool", ["db-facility-school", "db-facility-school-labels"]], ["toggleFacilityHall", ["db-facility-barangay_hall", "db-facility-barangay_hall-labels"]], ["toggleFacilityCommercial", ["db-facility-commercial", "db-facility-commercial-labels"]]].forEach(([cid, ids]) => {
               const box = document.getElementById(cid);
               if (box && !box.checked) ids.forEach(id => { if (mapInstance.getLayer(id)) mapInstance.setLayoutProperty(id, "visibility", "none"); });
             });
@@ -1604,7 +1772,7 @@
         mapInstance.on("style.load", () => {
           if (!backendMap) return;
           loadBackendLayers().then(() => {
-            [["toggleDbSteelMains", ["db-pipes-steel-casing", "db-pipes-steel-core"]], ["toggleDbServiceHoses", ["db-pipes-service-hoses"]], ["toggleDbFacilityLines", ["db-facility-lines-casing", "db-facility-lines"]], ["toggleDbHouseholds", ["db-households"]], ["toggleDbSources", ["db-sources", "db-source-labels"]], ["toggleDbBarangays", ["db-barangays"]], ["toggleFacilitySchool", ["db-facility-school", "db-facility-school-labels"]], ["toggleFacilityHall", ["db-facility-barangay_hall", "db-facility-barangay_hall-labels"]], ["toggleFacilityCommercial", ["db-facility-commercial", "db-facility-commercial-labels"]]].forEach(([cid, ids]) => {
+            [["toggleDbSteelMains", ["db-pipes-steel-casing", "db-pipes-steel-core"]], ["toggleDbServiceHoses", ["db-pipes-service-hoses"]], ["toggleDbFacilityLines", ["db-facility-lines-casing", "db-facility-lines"]], ["toggleDbHouseholds", ["db-households", "db-scenario-household-ring"]], ["toggleDbSources", ["db-sources", "db-source-labels"]], ["toggleDbBarangays", ["db-barangays"]], ["toggleFacilitySchool", ["db-facility-school", "db-facility-school-labels"]], ["toggleFacilityHall", ["db-facility-barangay_hall", "db-facility-barangay_hall-labels"]], ["toggleFacilityCommercial", ["db-facility-commercial", "db-facility-commercial-labels"]]].forEach(([cid, ids]) => {
               const box = document.getElementById(cid);
               if (box && !box.checked) ids.forEach(id => { if (mapInstance.getLayer(id)) mapInstance.setLayoutProperty(id, "visibility", "none"); });
             });
@@ -1651,6 +1819,10 @@
 
       const API_BASE = location.protocol === "file:" ? "http://localhost:8000" : "";
       const DB_COLORS = ["#e6194b", "#3cb44b", "#4363d8", "#f58231", "#911eb4", "#008080", "#9a6324", "#800000", "#808000", "#000075", "#e377c2", "#17becf", "#ff7f0e", "#2ca02c", "#7f7f7f"];
+      const PRESSURE_COLORS = {
+        "no service": "#d94f54", low: "#e58b32", ok: "#15966c",
+        excess: "#7b52b9", "no elevation": "#8794a7", disconnected: "#8794a7"
+      };
       const SYSTEM_MAP_ASSETS = {
         type: "FeatureCollection",
         features: [
@@ -1772,9 +1944,9 @@
         });
       }
 
-      async function loadBackendLayers() {
+      async function loadBackendLayers(forceReload = false) {
         try {
-          if (!backendMap) {
+          if (!backendMap || forceReload) {
             const response = await fetch(`${API_BASE}/api/map`);
             if (!response.ok) throw new Error(`The backend returned HTTP ${response.status}.`);
             backendMap = await response.json();
@@ -1823,17 +1995,22 @@
             id: "db-pipes-steel-casing", source: "db-pipes", type: "line",
             filter: [">=", ["to-number", ["get", "diameter_mm"], 0], 100],
             layout: { "line-cap": "round", "line-join": "round" },
-            paint: { "line-color": "#3d4651", "line-width": steelMainWidth }
+            paint: { "line-color": "#3d4651", "line-width": steelMainWidth,
+                     "line-opacity": ["case", ["==", ["get", "status"], "closed"], 0.3, 1] }
           });
           if (!mapInstance.getLayer("db-pipes-steel-core")) mapInstance.addLayer({
             id: "db-pipes-steel-core", source: "db-pipes", type: "line",
             filter: [">=", ["to-number", ["get", "diameter_mm"], 0], 100],
             layout: { "line-cap": "round", "line-join": "round" },
-            paint: { "line-color": "#b7c0cb", "line-width": steelMainCoreWidth }
+            paint: { "line-color": "#b7c0cb", "line-width": steelMainCoreWidth,
+                     "line-opacity": ["case", ["==", ["get", "status"], "closed"], 0.3, 1] }
           });
           /* db-house-icons */
           if (!mapInstance.getLayer("db-households")) {
-            const houseColors = [...new Set(backendMap.households.features.map(f => f.properties.color))];
+            const houseColors = [...new Set([
+              ...backendMap.households.features.map(f => f.properties.color),
+              ...Object.values(PRESSURE_COLORS)
+            ])];
             await Promise.all(houseColors.map(loadHouseImage));
             mapInstance.addLayer({ id: "db-households", source: "db-households", type: "symbol",
               layout: {
@@ -1844,8 +2021,22 @@
                 "icon-ignore-placement": true
               } });
           }
+          if (!mapInstance.getLayer("db-scenario-household-ring")) mapInstance.addLayer({
+            id: "db-scenario-household-ring", source: "db-households", type: "circle",
+            filter: ["==", ["get", "is_scenario"], true],
+            paint: {
+              "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 4, 19, 8],
+              "circle-color": "rgba(255, 199, 44, 0)",
+              "circle-stroke-color": "#ffc72c",
+              "circle-stroke-width": 2.5,
+              "circle-translate": [0, -5]
+            }
+          });
+          if (pressureResult) renderPressureMapColors();
           if (!mapInstance.getLayer("db-barangays")) mapInstance.addLayer({ id: "db-barangays", source: "db-barangays", type: "circle",
-            paint: { "circle-radius": 9, "circle-color": ["get", "color"], "circle-stroke-width": 3,
+            paint: { "circle-radius": 9, "circle-color": ["match", ["get", "simulationStatus"],
+                       "shortage", "#d94f54", "low", "#e58b32", "sufficient", "#15966c", ["get", "color"]],
+                     "circle-stroke-width": 3,
                      "circle-stroke-color": ["case", ["!=", ["get", "shortage"], ""], "#d94f54", "#102b55"] } });
           FACILITY_CATEGORIES.forEach(category => {
             const layerId = `db-facility-${category}`;
@@ -1897,23 +2088,89 @@
           if (!backendHandlersReady) {
             backendHandlersReady = true;
             const popup = (event, content) => new maplibregl.Popup({ maxWidth: "260px" }).setLngLat(event.lngLat).setHTML(content).addTo(mapInstance);
-            mapInstance.on("click", "db-barangays", event => { const p = event.features[0].properties;
+            mapInstance.on("click", "db-barangays", event => { if (addingScenarioHousehold || skipLayerClick) return; const p = event.features[0].properties;
               popup(event, `<strong>${html(p.name)}</strong><br>Consumers: ${num(p.consumers)}<br>Water sources: ${num(p.sources)}${p.shortage ? `<br><span style="color:#d94f54"><strong>Water shortage:</strong><br>${html(p.shortage).replace(/; /g, "<br>")}</span>` : ""}`); });
-            mapInstance.on("click", "db-sources", event => { const p = event.features[0].properties;
-              popup(event, `<strong>${html(p.name)}</strong><br>Barangay: ${html(p.barangay)}${p.simulated === true || p.simulated === "true" ? "<br><em>Position simulated</em>" : ""}`); });
-            mapInstance.on("click", "db-households", event => { const p = event.features[0].properties;
-              popup(event, `<strong>Household ${html(p.code)}</strong><br>${html(p.barangay)}<br><em>Position simulated</em>`); });
-            mapInstance.on("click", ["db-pipes-service-hoses", "db-facility-lines-casing", "db-facility-lines", "db-pipes-steel-casing", "db-pipes-steel-core"], event => {
+            mapInstance.on("click", "db-sources", event => {
+              if (addingScenarioHousehold || skipLayerClick) return;
               const feature = event.features?.[0];
               if (!feature) return;
               const p = feature.properties;
-              const category = p.kind === "facility" ? `<br>Category: ${html(p.category)}` : "";
-              popup(event, `<strong>${html(p.name)}</strong>${category}<br>Diameter: ${html(p.diameter_mm)} mm<br>Material: ${html(p.material)}<br><em>Schematic route, not surveyed.</em>`);
+              const id = String(p.id);
+              const override = sourceYieldOverrides[id] ?? 100;
+              const effective = effectiveYieldForSource(id);
+              const sourcePopup = new maplibregl.Popup({ maxWidth: "280px" }).setLngLat(event.lngLat)
+                .setHTML(`<strong>${html(p.name)}</strong><br>Barangay: ${html(p.barangay)}<div class="simulation-slider" style="margin-top:8px"><label for="sourceYield-${html(id)}">This spring's yield <strong data-source-yield-value>${override}%</strong></label><input id="sourceYield-${html(id)}" data-source-yield="${html(id)}" type="range" min="0" max="150" value="${override}" step="1"></div><div style="margin-top:5px">Effective: <strong data-effective-yield>${num(effective)} L/day</strong></div>`);
+              sourcePopup.on("open", () => {
+                const element = sourcePopup.getElement();
+                const slider = element.querySelector("input[data-source-yield]");
+                slider.addEventListener("input", () => {
+                  sourceYieldOverrides[id] = Number(slider.value);
+                  element.querySelector("[data-source-yield-value]").textContent = `${slider.value}%`;
+                  scheduleSimulation();
+                });
+              });
+              sourcePopup.addTo(mapInstance);
             });
-            ["db-barangays", "db-sources", "db-households"].forEach(id => {
+            mapInstance.on("click", "db-households", event => {
+              if (addingScenarioHousehold || skipLayerClick || skipHouseholdClick) { skipHouseholdClick = false; return; }
+              const feature = event.features?.[0];
+              if (!feature) return;
+              const p = feature.properties;
+              const pressure = pressurePointFor("household", p.id);
+              const pressureDetails = pressure
+                ? `<br>Elevation: ${pressure.elevation_m == null ? "No elevation" : `${num(pressure.elevation_m)} m`}<br>Pressure: ${pressure.psi == null ? html(pressure.status) : `${num(pressure.psi)} psi`}<br>Status: ${html(pressure.status)}<br>Limited by: ${html(pressure.limited_by)}`
+                : "<br>Pressure: No data";
+              const isScenario = p.is_scenario === true || p.is_scenario === "true";
+              const deleteButton = isScenario
+                ? `<div style="margin-top:8px"><button class="btn btn-danger" type="button" data-delete-household="${html(p.id)}">Delete household</button></div>`
+                : "";
+              const locationNote = isScenario ? "<em>Drag to move</em>" : "<em>Location fixed</em>";
+              const householdPopup = new maplibregl.Popup({ maxWidth: "260px" }).setLngLat(event.lngLat)
+                .setHTML(`<strong>Household ${html(p.code)}</strong><br>${html(p.barangay)}<br><em>Position simulated</em><br>${locationNote}${pressureDetails}<br><em>Schematic, elevation from 90 m terrain model.</em>${deleteButton}`);
+              householdPopup.on("open", () => {
+                const button = householdPopup.getElement().querySelector("[data-delete-household]");
+                if (button) button.addEventListener("click", () => deleteScenarioHousehold(p.id));
+              });
+              householdPopup.addTo(mapInstance);
+            });
+            mapInstance.on("click", ["db-pipes-service-hoses", "db-facility-lines-casing", "db-facility-lines", "db-pipes-steel-casing", "db-pipes-steel-core"], event => {
+              if (addingScenarioHousehold || skipLayerClick) return;
+              const feature = event.features?.[0];
+              if (!feature) return;
+              const p = feature.properties;
+              const pipeId = String(p.id);
+              const category = p.kind === "facility" ? `<br>Category: ${html(p.category)}` : "";
+              let content;
+              if (p.kind === "hose") {
+                const scenarioDelete = p.is_scenario === true || p.is_scenario === "true"
+                  ? `<div style="margin-top:8px"><button class="btn btn-danger" type="button" data-delete-pipe="${html(pipeId)}" data-scenario-pipe="true">Delete hose</button></div>`
+                  : "";
+                content = `<strong>${html(p.name)}</strong><br><em>Service hose</em>${scenarioDelete}`;
+              } else if (p.material === "Steel" && ["trunk", "branch"].includes(p.kind)) {
+                const prvValue = prvPsi[pipeId] ?? "";
+                const scenarioDelete = p.is_scenario === true || p.is_scenario === "true"
+                  ? `<div style="margin-top:8px"><button class="btn btn-danger" type="button" data-delete-pipe="${html(pipeId)}">Delete pipe</button></div>`
+                  : "";
+                content = `<strong>${html(p.name)}</strong><br>Material: Steel<br><label class="simulation-slider" style="margin-top:8px">Diameter (mm)<input type="number" min="0" max="2000" step="1" value="${html(p.diameter_mm ?? "")}" data-pipe-diameter="${html(pipeId)}"></label><label style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" data-pipe-closed="${html(pipeId)}"${p.closed === true || p.closed === "true" ? " checked" : ""}>Close valve</label><label class="simulation-slider" style="margin-top:8px">PRV cap (psi; blank = none)<input type="number" min="0" max="300" step="0.5" value="${html(prvValue)}" data-pipe-prv="${html(pipeId)}"></label>${scenarioDelete}`;
+              } else {
+                content = `<strong>${html(p.name)}</strong>${category}<br>Diameter: ${html(p.diameter_mm)} mm<br>Material: ${html(p.material)}<br><em>Schematic route, not surveyed.</em>`;
+              }
+              const pipePopup = new maplibregl.Popup({ maxWidth: "280px" }).setLngLat(event.lngLat).setHTML(content);
+              pipePopup.on("open", () => bindPipePopup(pipePopup.getElement(), p));
+              pipePopup.addTo(mapInstance);
+            });
+            registerHouseholdDragging();
+            ["db-barangays", "db-sources"].forEach(id => {
               mapInstance.on("mouseenter", id, () => { mapInstance.getCanvas().style.cursor = "pointer"; });
               mapInstance.on("mouseleave", id, () => { mapInstance.getCanvas().style.cursor = "grab"; });
             });
+            mapInstance.on("mousemove", "db-households", event => {
+              if (activeHouseholdDrag) return;
+              const properties = event.features?.[0]?.properties;
+              mapInstance.getCanvas().style.cursor =
+                properties?.is_scenario === true || properties?.is_scenario === "true" ? "grab" : "pointer";
+            });
+            mapInstance.on("mouseleave", "db-households", () => { mapInstance.getCanvas().style.cursor = "grab"; });
             ["db-pipes-service-hoses", "db-facility-lines-casing", "db-facility-lines", "db-pipes-steel-casing", "db-pipes-steel-core"].forEach(id => {
               mapInstance.on("mouseenter", id, () => { mapInstance.getCanvas().style.cursor = "pointer"; });
               mapInstance.on("mouseleave", id, () => { mapInstance.getCanvas().style.cursor = "grab"; });
@@ -1921,7 +2178,7 @@
             const toggle = (checkboxId, layerIds) => document.getElementById(checkboxId).addEventListener("change", event => {
               layerIds.forEach(id => { if (mapInstance.getLayer(id)) mapInstance.setLayoutProperty(id, "visibility", event.target.checked ? "visible" : "none"); });
             });
-            toggle("toggleDbHouseholds", ["db-households"]);
+            toggle("toggleDbHouseholds", ["db-households", "db-scenario-household-ring"]);
             toggle("toggleDbSources", ["db-sources", "db-source-labels"]);
             toggle("toggleDbBarangays", ["db-barangays"]);
             toggle("toggleDbSteelMains", ["db-pipes-steel-casing", "db-pipes-steel-core"]);
@@ -1938,17 +2195,23 @@
                 : category === "barangay_hall" ? "toggleFacilityHall" : "toggleFacilityCommercial";
               toggle(checkboxId, [layerId, `${layerId}-labels`]);
               mapInstance.on("click", layerId, event => {
+                if (addingScenarioHousehold || skipLayerClick) return;
                 const feature = event.features?.[0];
                 if (!feature) return;
                 const p = feature.properties;
+                const pressure = pressurePointFor("facility", p.id);
+                const pressureDetails = pressure
+                  ? `<br>Elevation: ${pressure.elevation_m == null ? "No elevation" : `${num(pressure.elevation_m)} m`}<br>Pressure: ${pressure.psi == null ? html(pressure.status) : `${num(pressure.psi)} psi`}<br>Status: ${html(pressure.status)}<br>Limited by: ${html(pressure.limited_by)}<br><em>Schematic, elevation from 90 m terrain model.</em>`
+                  : "";
                 new maplibregl.Popup({ maxWidth: "280px" }).setLngLat(event.lngLat)
-                  .setHTML(`<strong>${html(p.name)}</strong><br>${facilityCategories[p.category]}<br>${html(p.barangay || "Barangay not specified")}${p.simulated === true || p.simulated === "true" ? "<br><em>Position simulated</em>" : ""}`)
+                  .setHTML(`<strong>${html(p.name)}</strong><br>${facilityCategories[p.category]}<br>${html(p.barangay || "Barangay not specified")}${p.simulated === true || p.simulated === "true" ? "<br><em>Position simulated</em>" : ""}${pressureDetails}`)
                   .addTo(mapInstance);
               });
               mapInstance.on("mouseenter", layerId, () => { mapInstance.getCanvas().style.cursor = "pointer"; });
               mapInstance.on("mouseleave", layerId, () => { mapInstance.getCanvas().style.cursor = "grab"; });
             });
             mapInstance.on("click", "system-map-assets", event => {
+              if (addingScenarioHousehold || skipLayerClick) return;
               const feature = event.features?.[0];
               if (!feature) return;
               const p = feature.properties;
@@ -1959,11 +2222,486 @@
             mapInstance.on("mouseenter", "system-map-assets", () => { mapInstance.getCanvas().style.cursor = "pointer"; });
             mapInstance.on("mouseleave", "system-map-assets", () => { mapInstance.getCanvas().style.cursor = "grab"; });
           }
+          if (simulationResult) renderMapSimulationResults();
           const facilityLineCount = backendMap.pipes.features.filter(feature => feature.properties.kind === "facility").length;
           setMapStatus(`Backend data loaded: ${backendMap.households.features.length} households, ${backendMap.sources.features.length} geolocated water sources, ${backendMap.facilities.features.length} non-household facilities, ${backendMap.pipes.features.length} pipes including ${facilityLineCount} facility lines. Household positions are simulated; highlighted source and reservoir sites are illustrative.`);
+          return true;
         } catch (error) {
           console.error("Could not load backend map data.", error);
           setMapStatus("Backend not reachable. Start it with: python -m uvicorn main:app --reload, then open http://localhost:8000", true);
+          return false;
+        }
+      }
+
+      async function simulationApi(path, method = "GET", payload) {
+        const response = await fetch(`${API_BASE}${path}`, {
+          method,
+          headers: payload ? { "Content-Type": "application/json" } : undefined,
+          body: payload ? JSON.stringify(payload) : undefined
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.detail || `The backend returned HTTP ${response.status}.`);
+        return result;
+      }
+
+      function effectiveYieldForSource(id) {
+        if (!simulationResult) return 0;
+        const source = simulationResult.groups.flatMap(group => group.sources)
+          .find(item => String(item.id) === String(id));
+        return source ? source.effective_lpd : 0;
+      }
+
+      function renderMapSimulationResults() {
+        if (!simulationResult) return;
+        const totals = simulationResult.totals;
+        const status = ["shortage", "low", "sufficient"].includes(totals.status) ? totals.status : "low";
+        document.getElementById("simulationTotals").innerHTML = `
+          <div class="simulation-total"><span>Supply</span><strong>${num(totals.supply_lpd)} L/day</strong></div>
+          <div class="simulation-total"><span>Demand</span><strong>${num(totals.demand_lpd)} L/day</strong></div>
+          <div class="simulation-total"><span>Balance</span><strong>${balanceText(totals.balance_lpd)} L/day</strong></div>
+          <div class="simulation-total"><span>Status</span><strong class="simulation-status ${status}">${html(status)}</strong></div>`;
+        document.getElementById("simulationResults").innerHTML = simulationResult.groups.length
+          ? simulationResult.groups.map(group => {
+            const groupStatus = ["shortage", "low", "sufficient"].includes(group.status) ? group.status : "low";
+            const sources = group.sources.length
+              ? group.sources.map(source => `<div class="simulation-source"><span>${html(source.name)} · ${html(source.limited_by)}</span><strong>${num(source.effective_lpd)} L/day</strong></div>`).join("")
+              : '<div class="simulation-source">No connected springs</div>';
+            return `<section class="simulation-group">
+              <div class="simulation-group-head"><span>${html(group.feeder)}</span><span class="simulation-status ${groupStatus}">${html(groupStatus)}</span></div>
+              <div class="simulation-group-meta">Demand ${num(group.demand_lpd)} · Supply ${num(group.supply_lpd)} L/day · Coverage ${Number(group.coverage_pct).toFixed(1)}%</div>
+              ${group.unserved_households > 0 ? `<div class="simulation-warning">${num(group.unserved_households)} unserved households</div>` : ""}
+              <div class="simulation-sources">${sources}</div>
+            </section>`;
+          }).join("")
+          : '<p class="simulation-note">No feeder or barangay results are available.</p>';
+        const statuses = new Map();
+        simulationResult.groups.forEach(group => group.barangays.forEach(name => statuses.set(name, group.status)));
+        if (backendMap) {
+          backendMap.barangays.features.forEach(feature => {
+            feature.properties.simulationStatus = statuses.get(feature.properties.name) || "";
+          });
+          const source = mapInstance && mapInstance.getSource("db-barangays");
+          if (source) source.setData(backendMap.barangays);
+        }
+        document.querySelectorAll(".maplibregl-popup-content [data-effective-yield]").forEach(node => {
+          const slider = node.closest(".maplibregl-popup-content").querySelector("input[data-source-yield]");
+          if (slider) node.textContent = `${num(effectiveYieldForSource(slider.dataset.sourceYield))} L/day`;
+        });
+      }
+
+      function pressurePointFor(type, id) {
+        return pressureResult?.points.find(point => point.type === type && String(point.id) === String(id));
+      }
+
+      function renderPressureMapColors() {
+        if (!backendMap || !pressureResult) return;
+        const byId = new Map(pressureResult.points
+          .filter(point => point.type === "household")
+          .map(point => [String(point.id), point]));
+        backendMap.households.features.forEach(feature => {
+          const point = byId.get(String(feature.properties.id));
+          const status = point?.status || "no elevation";
+          feature.properties.pressureStatus = status;
+          feature.properties.color = PRESSURE_COLORS[status] || PRESSURE_COLORS["no elevation"];
+        });
+        const source = mapInstance && mapInstance.getSource("db-households");
+        if (source) source.setData(backendMap.households);
+      }
+
+      function renderPressureResults() {
+        if (!pressureResult) return;
+        const summary = pressureResult.summary;
+        const pressureText = value => value == null ? "—" : `${num(value)} psi`;
+        const statusNames = ["no service", "low", "ok", "excess", "no elevation", "disconnected"];
+        const countCards = statusNames.map(status =>
+          `<div class="simulation-total"><span>${html(status)}</span><strong class="pressure-status ${status.replace(/\s+/g, "-")}">${num(summary.counts[status] || 0)}</strong></div>`
+        ).join("");
+        document.getElementById("pressureSummary").innerHTML = `
+          <div class="simulation-total"><span>Minimum</span><strong>${pressureText(summary.min_psi)}</strong></div>
+          <div class="simulation-total"><span>Average</span><strong>${pressureText(summary.avg_psi)}</strong></div>
+          <div class="simulation-total"><span>Maximum</span><strong>${pressureText(summary.max_psi)}</strong></div>
+          ${countCards}`;
+        const byBarangay = summary.by_barangay || [];
+        document.getElementById("pressureBarangaySummary").innerHTML = byBarangay.length
+          ? `<table class="pressure-table"><thead><tr><th>Barangay</th><th>No service</th><th>Low</th><th>OK</th><th>Excess</th><th>No elevation</th><th>Disconnected</th></tr></thead><tbody>${byBarangay.map(row =>
+            `<tr><td>${html(row.barangay)}</td>${statusNames.map(status => `<td>${num(row.counts[status] || 0)}</td>`).join("")}</tr>`
+          ).join("")}</tbody></table>`
+          : '<p class="simulation-note">No pressure points are available.</p>';
+        renderPressureMapColors();
+      }
+
+      async function runPressureNow() {
+        const settings = {
+          min_psi: Number(document.getElementById("pressureMinPsi").value),
+          low_psi: Number(document.getElementById("pressureLowPsi").value),
+          max_psi: Number(document.getElementById("pressureMaxPsi").value),
+          peak_factor: Number(document.getElementById("pressurePeakFactor").value),
+          minor_loss_m: Number(document.getElementById("pressureMinorLoss").value)
+        };
+        if (Object.values(settings).some(value => !Number.isFinite(value))
+            || !(0 <= settings.min_psi && settings.min_psi <= settings.low_psi
+              && settings.low_psi <= settings.max_psi && settings.max_psi <= 300)
+            || settings.peak_factor < 0.1 || settings.peak_factor > 20
+            || settings.minor_loss_m < 0 || settings.minor_loss_m > 100) {
+          document.getElementById("pressureSummary").innerHTML =
+            '<p class="simulation-note" role="alert">Check pressure limits, peak factor, and minor loss.</p>';
+          return false;
+        }
+        try {
+          pressureResult = await simulationApi("/api/sim/pressure", "POST", {
+            settings,
+            head_boost_m: headBoostM,
+            prv_psi: prvPsi,
+            peak_factor: settings.peak_factor,
+            per_household_lpd: n(state.perPerson) * n(state.residentsPerHousehold)
+          });
+          renderPressureResults();
+          return true;
+        } catch (error) {
+          console.error("Could not run the pressure model.", error);
+          document.getElementById("pressureSummary").innerHTML =
+            `<p class="simulation-note" role="alert">${html(error.message)}</p>`;
+          return false;
+        }
+      }
+
+      function schedulePressure() {
+        clearTimeout(pressureTimer);
+        pressureTimer = setTimeout(runPressureNow, 300);
+      }
+
+      function savePressureOverrides() {
+        localStorage.setItem("water-system-pressure-overrides", JSON.stringify({
+          headBoostM, prvPsi
+        }));
+      }
+
+      function renderSpringHeadBoosts(sources) {
+        const springs = sources.filter(source => /spring/i.test(`${source.type || ""} ${source.name || ""}`));
+        const list = document.getElementById("springHeadBoostControls");
+        if (!springs.length) {
+          list.innerHTML = '<p class="simulation-note">No spring records are available.</p>';
+          return;
+        }
+        list.innerHTML = springs.map(source => {
+          const id = String(source.id);
+          const value = Number(headBoostM[id] || 0);
+          return `<div class="pressure-control-row"><div class="simulation-slider"><label for="head-boost-${html(id)}">${html(source.name)} <strong data-head-boost-value="${html(id)}">${num(value)} m</strong></label><input id="head-boost-${html(id)}" data-head-boost="${html(id)}" type="range" min="0" max="200" value="${value}" step="1"></div></div>`;
+        }).join("");
+        list.querySelectorAll("[data-head-boost]").forEach(slider => slider.addEventListener("input", () => {
+          const id = slider.dataset.headBoost;
+          headBoostM[id] = Number(slider.value);
+          list.querySelector(`[data-head-boost-value="${id}"]`).textContent = `${slider.value} m`;
+          savePressureOverrides();
+          schedulePressure();
+        }));
+      }
+
+      async function runSimulationNow() {
+        const payload = {
+          growth_pct: Number(document.getElementById("simulationGrowth").value),
+          per_household_lpd: n(state.perPerson) * n(state.residentsPerHousehold),
+          buffer_pct: n(state.threshold),
+          source_yield_pct: sourceYieldOverrides,
+          headroom_pct: {}
+        };
+        if (customSimulationYield) payload.yield_pct = Number(document.getElementById("simulationYield").value);
+        else payload.condition = selectedSimulationCondition;
+        try {
+          simulationResult = await simulationApi("/api/sim/run", "POST", payload);
+          renderMapSimulationResults();
+          return true;
+        } catch (error) {
+          console.error("Could not run the system-map simulation.", error);
+          document.getElementById("simulationTotals").innerHTML = "";
+          document.getElementById("simulationResults").innerHTML = `<p class="simulation-note" role="alert">${html(error.message)}</p>`;
+          return false;
+        }
+      }
+
+      function scheduleSimulation() {
+        clearTimeout(simulationTimer);
+        simulationTimer = setTimeout(runSimulationNow, 300);
+      }
+
+      async function refreshMapAndSimulation() {
+        const loaded = await loadBackendLayers(true);
+        if (!loaded) return false;
+        const supplyLoaded = await runSimulationNow();
+        await runPressureNow();
+        return supplyLoaded;
+      }
+
+      async function deleteScenarioHousehold(id) {
+        if (!confirm("Delete this household and its service hose?")) return;
+        try {
+          await simulationApi(`/api/sim/household/${encodeURIComponent(id)}`, "DELETE");
+          await refreshMapAndSimulation();
+          toast("Household and service hose deleted.");
+        } catch (error) {
+          console.error("Could not delete the scenario household.", error);
+          toast(`Could not delete household: ${error.message}`);
+        }
+      }
+
+      async function deleteScenarioPipe(id) {
+        if (!confirm("Delete this pipe?")) return;
+        try {
+          await simulationApi(`/api/sim/pipe/${encodeURIComponent(id)}`, "DELETE");
+          await refreshMapAndSimulation();
+          toast("Pipe deleted.");
+        } catch (error) {
+          console.error("Could not delete the pipe.", error);
+          toast(`Could not delete pipe: ${error.message}`);
+        }
+      }
+
+      function bindPipePopup(element, properties) {
+        const diameter = element.querySelector("[data-pipe-diameter]");
+        if (diameter) diameter.addEventListener("change", async () => {
+          const value = diameter.value.trim() === "" ? null : Number(diameter.value);
+          if (value !== null && (!Number.isFinite(value) || value < 0 || value > 2000)) {
+            toast("Pipe diameter must be between 0 and 2,000 mm.");
+            return;
+          }
+          try {
+            await simulationApi(`/api/pipes/${encodeURIComponent(properties.id)}`, "PUT", { diameter_mm: value });
+            await refreshMapAndSimulation();
+            toast("Main diameter updated.");
+          } catch (error) {
+            console.error("Could not update the steel main diameter.", error);
+            toast(`Could not update pipe: ${error.message}`);
+          }
+        });
+        const closed = element.querySelector("[data-pipe-closed]");
+        if (closed) closed.addEventListener("change", async () => {
+          try {
+            await simulationApi(`/api/pipes/${encodeURIComponent(properties.id)}`, "PUT", { closed: closed.checked });
+            await refreshMapAndSimulation();
+            toast(closed.checked ? "Main valve closed." : "Main valve opened.");
+          } catch (error) {
+            console.error("Could not update the main valve.", error);
+            toast(`Could not update valve: ${error.message}`);
+          }
+        });
+        const prv = element.querySelector("[data-pipe-prv]");
+        if (prv) prv.addEventListener("change", () => {
+          const value = prv.value.trim() === "" ? null : Number(prv.value);
+          if (value !== null && (!Number.isFinite(value) || value < 0 || value > 300)) {
+            toast("PRV pressure must be between 0 and 300 psi.");
+            return;
+          }
+          const id = prv.dataset.pipePrv;
+          if (value === null) delete prvPsi[id];
+          else prvPsi[id] = value;
+          savePressureOverrides();
+          schedulePressure();
+        });
+        element.querySelectorAll("[data-delete-pipe]").forEach(button =>
+          button.addEventListener("click", () => deleteScenarioPipe(button.dataset.deletePipe)));
+      }
+
+      function registerHouseholdDragging() {
+        mapInstance.on("mousedown", "db-households", event => {
+          if (addingScenarioHousehold) return;
+          const feature = event.features?.[0];
+          if (!feature || !feature.properties.id ||
+              !(feature.properties.is_scenario === true || feature.properties.is_scenario === "true")) return;
+          activeHouseholdDrag = { id: feature.properties.id, lat: feature.geometry.coordinates[1], lon: feature.geometry.coordinates[0] };
+          mapInstance.dragPan.disable();
+          mapInstance.getCanvas().style.cursor = "grabbing";
+          event.preventDefault();
+        });
+        mapInstance.on("mousemove", event => {
+          if (!activeHouseholdDrag || !backendMap) return;
+          activeHouseholdDrag.lon = event.lngLat.lng;
+          activeHouseholdDrag.lat = event.lngLat.lat;
+          const feature = backendMap.households.features.find(item => String(item.properties.id) === String(activeHouseholdDrag.id));
+          if (feature) feature.geometry.coordinates = [activeHouseholdDrag.lon, activeHouseholdDrag.lat];
+          const source = mapInstance.getSource("db-households");
+          if (source) source.setData(backendMap.households);
+        });
+        mapInstance.on("mouseup", async () => {
+          if (!activeHouseholdDrag) return;
+          const position = activeHouseholdDrag;
+          activeHouseholdDrag = null;
+          skipHouseholdClick = true;
+          mapInstance.dragPan.enable();
+          mapInstance.getCanvas().style.cursor = "grab";
+          try {
+            await simulationApi(`/api/households/${encodeURIComponent(position.id)}`, "PUT",
+              { lat: position.lat, lon: position.lon });
+            await refreshMapAndSimulation();
+            toast("Household and hose moved.");
+          } catch (error) {
+            console.error("Could not move the household.", error);
+            toast(`Could not move household: ${error.message}`);
+            await loadBackendLayers(true);
+          }
+        });
+      }
+
+      async function initializeSimulationPanel() {
+        document.querySelectorAll(".simulation-condition").forEach(button => {
+          button.addEventListener("click", () => {
+            selectedSimulationCondition = button.dataset.condition;
+            customSimulationYield = false;
+            document.getElementById("simulationYield").value = simulationConditions[selectedSimulationCondition];
+            document.getElementById("simulationYieldValue").textContent = `${simulationConditions[selectedSimulationCondition]}%`;
+            document.querySelectorAll(".simulation-condition").forEach(option =>
+              option.classList.toggle("active", option === button));
+            scheduleSimulation();
+          });
+        });
+        document.getElementById("simulationYield").addEventListener("input", event => {
+          customSimulationYield = true;
+          document.getElementById("simulationYieldValue").textContent = `${event.target.value}%`;
+          document.querySelectorAll(".simulation-condition").forEach(button => button.classList.remove("active"));
+          scheduleSimulation();
+        });
+        document.getElementById("simulationGrowth").addEventListener("input", event => {
+          document.getElementById("simulationGrowthValue").textContent = `${event.target.value}%`;
+          scheduleSimulation();
+        });
+        document.getElementById("addScenarioHousehold").addEventListener("click", () => {
+          if (!mapInstance) return toast("Open the System map before adding a household.");
+          scenarioPressurePlacement = null;
+          addingScenarioHousehold = true;
+          mapInstance.getCanvas().style.cursor = "crosshair";
+          toast("Click the map to place the new household.");
+        });
+        document.getElementById("resetScenario").addEventListener("click", async () => {
+          if (!confirm("Remove all scenario households and their hoses?")) return;
+          try {
+            await simulationApi("/api/sim/scenario", "DELETE");
+            await refreshMapAndSimulation();
+            toast("Scenario households and hoses reset.");
+          } catch (error) {
+            console.error("Could not reset the scenario.", error);
+            toast(`Could not reset scenario: ${error.message}`);
+          }
+        });
+        try {
+          const conditions = await simulationApi("/api/sim/conditions");
+          simulationConditions = { ...simulationConditions, ...conditions };
+          if (!customSimulationYield) {
+            document.getElementById("simulationYield").value = simulationConditions[selectedSimulationCondition];
+            document.getElementById("simulationYieldValue").textContent = `${simulationConditions[selectedSimulationCondition]}%`;
+          }
+          await runSimulationNow();
+          await initializePressurePanel();
+        } catch (error) {
+          console.error("Could not load simulation conditions.", error);
+          document.getElementById("simulationResults").innerHTML = `<p class="simulation-note" role="alert">${html(error.message)}</p>`;
+        }
+      }
+
+      async function initializePressurePanel() {
+        const showTab = pressure => {
+          document.getElementById("simulationTabContent").hidden = pressure;
+          document.getElementById("pressureTabContent").hidden = !pressure;
+          document.getElementById("simulationTabButton").classList.toggle("active", !pressure);
+          document.getElementById("pressureTabButton").classList.toggle("active", pressure);
+          document.getElementById("simulationTabButton").setAttribute("aria-selected", String(!pressure));
+          document.getElementById("pressureTabButton").setAttribute("aria-selected", String(pressure));
+        };
+        document.getElementById("simulationTabButton").addEventListener("click", () => showTab(false));
+        document.getElementById("pressureTabButton").addEventListener("click", () => {
+          showTab(true);
+          schedulePressure();
+        });
+        try {
+          const stored = JSON.parse(localStorage.getItem("water-system-pressure-overrides") || "{}");
+          if (stored.headBoostM && typeof stored.headBoostM === "object") headBoostM = stored.headBoostM;
+          if (stored.prvPsi && typeof stored.prvPsi === "object") prvPsi = stored.prvPsi;
+        } catch (error) {
+          console.error("Could not read saved pressure overrides.", error);
+        }
+        try {
+          const [settings, sources, barangays] = await Promise.all([
+            simulationApi("/api/sim/settings"),
+            simulationApi("/api/sources"),
+            simulationApi("/api/barangays")
+          ]);
+          pressureSettings = { ...pressureSettings, ...settings };
+          document.getElementById("pressureMinPsi").value = pressureSettings.min_psi;
+          document.getElementById("pressureLowPsi").value = pressureSettings.low_psi;
+          document.getElementById("pressureMaxPsi").value = pressureSettings.max_psi;
+          document.getElementById("pressurePeakFactor").value = pressureSettings.peak_factor;
+          document.getElementById("pressureMinorLoss").value = pressureSettings.minor_loss_m;
+          const barangaySelect = document.getElementById("pressureBarangay");
+          barangaySelect.innerHTML = barangays.map(row =>
+            `<option value="${html(row.name)}">${html(row.name)}</option>`
+          ).join("");
+          renderSpringHeadBoosts(sources);
+          ["pressureMinPsi", "pressureLowPsi", "pressureMaxPsi", "pressurePeakFactor", "pressureMinorLoss"]
+            .forEach(id => document.getElementById(id).addEventListener("change", async () => {
+              const payload = {
+                min_psi: Number(document.getElementById("pressureMinPsi").value),
+                low_psi: Number(document.getElementById("pressureLowPsi").value),
+                max_psi: Number(document.getElementById("pressureMaxPsi").value),
+                peak_factor: Number(document.getElementById("pressurePeakFactor").value),
+                minor_loss_m: Number(document.getElementById("pressureMinorLoss").value)
+              };
+              try {
+                pressureSettings = await simulationApi("/api/sim/settings", "PUT", payload);
+                schedulePressure();
+              } catch (error) {
+                console.error("Could not save pressure settings.", error);
+                document.getElementById("pressureSummary").innerHTML =
+                  `<p class="simulation-note" role="alert">${html(error.message)}</p>`;
+              }
+            }));
+          const startPlacement = zone => {
+            if (!mapInstance) return toast("Open the System map before adding a pressure-test household.");
+            scenarioPressurePlacement = zone;
+            addingScenarioHousehold = true;
+            mapInstance.getCanvas().style.cursor = "crosshair";
+            toast(`Click the map to add a ${zone} test household.`);
+          };
+          document.getElementById("addHillHousehold").addEventListener("click", () => startPlacement("hill"));
+          document.getElementById("addLowlandHousehold").addEventListener("click", () => startPlacement("lowland"));
+          const autoPlace = async zone => {
+            try {
+              const result = await simulationApi("/api/sim/household/auto", "POST", {
+                count: Number(document.getElementById("autoHouseholdCount").value),
+                zone,
+                barangay: barangaySelect.value
+              });
+              await refreshMapAndSimulation();
+              const warnings = result.households.filter(household => household.warning);
+              toast(warnings.length
+                ? `${result.count} ${zone} household(s) added; ${warnings.map(item => item.warning).join(" ")}`
+                : `${result.count} ${zone} household(s) added in ${result.barangay}.`);
+            } catch (error) {
+              console.error(`Could not auto-place ${zone} households.`, error);
+              toast(`Could not add households: ${error.message}`);
+            }
+          };
+          document.getElementById("autoHillHousehold").addEventListener("click", () => autoPlace("hill"));
+          document.getElementById("autoLowlandHousehold").addEventListener("click", () => autoPlace("lowland"));
+          document.getElementById("autoMixedHousehold").addEventListener("click", () => autoPlace("mixed"));
+          document.getElementById("fillElevations").addEventListener("click", async () => {
+            const button = document.getElementById("fillElevations");
+            button.disabled = true;
+            try {
+              const result = await simulationApi("/api/elevation/fill", "POST");
+              await refreshMapAndSimulation();
+              toast(result.offline
+                ? `Elevation lookup offline; ${result.skipped} row(s) skipped.`
+                : `Elevations updated: ${result.updated}; skipped: ${result.skipped}.`);
+            } catch (error) {
+              console.error("Could not fill elevations.", error);
+              toast(`Could not fill elevations: ${error.message}`);
+            } finally {
+              button.disabled = false;
+            }
+          });
+          await runPressureNow();
+        } catch (error) {
+          console.error("Could not initialize the pressure panel.", error);
+          document.getElementById("pressureSummary").innerHTML =
+            `<p class="simulation-note" role="alert">${html(error.message)}</p>`;
         }
       }
 
@@ -2958,6 +3696,7 @@
       renderDashboard();
       setDataLabel();
       loadDashboardData();
+      initializeSimulationPanel();
     })();
   </script>
 </body>

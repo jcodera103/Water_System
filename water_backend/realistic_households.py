@@ -156,7 +156,7 @@ def generate():
             if d <= MAX_R:
                 r_by[name].append((la, lo))
 
-        con.execute("DELETE FROM households WHERE simulated = 1")
+        con.execute("DELETE FROM households WHERE simulated = 1 AND is_scenario = 0")
         total = 0
         for name, (bid, n) in sorted(cons.items()):
             n = n or 0
@@ -172,8 +172,9 @@ def generate():
                     placed.append((la, lo, "random"))
             placed += [(None, None, "random")] * (n - len(placed))      # no map point (e.g. Looc, Malabuyoc)
             for i, (la, lo, src) in enumerate(placed, 1):
-                con.execute("""INSERT INTO households (code, barangay_id, status, lat, lon, simulated, position_source)
-                               VALUES (?,?,?,?,?,1,?)""", (f"B{bid:02d}-{i:04d}", bid, "Active", la, lo, src))
+                con.execute("""INSERT INTO households
+                               (code, barangay_id, status, lat, lon, simulated, position_source, is_scenario)
+                               VALUES (?,?,?,?,?,1,?,0)""", (f"B{bid:02d}-{i:04d}", bid, "Active", la, lo, src))
             kinds = {k: sum(1 for p in placed if p[2] == k) for k in ("osm_building", "osm_road", "random")}
             print(f"{name:16} households {n:>4} | buildings {kinds['osm_building']:>4} | roads {kinds['osm_road']:>4} | random {kinds['random']:>4}")
             total += n

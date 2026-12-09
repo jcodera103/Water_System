@@ -22,7 +22,7 @@ def generate():
     rng = random.Random(SEED)
     summary = []
     with connect() as con:
-        con.execute("DELETE FROM households WHERE simulated = 1")
+        con.execute("DELETE FROM households WHERE simulated = 1 AND is_scenario = 0")
         barangays = con.execute("""SELECT b.id, b.name, b.lat, b.lon, c.count
                                    FROM barangays b JOIN consumers c ON c.barangay_id = b.id
                                    ORDER BY b.name""").fetchall()
@@ -44,8 +44,9 @@ def generate():
                             lat = b["lat"] + dy / M_PER_DEG
                             lon = b["lon"] + dx / (M_PER_DEG * math.cos(math.radians(b["lat"])))
                             break
-                con.execute("""INSERT INTO households (code, barangay_id, status, lat, lon, simulated)
-                               VALUES (?,?,?,?,?,1)""",
+                con.execute("""INSERT INTO households
+                               (code, barangay_id, status, lat, lon, simulated, is_scenario)
+                               VALUES (?,?,?,?,?,1,0)""",
                             (f"B{b['id']:02d}-{i:04d}", b["id"], "Active", lat, lon))
                 placed += lat is not None
             summary.append((b["name"], n, placed))

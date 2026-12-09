@@ -98,7 +98,8 @@ def generate():
         sources, houses = {}, {}
         for s in con.execute("SELECT id, name, barangay_id, lat, lon FROM water_sources WHERE lat IS NOT NULL"):
             sources.setdefault(s["barangay_id"], []).append(dict(s))
-        for h in con.execute("SELECT id, code, barangay_id, lat, lon FROM households WHERE lat IS NOT NULL"):
+        for h in con.execute("""SELECT id, code, barangay_id, lat, lon FROM households
+                                WHERE lat IS NOT NULL AND is_scenario=0"""):
             houses.setdefault(h["barangay_id"], []).append(dict(h))
         facilities = [dict(r) for r in con.execute(
             "SELECT id, category, name, barangay, lat, lon FROM facilities ORDER BY category, name"
@@ -115,15 +116,18 @@ def generate():
                 groups.setdefault(feeder, []).append(bid)
                 print(f"  {bar[bid]['name']} has no listed source: connected to {bar[feeder]['name']}'s network (assumption).")
 
-        con.execute("DELETE FROM pipes WHERE status = 'schematic'")
+        con.execute("DELETE FROM pipes WHERE status = 'schematic' AND is_scenario=0")
         totals = {"trunk": 0, "branch": 0, "service": 0}
         length = {"trunk": 0.0, "branch": 0.0, "service": 0.0}
         main_segments = []
 
         def add(name, kind, diameter, material, sid, bid, hid, pts, lat0, lon0):
             coords = [[round(to_ll(x, y, lat0, lon0)[1], 7), round(to_ll(x, y, lat0, lon0)[0], 7)] for x, y in pts]
-            con.execute("""INSERT INTO pipes (name, source_id, barangay_id, diameter_mm, material, status, coordinates, pipe_type, household_id)
-                           VALUES (?,?,?,?,?,'schematic',?,?,?)""", (name, sid, bid, diameter, material, json.dumps(coords), kind, hid))
+            con.execute("""INSERT INTO pipes
+                           (name, source_id, barangay_id, diameter_mm, material, status, coordinates,
+                            pipe_type, household_id, is_scenario)
+                           VALUES (?,?,?,?,?,'schematic',?,?,?,0)""",
+                        (name, sid, bid, diameter, material, json.dumps(coords), kind, hid))
             line_length = sum(dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
             if kind in totals:
                 totals[kind] += 1
