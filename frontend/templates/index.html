@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b55">
+  <title>Ginatilan Water | Supply &amp; Demand Monitor</title>
+  <link rel="stylesheet" href="../static/css/base.css">
+  <link rel="stylesheet" href="../static/css/layout.css">
+  <link rel="stylesheet" href="../static/css/components.css">
+  <link rel="stylesheet" href="../static/css/pages/dashboard.css">
+  <link rel="stylesheet" href="../static/css/tables.css">
+  <link rel="stylesheet" href="../static/css/pages/system-map.css">
+  <link rel="stylesheet" href="../static/css/forms.css">
+  <link rel="stylesheet" href="../static/css/pages/simulation.css">
+  <link rel="stylesheet" href="../static/css/pages/settings.css">
+  <link rel="stylesheet" href="../static/css/pages/forecasting.css">
+  <link rel="stylesheet" href="../static/css/pages/reports.css">
+  <link rel="stylesheet" href="../static/css/overlays.css">
+  <link rel="stylesheet" href="../static/css/responsive.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="../static/css/maplibre.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <link rel="stylesheet" href="../static/css/pages/barangay-monitoring.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.8S5.8 9.7 5.8 14.2a6.2 6.2 0 0 0 12.4 0C18.2 9.7 12 2.8 12 2.8Z"/><path d="M8.8 14.7c.8 1.4 2 2.1 3.5 2.1 1.2 0 2.2-.4 3-1.3"/></svg></div>
+        <div><div class="brand-title">WATER SUPPLY &amp; DEMAND</div><div class="brand-sub">Ginatilan, Cebu · Monitor</div></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="8" rx="1.3"/><rect x="14" y="3" width="7" height="5" rx="1.3"/><rect x="14" y="11" width="7" height="10" rx="1.3"/><rect x="3" y="14" width="8" height="7" rx="1.3"/></svg>Dashboard</button>
+        <button class="nav-btn" data-view="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/><circle cx="12" cy="10" r="1.5"/></svg>System map</button>
+        <button class="nav-btn" data-view="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20h18M5 20v-6l7-10 7 10v6M9 20v-4h6v4"/></svg>Water sources</button>
+        <button class="nav-btn" data-view="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h5"/><path d="M8 2v4M16 2v4"/></svg>Data &amp; records</button>
+        <button class="nav-btn" data-view="monitoring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>Barangay monitoring</button>
+        <button class="nav-btn" data-view="simulation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V5M4 20h17M8 16l4-5 3 2 5-8"/><path d="M16 5h4v4"/></svg>Simulation</button>
+        <button class="nav-btn" data-view="forecast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 17 6-6 4 4 8-9M16 6h5v5M3 21h18"/></svg>Forecasting</button>
+        <button class="nav-btn" data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg>Reports</button>
+        <div class="nav-spacer"></div><div class="nav-label">Administration</div>
+        <button class="nav-btn" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8.6 8.6 0 0 1-1.7 1l-.3 1.8H10l-.3-1.8a8.6 8.6 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8.6 8.6 0 0 1 1.7-1L10 7.5h5.8l.3 1.8a8.6 8.6 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 2Z" transform="translate(-1 -1) scale(.96)"/></svg>Settings</button>
+      </nav>
+      <div class="side-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Demonstration workspace.<br>Sample values are not official municipal data.</span></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar">
+        <div class="top-left"><button class="menu-btn" id="menuBtn" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="crumb">Municipality of Ginatilan <span aria-hidden="true">/</span> <strong id="breadcrumb">Dashboard</strong></div></div>
+        <div class="top-right"><div class="demo-pill"><i class="dot"></i><span id="dataLabel">Illustrative sample data</span></div><div class="user-chip"><span>Administrator</span><span class="avatar">AD</span></div></div>
+      </header>
+      <main>
+        <section class="view active" id="view-dashboard">
+          <div class="page-head"><div><h1>Dashboard overview</h1><p class="subtitle">Modeled water availability and community requirements · click any figure to edit it</p></div><div class="head-actions"><button class="btn" data-goto="reports">View reports</button><button class="btn btn-primary" data-goto="simulation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V5M4 20h17M8 16l4-5 3 2 5-8"/></svg>Run simulation</button></div></div>
+          <div class="metric-grid" id="dashboardMetrics"></div>
+          <div class="two-up">
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply vs. daily demand</h2><p class="panel-sub">Liters per day</p></div></div><div class="chart-box" id="supplyChart"></div></section>
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply status</h2><p class="panel-sub">Low-supply buffer applied</p></div></div><div class="status-wrap" id="dashboardStatus"></div></section>
+          </div>
+          <section class="panel" style="margin-top:13px">
+            <div class="panel-head"><div><h2 class="panel-title">Barangay consumption and consumer records</h2><p class="panel-sub">m³ (cb/m) · consumer counts as of September 2026</p></div><button class="btn" data-goto="monitoring">Open barangay monitoring</button></div>
+            <div class="monitor-grid" id="monitorDashboardMetrics"></div>
+            <div class="panel-head"><div><h2 class="panel-title">Consumption by period</h2><p class="panel-sub">Totals calculated from the provided barangay values · January–August 2026</p></div><select class="monitor-inline-select" id="monitorDashboardPeriod" aria-label="Barangay comparison period"></select></div>
+            <div class="monitor-chart" id="monitorDashboardChart"></div>
+            <p class="panel-sub" id="monitorDashboardRank"></p>
+            <div class="monitor-note" id="monitorDataNotice"></div>
+          </section>
+          <div class="footer-note">Estimates only. Verify local supply, population, and consumption records before operational use.</div>
+        </section>
+
+        <section class="view" id="view-map">
+          <div class="page-head"><div><h1>Ginatilan 3D water system map</h1><p class="subtitle">Explore streets, terrain, mapped boundaries, and verified water-system locations.</p></div><div class="head-actions"><button class="btn" data-goto="sources">Manage source records</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Geographic data and demonstration data are distinct.</strong> Barangay place points and available administrative boundaries use OpenStreetMap records. When no boundary is mapped, search focuses the named place point rather than drawing a boundary. The Street View marker links to the shared Google Maps panorama. Missing boundaries, unlocated water sources, and unverified attractions are not fabricated. Existing water totals remain illustrative until replaced with verified records.</div></div>
+          <div class="map-layout">
+            <aside class="barangay-panel">
+              <div class="panel-sub">BARANGAYS</div><div class="info-label" id="barangayCoverage">Waiting for mapped boundaries…</div>
+              <div class="barangay-list" id="barangayList" aria-label="Barangays"></div>
+            </aside>
+            <section class="map-box">
+              <div class="map-canvas" id="mapCanvas" role="application" aria-label="Interactive map of Ginatilan, Cebu"></div>
+              <div class="map-toolbar">
+                <label class="map-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="mapSearch" list="barangaySearchOptions" placeholder="Search places or barangays" aria-label="Search places or barangays"></label>
+                <datalist id="barangaySearchOptions"></datalist>
+                <select class="map-select" id="mapStyle" aria-label="Map style"><option value="street" selected>Street</option><option value="satellite">Satellite</option><option value="terrain">Terrain</option></select>
+                <div class="map-controls"><button aria-label="Zoom in" id="zoomIn">＋</button><button aria-label="Zoom out" id="zoomOut">−</button><button aria-label="Reset north orientation" id="compassMap"><svg class="compass-arrow" id="compassNeedle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 17 21 12 17 7 21 12 2Z"/></svg></button><button aria-label="Reset camera" id="resetMap">⌂</button><button aria-label="Toggle fullscreen" id="fullscreenMap">⛶</button><button aria-label="Switch between 2D and 3D" id="toggle3d">2D</button></div>
+              </div>
+              <div class="map-status" id="mapStatus" role="status">Loading map…</div>
+              <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="boundaries"> Barangay boundaries &amp; locations</label><label><input type="checkbox" checked data-layer="destinations"> Destinations &amp; Street View</label><label><input type="checkbox" checked data-layer="sources"> Geolocated water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="routes"> Mapped water pipes <i class="map-dot" style="background:#009cff"></i></label></div>
+            </section>
+            <aside class="map-info">
+              <div class="panel"><div class="panel-sub">SELECTED BARANGAY</div><div class="info-value" id="mapSelected">Select a mapped barangay</div><div class="info-label" id="mapSelectedType">Click a boundary or barangay name</div><div class="map-supply-status" id="mapSelectedStatus"></div><div class="map-destination" id="mapSelectedAmount"></div></div>
+              <div class="panel"><div class="panel-sub">MODEL TOTALS</div><div class="info-value" id="mapSupply">—</div><div class="info-label">Illustrative available L/day</div><div class="info-value" id="mapDemand">—</div><div class="info-label">Illustrative demand L/day</div><div class="info-value" id="mapDeficit">—</div><div class="info-label">Modeled balance L/day</div><div class="info-value" id="mapBarangayCount">0 / 14</div><div class="info-label">Mapped barangay boundaries</div><div class="info-value" id="mapShortageCount">—</div><div class="info-label">Barangay statuses with linked records</div></div>
+              <div class="panel"><div class="panel-sub">MAPPED PLACES &amp; STREET VIEW</div><div class="map-destination" id="destinationList">Loading OpenStreetMap places…</div></div>
+              <p class="map-disclaimer">Water-pipe lines show only mapped OpenStreetMap pipe geometry; no routes are inferred from water-source locations. Boundaries, places, imagery, terrain, and map tiles depend on online map data.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-sources">
+          <div class="page-head"><div><h1>Water sources</h1><p class="subtitle">Track modeled source production, available daily volume, storage, and distribution.</p></div><div class="head-actions"><button class="btn btn-primary" id="addSource">＋ Add water source</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Available supply is summed from each record's <strong>daily available</strong> value. Storage capacity is informational and is not added to daily supply; avoid double counting source production and reservoir storage.</div></div>
+          <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Source records</h2><p class="panel-sub" id="sourceCount"></p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="importSources">Import CSV</button><button class="btn" id="exportSources">Export CSV</button></div><input type="file" id="importSourcesFile" accept=".csv,text/csv" hidden></div><div class="table-wrap"><table><thead><tr><th>Source name</th><th>Type</th><th>Daily production</th><th>Available L/day</th><th>Storage m³</th><th>Daily distribution</th><th>Location note</th><th>Coordinates</th><th>Served barangay</th><th>Actions</th></tr></thead><tbody id="sourcesTable"></tbody></table></div></section>
+        </section>
+
+        <section class="view" id="view-records">
+          <div class="page-head"><div><h1>Data &amp; records</h1><p class="subtitle">Manage household-area population and optional daily non-residential demand estimates.</p></div><div class="head-actions"><button class="btn btn-primary" id="addArea">＋ Add area record</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Area names and counts below are fictional examples, not official barangay statistics. Enter distinct records; totals are summed from this table.</div></div>
+          <div class="metric-grid" id="populationMetrics"></div>
+          <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Population by area</h2><p class="panel-sub" id="areaCount"></p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="importAreas">Import CSV</button><button class="btn" id="exportAreas">Export CSV</button></div><input type="file" id="importAreasFile" accept=".csv,text/csv" hidden></div><div class="table-wrap"><table><thead><tr><th>Area / barangay</th><th>Households</th><th>Residents</th><th>Avg. residents / household</th><th>Actions</th></tr></thead><tbody id="areasTable"></tbody></table></div></section>
+          <section class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 class="panel-title">Non-residential demand assumptions</h2><p class="panel-sub">Enter separate daily estimates for commercial establishments and public facilities.</p></div></div><div class="form-grid"><div class="field"><label for="commercial">Commercial demand (L/day)</label><input id="commercial" type="number" min="0" max="100000000" step="100" required></div><div class="field"><label for="publicDemand">Public facilities demand (L/day)</label><input id="publicDemand" type="number" min="0" max="100000000" step="100" required></div></div><div class="form-actions"><button class="btn btn-primary" id="saveOtherDemand">Save other demand</button></div></section>
+          <section class="panel table-panel" style="margin-top:13px"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">School facilities</h2><p class="panel-sub">Reference list · add, edit, or remove schools</p></div></div><button class="btn btn-primary" id="addSchool">＋ Add school</button></div><div class="table-wrap"><table><thead><tr><th>No.</th><th>School name</th><th>Actions</th></tr></thead><tbody id="schoolsTable"></tbody></table></div></section>
+          <section class="panel table-panel" style="margin-top:13px"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Barangays &amp; map locations</h2><p class="panel-sub" id="barangayCount"></p></div></div><button class="btn btn-primary" id="addBarangay">＋ Add barangay</button></div><div class="table-wrap"><table><thead><tr><th>Barangay</th><th>Place type</th><th>Latitude</th><th>Longitude</th><th>Actions</th></tr></thead><tbody id="barangaysTable"></tbody></table></div></section>
+        </section>
+
+        <section class="view" id="view-simulation">
+          <div class="page-head"><div><h1>Supply &amp; demand simulation</h1><p class="subtitle">Explore how drought, population growth, and changing use can affect modeled service adequacy.</p></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Scenario changes are temporary; they do not overwrite the saved source or population records. Results are modeled estimates.</div></div>
+          <div class="two-up">
+            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Simulation setup</h2><p class="panel-sub">Choose a preset, then adjust inputs as needed</p></div></div><div class="scenario-list"><button class="scenario active" data-scenario="normal">Current baseline</button><button class="scenario" data-scenario="drought">Reduced supply</button><button class="scenario" data-scenario="growth">Population growth</button><button class="scenario" data-scenario="combined">Drought + growth</button></div><div class="form-grid">
+            <div class="field"><label for="simSupply">Available supply (L/day)</label><input id="simSupply" type="number" min="0" max="1000000000" step="1000" required></div>
+            <div class="field"><label for="simHouseholds">Households</label><input id="simHouseholds" type="number" min="0" max="10000000" step="1" required></div>
+            <div class="field"><label for="simPopulation">Population (residents)</label><input id="simPopulation" type="number" min="0" max="10000000" step="1" required></div>
+            <div class="field"><label for="simPerPerson">Consumption (L/person/day)</label><input id="simPerPerson" type="number" min="0" max="2000" step="1" required></div>
+            <div class="field"><label for="simOther">Other demand (L/day)</label><input id="simOther" type="number" min="0" max="100000000" step="100" required></div>
+          </div><p class="hint" style="margin:10px 0 0">Changing households adjusts residents using the baseline average residents per household. You can also edit population directly. Residential demand = population × average daily use; total demand includes commercial and public-facility estimates.</p></section>
+            <section class="panel sim-result"><div class="panel-head"><div><h2 class="panel-title">Simulation results</h2><p class="panel-sub">Supply coverage and demand balance</p></div></div><div id="simResult"></div></section>
+          </div>
+          <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Demand formula</h2><p class="panel-sub">Shown for transparency and review</p></div></div><div class="report-copy" id="simFormula"></div></section>
+        </section>
+
+        <section class="view" id="view-forecast">
+          <div class="page-head"><div><h1>Forecasting</h1><p class="subtitle">Estimate future water requirements from adjustable annual growth assumptions.</p></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Forecasts are estimates, not predictions of actual future conditions.</strong> This simple model applies annual assumptions to the current baseline. Real outcomes depend on local conditions and verified data.</div></div>
+          <section class="panel" style="margin-bottom:13px"><div class="panel-head"><div><h2 class="panel-title">Forecast assumptions</h2><p class="panel-sub">Applied as compounded annual rates</p></div></div><div class="form-grid"><div class="field"><label for="popGrowth">Annual population growth (%)</label><input id="popGrowth" type="number" min="-50" max="100" step="0.1" required></div><div class="field"><label for="useGrowth">Annual per-person use change (%)</label><input id="useGrowth" type="number" min="-50" max="100" step="0.1" required></div><div class="field"><label for="supplyChange">Annual supply change (%)</label><input id="supplyChange" type="number" min="-50" max="100" step="0.1" required></div></div><div class="form-actions"><button class="btn btn-primary" id="saveForecast">Update forecast</button></div></section>
+          <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Estimated requirements</h2><p class="panel-sub">Daily volumes at 1-, 5-, and 10-year horizons</p></div></div><span class="type-tag">ESTIMATE ONLY</span></div><div class="table-wrap"><table class="forecast-table"><thead><tr><th>Horizon</th><th>Estimated residents</th><th>Daily demand</th><th>Daily supply</th><th>Balance</th><th>Status</th></tr></thead><tbody id="forecastTable"></tbody></table></div></section>
+          <p class="report-copy" id="forecastSummary" style="margin-top:12px"></p>
+        </section>
+
+        <section class="view" id="view-reports">
+          <div class="report-toolbar" aria-label="Report actions">
+            <button class="btn" id="printReport">Print report</button>
+            <button class="btn btn-primary" id="downloadReport">Download CSV</button>
+          </div>
+          <div id="reportBody"></div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-head"><div><h1>Settings</h1><p class="subtitle">Configure status thresholds and manage locally saved demonstration data.</p></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>This standalone demonstration saves data in this browser only. It has no login, backend, shared database, or connection to municipal systems.</div></div>
+          <div class="settings-grid">
+            <section class="setting-card"><h2>Low-supply threshold</h2><p>When supply exceeds demand, classify the status as low when supply is at or below demand multiplied by this buffer. Demand above supply is always a shortage.</p><div class="field"><label for="threshold">Buffer above demand (%)</label><input id="threshold" type="number" min="0" max="500" step="1" required><span class="hint" id="thresholdHint"></span></div><div class="form-actions"><button class="btn btn-primary" id="saveThreshold">Save threshold</button></div></section>
+            <section class="setting-card"><h2>Consumption assumptions</h2><p>Residential demand is population × daily liters per person. Other demand is added separately.</p><div class="field"><label for="perPerson">Average daily use (L/person/day)</label><input id="perPerson" type="number" min="0" max="2000" step="1" required></div><div class="form-actions"><button class="btn btn-primary" id="savePerPerson">Save consumption</button></div></section>
+            <section class="setting-card"><h2>Data backup and restore</h2><p>Download a JSON copy of all browser records, import a saved backup, or restore the original fictional values.</p><div style="display:grid;gap:8px"><button class="btn" id="backupData">Download JSON backup</button><button class="btn" id="importData">Import JSON backup</button><input type="file" id="importFile" accept="application/json,.json" hidden><button class="btn btn-danger" id="resetData">Restore illustrative demo data</button></div></section>
+            <section class="setting-card"><h2>Data and model definitions</h2><p><strong>Available supply</strong> = sum of source daily available volumes. <strong>Total demand</strong> = residential + commercial + public facility demand. <strong>Balance</strong> = supply − total demand.</p><p style="margin-bottom:0">Storage capacity is not included in daily flow totals. The model does not simulate treatment loss, network leakage, storage dynamics, or daily seasonality.</p></section>
+          </div>
+        </section>
+
+        <section class="view" id="view-monitoring">
+          <div class="page-head"><div><h1>Barangay water monitoring</h1><p class="subtitle">Consumption records, September 2026 consumer counts, and verified source assignments.</p></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><strong>Reference dataset kept separate from the supply-model demo.</strong> Consumption is displayed in m³ (cb/m). The 2026 figure covers January–August only. Consumer counts are as of September 2026. Blank source types, statuses, and remarks were not in the supplied reference.</div></div>
+          <div class="monitor-tabs" role="tablist" aria-label="Barangay data sections">
+            <button class="monitor-tab active" data-monitor-tab="consumption" role="tab" aria-selected="true">Consumption</button>
+            <button class="monitor-tab" data-monitor-tab="consumers" role="tab" aria-selected="false">Consumers</button>
+            <button class="monitor-tab" data-monitor-tab="assignedSources" role="tab" aria-selected="false">Assigned water sources</button>
+            <button class="monitor-tab" data-monitor-tab="monitorReports" role="tab" aria-selected="false">Reports &amp; exports</button>
+          </div>
+          <section class="monitor-panel active" data-monitor-panel="consumption">
+            <div class="monitor-grid" id="monitorPeriodMetrics"></div>
+            <section class="panel table-panel">
+              <div class="monitor-toolbar"><div><h2 class="panel-title">Water consumption by barangay</h2><p class="panel-sub" id="monitorConsumptionCount"></p></div><div class="monitor-tools"><input id="monitorConsumptionSearch" type="search" placeholder="Search barangay..." aria-label="Search consumption barangays"><select id="monitorYearFilter" aria-label="Filter consumption records by year"></select><button class="btn btn-primary" data-monitor-add="consumption">＋ Add record</button><button class="btn" data-monitor-export="consumption">Export CSV</button></div></div>
+              <div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay name</th><th class="monitor-number">2023 (cb/m)</th><th class="monitor-number">2024 (cb/m)</th><th class="monitor-number">2025 (cb/m)</th><th class="monitor-number">Jan–Aug 2026 (cb/m)</th><th class="monitor-number">Total (cb/m)</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="monitorConsumptionRows"></tbody><tfoot id="monitorConsumptionTotals"></tfoot></table></div>
+            </section>
+            <section class="panel monitor-history"><div class="panel-head"><div><h2 class="panel-title">Consumption history by barangay</h2><p class="panel-sub">Review all reported periods for one barangay</p></div><select class="monitor-inline-select" id="monitorHistorySelect" aria-label="Select barangay consumption history"></select></div><div id="monitorHistory"></div></section>
+            <section class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 class="panel-title">Compare periods</h2><p class="panel-sub">Overall consumption · m³ (cb/m)</p></div></div><div class="monitor-chart" id="monitorCompareChart"></div></section>
+          </section>
+          <section class="monitor-panel" data-monitor-panel="consumers">
+            <div class="monitor-grid" id="monitorConsumerMetrics"></div>
+            <section class="panel table-panel"><div class="monitor-toolbar"><div><h2 class="panel-title">Consumers per barangay · as of September 2026</h2><p class="panel-sub">Totals are calculated from the records shown.</p></div><div class="monitor-tools"><input id="monitorConsumerSearch" type="search" placeholder="Search barangay..." aria-label="Search consumer records"><button class="btn btn-primary" data-monitor-add="consumers">＋ Add record</button><button class="btn" data-monitor-export="consumers">Export CSV</button></div></div><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay name</th><th class="monitor-number">Number of consumers</th><th>Reference date</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="monitorConsumerRows"></tbody><tfoot id="monitorConsumerTotals"></tfoot></table></div></section>
+          </section>
+          <section class="monitor-panel" data-monitor-panel="assignedSources">
+            <section class="panel table-panel"><div class="monitor-toolbar"><div><h2 class="panel-title">Water sources assigned to each barangay</h2><p class="panel-sub" id="monitorSourceCount"></p></div><div class="monitor-tools"><input id="monitorSourceSearch" type="search" placeholder="Search source or barangay..." aria-label="Search water sources"><select id="monitorSourceFilter" aria-label="Filter sources by barangay"></select><button class="btn btn-primary" data-monitor-add="assignedSources">＋ Add source</button><button class="btn" data-monitor-export="assignedSources">Export CSV</button></div></div><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay name</th><th>Water source name</th><th>Type</th><th>Status</th><th>Remarks</th><th>Actions</th></tr></thead><tbody id="monitorSourceRows"></tbody></table></div></section>
+            <section class="panel monitor-history"><div class="panel-head"><div><h2 class="panel-title">Sources by selected barangay</h2><p class="panel-sub">Only reference-listed assignments are shown.</p></div><select class="monitor-inline-select" id="monitorSourceHistorySelect" aria-label="Select barangay sources"></select></div><div id="monitorSourceHistory"></div></section>
+          </section>
+          <section class="monitor-panel" data-monitor-panel="monitorReports">
+            <div class="page-head"><div><h2 class="panel-title">Barangay data reports</h2><p class="panel-sub">Print this page or export the records to CSV or Excel.</p></div><div class="head-actions monitor-actions"><button class="btn" id="monitorPrint">Print / Save PDF</button><button class="btn" id="monitorExportAllCsv">Export all CSV</button><button class="btn btn-primary" id="monitorExportExcel">Export Excel</button></div></div>
+            <div class="monitor-note" id="monitorReportDataNotice"></div>
+            <section class="monitor-report-section"><h2>Water consumption totals · m³ (cb/m)</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Period</th><th class="monitor-number">Total consumption</th></tr></thead><tbody id="monitorReportPeriodTotals"></tbody></table></div></section>
+            <section class="monitor-report-section"><h2>Water consumption per barangay</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay</th><th>2023 (cb/m)</th><th>2024 (cb/m)</th><th>2025 (cb/m)</th><th>Jan–Aug 2026 (cb/m)</th><th>Total (cb/m)</th><th>Remarks</th></tr></thead><tbody id="monitorReportConsumption"></tbody></table></div></section>
+            <section class="monitor-report-section"><h2>Consumers · as of September 2026</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay</th><th>Consumers</th><th>Reference date</th><th>Remarks</th></tr></thead><tbody id="monitorReportConsumers"></tbody></table></div></section>
+            <section class="monitor-report-section"><h2>Water sources assigned by barangay</h2><div class="table-wrap"><table class="monitor-table"><thead><tr><th>Barangay</th><th>Water source</th><th>Type</th><th>Status</th><th>Remarks</th></tr></thead><tbody id="monitorReportSources"></tbody></table></div></section>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal"><div class="modal-head"><div><h2 id="modalTitle">Add record</h2><p id="modalSub">Enter values for this demonstration model.</p></div><button class="close-btn" id="modalClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><form id="recordForm"><div id="modalFields"></div><div class="form-actions"><button type="button" class="btn" id="modalCancel">Cancel</button><button type="submit" class="btn btn-primary" id="modalSave">Save record</button></div></form></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop monitor-modal" id="monitorModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="monitorModalTitle">
+    <div class="modal"><div class="modal-head"><div><h2 id="monitorModalTitle">Add record</h2><p id="monitorModalSub">Enter verified reference data.</p></div><button class="close-btn" id="monitorModalClose" aria-label="Close">×</button></div><form id="monitorRecordForm"><div id="monitorModalFields"></div><div class="form-actions"><button type="button" class="btn" id="monitorModalCancel">Cancel</button><button type="submit" class="btn btn-primary">Save record</button></div></form></div>
+  </div>
+  <script src="../static/js/core/constants.js"></script>
+  <script src="../static/js/core/utils.js"></script>
+  <script src="../static/js/components/toast.js"></script>
+  <script src="../static/js/components/download.js"></script>
+  <script src="../static/js/components/csv.js"></script>
+  <script src="../static/js/core/state.js"></script>
+  <script src="../static/js/core/mapStore.js"></script>
+  <script src="../static/js/core/navigation.js"></script>
+  <script src="../static/js/components/icons.js"></script>
+  <script src="../static/js/components/cards.js"></script>
+  <script src="../static/js/components/modal.js"></script>
+  <script src="../static/js/pages/dashboard.js"></script>
+  <script src="../static/js/pages/waterSources.js"></script>
+  <script src="../static/js/pages/dataRecords.js"></script>
+  <script src="../static/js/pages/simulation.js"></script>
+  <script src="../static/js/pages/forecasting.js"></script>
+  <script src="../static/js/pages/reports.js"></script>
+  <script src="../static/js/pages/settings.js"></script>
+  <script src="../static/js/pages/barangayMonitoring.js"></script>
+  <script src="../static/js/pages/systemMap/mapCore.js"></script>
+  <script src="../static/js/pages/systemMap/mapData.js"></script>
+  <script src="../static/js/pages/systemMap/mapUI.js"></script>
+  <script src="../static/js/core/app.js"></script>
+</body>
+</html>
