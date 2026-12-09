@@ -488,6 +488,113 @@
   }
 </style>
 <style>
+  #view-simulation { max-width: 1280px; margin: 0 auto; }
+  #view-simulation .simulation-hero {
+    position: relative; display: flex; min-height: 184px; align-items: center; overflow: hidden;
+    margin-bottom: 16px; padding: 27px 31px; border: 1px solid #1b6e91; border-radius: 18px;
+    color: #fff; background: linear-gradient(112deg, #123f70 0%, #126b91 55%, #1ba0a2 100%);
+    box-shadow: 0 14px 32px rgb(22 85 128 / 16%); animation: simulation-rise .42s ease-out both;
+  }
+  #view-simulation .simulation-hero::before, #view-simulation .simulation-hero::after {
+    position: absolute; content: ""; pointer-events: none; border: 1px solid rgb(255 255 255 / 14%); border-radius: 50%;
+  }
+  #view-simulation .simulation-hero::before { top: -190px; right: 90px; width: 330px; height: 330px; box-shadow: 0 0 0 23px rgb(255 255 255 / 4%), 0 0 0 49px rgb(255 255 255 / 3%); }
+  #view-simulation .simulation-hero::after { right: 20%; bottom: -123px; width: 56%; height: 150px; border-color: rgb(255 255 255 / 12%); transform: rotate(-5deg); }
+  #view-simulation .simulation-hero-copy { position: relative; z-index: 1; max-width: min(660px, calc(100% - 305px)); }
+  #view-simulation .simulation-hero-kicker { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 9px; color: #c5f5f0; font-size: 10px; font-weight: 800; letter-spacing: 1.15px; text-transform: uppercase; }
+  #view-simulation .simulation-hero-kicker svg { width: 17px; height: 17px; }
+  #view-simulation .simulation-hero h1 { color: #fff; font-size: clamp(24px, 2.7vw, 34px); font-weight: 780; letter-spacing: -.8px; }
+  #view-simulation .simulation-hero .subtitle { max-width: 570px; margin-top: 8px; color: rgb(241 255 255 / 82%); font-size: 12px; line-height: 1.55; }
+  #view-simulation .simulation-hero-art { position: absolute; z-index: 0; top: 50%; right: 22px; width: 250px; transform: translateY(-50%); animation: simulation-float 5s ease-in-out infinite; }
+  #view-simulation .simulation-hero-art svg { display: block; width: 100%; height: auto; }
+  #view-simulation .notice { margin-bottom: 16px; padding: 13px 15px; border-color: #cee9ef; border-radius: 11px; color: #4b7086; background: linear-gradient(100deg, #eff9fc, #f8fcff); font-size: 11px; }
+  #view-simulation .notice svg { width: 17px; height: 17px; color: #1689a3; }
+  #view-simulation .two-up { align-items: stretch; gap: 16px; margin-bottom: 16px; }
+  #view-simulation .two-up > .panel, #view-simulation .simulation-formula {
+    padding: 20px; border-color: #dcebf0; border-radius: 17px; box-shadow: 0 10px 28px rgb(25 74 105 / 7%);
+  }
+  #view-simulation .simulation-setup { background: linear-gradient(155deg, #fff 0%, #fff 68%, #f7fcfd 100%); }
+  #view-simulation .panel-head { align-items: center; margin-bottom: 17px; }
+  #view-simulation .panel-title { color: #20415b; font-size: 15px; letter-spacing: -.15px; }
+  #view-simulation .panel-sub { margin-top: 5px; color: #7d95a4; font-size: 10px; }
+  #view-simulation .simulation-card-icon { display: grid; width: 39px; height: 39px; flex: none; place-items: center; border: 1px solid #d5edf0; border-radius: 12px; color: #16839a; background: linear-gradient(145deg, #e8f8f8, #f0f8ff); }
+  #view-simulation .simulation-card-icon svg { width: 20px; height: 20px; }
+  #view-simulation .setup-icon { color: #267caa; background: linear-gradient(145deg, #eaf3ff, #f0faff); }
+  #view-simulation .result-icon { color: #16898d; }
+  #view-simulation .formula-icon { color: #277b9d; }
+  #view-simulation .scenario-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0 0 19px; }
+  #view-simulation .scenario {
+    display: flex; min-height: 42px; align-items: center; justify-content: flex-start; gap: 8px; padding: 8px 10px;
+    border: 1px solid #dce9ef; border-radius: 11px; color: #587386;
+    background: linear-gradient(145deg, #fff, #f9fcfd); box-shadow: 0 2px 6px rgb(33 82 110 / 3%);
+    font-size: 10px; font-weight: 750; text-align: left; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, color .16s ease, background .16s ease;
+  }
+  #view-simulation .scenario svg { width: 17px; height: 17px; flex: none; color: #6b9cad; }
+  #view-simulation .scenario:hover { border-color: #9dcfd6; color: #176e87; background: #f0fbfc; box-shadow: 0 5px 12px rgb(31 111 135 / 9%); transform: translateY(-1px); }
+  #view-simulation .scenario.active { border-color: #70bcc8; color: #115c78; background: linear-gradient(120deg, #e5f7fb, #effaf8); box-shadow: inset 0 0 0 1px rgb(67 160 178 / 8%), 0 4px 11px rgb(31 111 135 / 8%); }
+  #view-simulation .scenario.active svg { color: #0f879d; }
+  #view-simulation .scenario:focus-visible { outline: 3px solid rgb(39 159 181 / 24%); outline-offset: 2px; }
+  #view-simulation .form-grid { gap: 14px 13px; }
+  #view-simulation .form-grid > .field:last-child { grid-column: 1 / -1; }
+  #view-simulation .field { gap: 7px; }
+  #view-simulation .field label { color: #4a687b; font-size: 11px; font-weight: 750; }
+  #view-simulation .field input { height: 42px; padding: 0 11px; border-color: #d6e6ec; border-radius: 10px; color: #23465d; background: #fbfdfe; font-size: 12px; transition: border-color .16s ease, box-shadow .16s ease, background .16s ease; }
+  #view-simulation .field input:hover { border-color: #add4dd; background: #fff; }
+  #view-simulation .field input:focus { border-color: #38a0b2; background: #fff; box-shadow: 0 0 0 3px rgb(39 170 189 / 13%); }
+  #view-simulation .simulation-hint { margin-top: 15px !important; padding: 11px 13px; border-left: 3px solid #65b9c3; border-radius: 0 10px 10px 0; color: #648193; background: #f1f9fb; font-size: 10px; line-height: 1.6; }
+  #view-simulation .sim-result { position: relative; display: block; min-height: 100%; overflow: hidden; padding: 20px; border-color: #d3e8ed; border-radius: 17px; background: linear-gradient(150deg, #fff 12%, #f2fafb 100%); box-shadow: 0 10px 28px rgb(25 74 105 / 8%); }
+  #view-simulation .sim-result::after { position: absolute; right: -80px; bottom: -145px; width: 260px; height: 260px; border: 1px solid rgb(45 150 164 / 11%); border-radius: 50%; box-shadow: 0 0 0 18px rgb(45 150 164 / 4%), 0 0 0 38px rgb(45 150 164 / 3%); content: ""; pointer-events: none; }
+  #view-simulation .sim-result > * { position: relative; z-index: 1; }
+  #view-simulation .sim-result .panel-head { margin-bottom: 19px; }
+  #view-simulation #simResult { min-height: 270px; }
+  #view-simulation .badge { padding: 7px 10px; border: 1px solid transparent; font-size: 10px; }
+  #view-simulation .badge.sufficient { border-color: #c7eadd; color: #157052; background: #eaf8f1; }
+  #view-simulation .badge.low { border-color: #f0dfbb; color: #8d651b; background: #fff7e8; }
+  #view-simulation .badge.shortage { border-color: #f1d0d1; color: #ad4249; background: #fff1f1; }
+  #view-simulation .result-number { margin-top: 18px; font-size: clamp(36px, 3.2vw, 46px); font-weight: 820; letter-spacing: -1.6px; line-height: 1.08; font-variant-numeric: tabular-nums; }
+  #view-simulation .result-text { margin-top: 6px; color: #738d9c; font-size: 11px; }
+  #view-simulation .progress { height: 12px; margin: 20px 0 9px; border: 1px solid #e1ecef; background: #edf4f6; box-shadow: inset 0 1px 2px rgb(28 69 89 / 5%); }
+  #view-simulation .progress span { position: relative; overflow: hidden; box-shadow: 0 0 12px rgb(32 156 155 / 22%); transition: width .55s cubic-bezier(.2,.7,.2,1); }
+  #view-simulation .progress span::after { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 42%) 48%, transparent 76%); content: ""; animation: simulation-shimmer 2.8s ease-in-out infinite; }
+  #view-simulation .progress-meta { color: #6e8998; font-size: 10px; }
+  #view-simulation .progress-meta strong { color: #245c72; font-variant-numeric: tabular-nums; }
+  #view-simulation .result-note { margin-top: 17px; padding: 13px 14px; border: 1px solid #deedf0; border-radius: 12px; color: #557386; background: rgb(255 255 255 / 83%); box-shadow: 0 4px 12px rgb(37 93 111 / 4%); font-size: 10px; line-height: 1.65; }
+  #view-simulation .result-note strong { color: #24576e; }
+  #view-simulation .simulation-formula { margin-top: 0; background: linear-gradient(135deg, #fff, #f7fbfd); }
+  #view-simulation #simFormula { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  #view-simulation #simFormula p { margin: 0; padding: 14px 15px; border: 1px solid #e0edf1; border-left: 3px solid #4babc0; border-radius: 0 11px 11px 0; color: #557184; background: #f8fbfc; font-size: 11px; line-height: 1.65; }
+  #view-simulation #simFormula p:nth-child(2) { border-left-color: #42aaa3; }
+  #view-simulation #simFormula p strong { color: #176d84; font-weight: 800; }
+  @keyframes simulation-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes simulation-float { 0%, 100% { transform: translateY(-50%); } 50% { transform: translateY(calc(-50% - 5px)); } }
+  @keyframes simulation-shimmer { 0%, 40% { transform: translateX(-120%); } 78%, 100% { transform: translateX(120%); } }
+  @media (max-width: 900px) {
+    #view-simulation .simulation-hero-art { right: -13px; width: 200px; opacity: .76; }
+    #view-simulation .simulation-hero-copy { max-width: min(72%, calc(100% - 245px)); }
+  }
+  @media (max-width: 760px) {
+    #view-simulation .simulation-hero { min-height: 170px; padding: 23px; }
+    #view-simulation .simulation-hero-art { right: 6px; width: 190px; opacity: .58; }
+    #view-simulation .simulation-hero-copy { max-width: min(100%, calc(100% - 225px)); }
+    #view-simulation .sim-result { min-height: 0; }
+  }
+  @media (max-width: 520px) {
+    #view-simulation .simulation-hero { min-height: 190px; flex-direction: row; padding: 22px 17px; }
+    #view-simulation .simulation-hero-copy { max-width: 100%; }
+    #view-simulation .simulation-hero-art { display: none; }
+    #view-simulation .simulation-hero h1 { max-width: 330px; font-size: 24px; }
+    #view-simulation .simulation-hero .subtitle { max-width: 300px; font-size: 11px; }
+    #view-simulation .two-up > .panel, #view-simulation .simulation-formula { padding: 16px; }
+    #view-simulation .scenario { min-height: 40px; gap: 6px; padding: 7px; font-size: 9px; }
+    #view-simulation .scenario svg { width: 15px; height: 15px; }
+    #view-simulation .sim-result { padding: 16px; }
+    #view-simulation #simFormula { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #view-simulation *, #view-simulation *::before, #view-simulation *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  }
+</style>
+<style>
   #view-forecast { max-width: 1280px; margin: 0 auto; }
   #view-forecast .forecast-hero {
     position: relative; display: flex; min-height: 184px; align-items: center; overflow: hidden;
@@ -801,19 +908,51 @@
         </section>
 
         <section class="view" id="view-simulation">
-          <div class="page-head"><div><h1>Supply &amp; demand simulation</h1><p class="subtitle">Explore how drought, population growth, and changing use can affect modeled service adequacy.</p></div></div>
+          <div class="page-head simulation-hero">
+            <div class="simulation-hero-copy">
+              <span class="simulation-hero-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3C9.4 6.7 6.5 9.9 6.5 14a5.5 5.5 0 0 0 11 0C17.5 9.9 14.6 6.7 12 3Z"/><path d="M9.5 14.5a2.8 2.8 0 0 0 2.8 2.8"/></svg>Water resilience planner</span>
+              <h1>Supply &amp; demand simulation</h1>
+              <p class="subtitle">Explore how drought, population growth, and changing use can affect modeled service adequacy.</p>
+            </div>
+            <div class="simulation-hero-art" aria-hidden="true">
+              <svg viewBox="0 0 260 180" fill="none">
+                <circle cx="174" cy="82" r="68" fill="url(#simulationOrb)"/>
+                <path d="M42 120c20-13 37-13 57 0s37 13 57 0 37-13 57 0 37 13 57 0" stroke="white" stroke-opacity=".72" stroke-width="3" stroke-linecap="round"/>
+                <path d="M31 143c20-13 37-13 57 0s37 13 57 0 37-13 57 0 37 13 57 0" stroke="white" stroke-opacity=".42" stroke-width="3" stroke-linecap="round"/>
+                <path d="M174 35c-12 17-20 27-20 38a20 20 0 0 0 40 0c0-11-8-21-20-38Z" fill="white" fill-opacity=".92"/>
+                <path d="M166 73c2 5 7 8 12 8" stroke="#38A8BF" stroke-width="3" stroke-linecap="round"/>
+                <defs><radialGradient id="simulationOrb" cx="0" cy="0" r="1" gradientTransform="matrix(68 68 -68 68 174 82)" gradientUnits="userSpaceOnUse"><stop stop-color="#B8F4F4" stop-opacity=".72"/><stop offset="1" stop-color="#B8F4F4" stop-opacity="0"/></radialGradient></defs>
+              </svg>
+            </div>
+          </div>
           <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Scenario changes are temporary; they do not overwrite the saved source or population records. Results are modeled estimates.</div></div>
           <div class="two-up">
-            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Simulation setup</h2><p class="panel-sub">Choose a preset, then adjust inputs as needed</p></div></div><div class="scenario-list"><button class="scenario active" data-scenario="normal">Current baseline</button><button class="scenario" data-scenario="drought">Reduced supply</button><button class="scenario" data-scenario="growth">Population growth</button><button class="scenario" data-scenario="combined">Drought + growth</button></div><div class="form-grid">
+            <section class="panel simulation-setup">
+              <div class="panel-head"><div><h2 class="panel-title">Simulation setup</h2><p class="panel-sub">Choose a preset, then adjust inputs as needed</p></div><span class="simulation-card-icon setup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span></div>
+              <div class="scenario-list">
+                <button class="scenario active" data-scenario="normal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3C9.4 6.7 6.5 9.9 6.5 14a5.5 5.5 0 0 0 11 0C17.5 9.9 14.6 6.7 12 3Z"/></svg>Current baseline</button>
+                <button class="scenario" data-scenario="drought"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 17h16M7 17a5 5 0 0 1 10 0M12 3v3M5.5 6.5l2 2M18.5 6.5l-2 2"/></svg>Reduced supply</button>
+                <button class="scenario" data-scenario="growth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 10 12l4 4 6-9"/><path d="M15 7h5v5"/></svg>Population growth</button>
+                <button class="scenario" data-scenario="combined"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16M7 17a5 5 0 0 1 10 0M12 3v3M5.5 6.5l2 2M18.5 6.5l-2 2"/><path d="m8 11 3-3 2 2 3-4"/></svg>Drought + growth</button>
+              </div>
+              <div class="form-grid">
             <div class="field"><label for="simSupply">Available supply (L/day)</label><input id="simSupply" type="number" min="0" max="1000000000" step="1000" required></div>
             <div class="field"><label for="simHouseholds">Households</label><input id="simHouseholds" type="number" min="0" max="10000000" step="1" required></div>
             <div class="field"><label for="simPopulation">Population (residents)</label><input id="simPopulation" type="number" min="0" max="10000000" step="1" required></div>
             <div class="field"><label for="simPerPerson">Consumption (L/person/day)</label><input id="simPerPerson" type="number" min="0" max="2000" step="1" required></div>
             <div class="field"><label for="simOther">Other demand (L/day)</label><input id="simOther" type="number" min="0" max="100000000" step="100" required></div>
-          </div><p class="hint" style="margin:10px 0 0">Changing households adjusts residents using the baseline average residents per household. You can also edit population directly. Residential demand = population × average daily use; total demand includes commercial and public-facility estimates.</p></section>
-            <section class="panel sim-result"><div class="panel-head"><div><h2 class="panel-title">Simulation results</h2><p class="panel-sub">Supply coverage and demand balance</p></div></div><div id="simResult"></div></section>
+              </div>
+              <p class="hint simulation-hint" style="margin:10px 0 0">Changing households adjusts residents using the baseline average residents per household. You can also edit population directly. Residential demand = population × average daily use; total demand includes commercial and public-facility estimates.</p>
+            </section>
+            <section class="panel sim-result">
+              <div class="panel-head"><div><h2 class="panel-title">Simulation results</h2><p class="panel-sub">Supply coverage and demand balance</p></div><span class="simulation-card-icon result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17M8 15l4-5 3 3 5-7"/><path d="M16 6h4v4"/></svg></span></div>
+              <div id="simResult"></div>
+            </section>
           </div>
-          <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Demand formula</h2><p class="panel-sub">Shown for transparency and review</p></div></div><div class="report-copy" id="simFormula"></div></section>
+          <section class="panel simulation-formula">
+            <div class="panel-head"><div><h2 class="panel-title">Demand formula</h2><p class="panel-sub">Shown for transparency and review</p></div><span class="simulation-card-icon formula-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span></div>
+            <div class="report-copy" id="simFormula"></div>
+          </section>
         </section>
 
         <section class="view" id="view-forecast">
