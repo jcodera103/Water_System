@@ -1,0 +1,11 @@
+$dir = 'C:\Users\jerrymaya.codera\Documents\Water_System\water_backend'
+$url = 'http://127.0.0.1:8000'
+
+try {
+    Invoke-WebRequest $url -TimeoutSec 2 -UseBasicParsing | Out-Null
+} catch {
+    Start-Process python -ArgumentList @('-m','uvicorn','main:app','--reload','--host','127.0.0.1','--port','8000') -WorkingDirectory $dir
+    Start-Sleep -Seconds 2
+}
+
+Start-Process $url

@@ -433,7 +433,6 @@
             <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Supply status</h2><p class="panel-sub">Based on the configured low-supply buffer</p></div></div><div class="status-wrap" id="dashboardStatus"></div></section>
           </div>
           <div class="lower-grid">
-            <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Water source overview</h2><p class="panel-sub">Edit daily available volume; blank values count as zero</p></div><button class="btn" id="manageDashboardSources">Manage sources</button></div><div id="sourceOverview"></div></section>
             <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Quick actions</h2><p class="panel-sub">Update the assumptions behind this view</p></div></div><div class="quick-list">
               <button class="quick-item" id="quickManageSources"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 20v-6l7-10 7 10v6"/></svg></span><span><span class="quick-title">Update water sources</span><span class="quick-sub">Manage database source records</span></span></button>
               <button class="quick-item" data-goto="settings"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10H3zM9 20v-8h6v8"/></svg></span><span><span class="quick-title">Update population</span><span class="quick-sub">Adjust the residents-per-household setting</span></span></button>
@@ -545,6 +544,7 @@
           <div class="page-head"><div><h1>Water sources</h1><p class="subtitle">Track modeled source production, available daily volume, storage, and distribution.</p></div><div class="head-actions"><button class="btn btn-primary" id="addSource">＋ Add water source</button></div></div>
           <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Available supply is summed from each record's <strong>daily available</strong> value. Storage capacity is informational and is not added to daily supply; avoid double counting source production and reservoir storage.</div></div>
           <section class="panel table-panel"><div class="table-toolbar"><div class="panel-head"><div><h2 class="panel-title">Source records</h2><p class="panel-sub" id="sourceCount"></p></div></div><button class="btn" id="exportSources">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Source name</th><th>Type</th><th>Daily production</th><th>Available L/day</th><th>Storage m³</th><th>Daily distribution</th><th>Location note</th><th>Coordinates</th><th>Served barangay</th><th>Actions</th></tr></thead><tbody id="sourcesTable"></tbody></table></div></section>
+          <section class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 class="panel-title">Water source overview</h2><p class="panel-sub">Edit daily available volume; blank values count as zero</p></div><button class="btn" id="manageDashboardSources">Manage sources</button></div><div id="sourceOverview"></div></section>
         </section>
 
         <section class="view" id="view-records">
@@ -1049,6 +1049,7 @@
           }
           dashboardData = { loaded: true, error: "", sources, households, facilities };
           renderDashboard();
+          renderSourceOverview();
           setDataLabel();
           return true;
         } catch (error) {
@@ -1056,6 +1057,7 @@
           dashboardData.loaded = false;
           dashboardData.error = error instanceof Error ? error.message : String(error);
           renderDashboard();
+          renderSourceOverview();
           setDataLabel();
           return false;
         }
@@ -1122,6 +1124,21 @@
         }
       }
 
+      function renderSourceOverview() {
+        const overview = document.getElementById("sourceOverview");
+        if (!dashboardData.loaded) {
+          overview.innerHTML = `<div class="empty">${html(dashboardData.error || "Loading source records…")}</div>`;
+          return;
+        }
+        overview.innerHTML = dashboardData.sources.length
+          ? `<div class="table-wrap"><table class="dashboard-volume-table"><thead><tr><th>Source</th><th>Barangay</th><th>Daily volume (L/day)</th><th>Saved value</th><th>Actions</th></tr></thead><tbody>${dashboardData.sources.map(source => {
+            const value = source.available_lpd;
+            const valueEntered = value !== null && value !== undefined && value !== "";
+            return `<tr><td><strong>${html(source.name)}</strong></td><td>${html(source.barangay || "—")}</td><td><input class="dashboard-volume-input" type="number" min="0" max="1000000000" step="1" value="${valueEntered ? html(value) : ""}" placeholder="No volume entered" aria-label="Daily available volume for ${html(source.name)}" data-source-volume="${html(source.id)}"></td><td><span class="dashboard-volume-status">${valueEntered ? `${num(value)} L/day` : "No volume entered"}</span></td><td><div class="actions"><button class="btn" data-save-source-volume="${html(source.id)}">Save volume</button><button class="icon-btn" data-edit-dashboard-source="${html(source.id)}" aria-label="Edit ${html(source.name)}" title="Edit source details">✎</button></div></td></tr>`;
+          }).join("")}</tbody></table></div>`
+          : '<div class="empty">No source records are available from the backend.</div>';
+      }
+
       function renderDashboard() {
         const notice = document.querySelector("#dashboardDataNotice > div");
         if (!dashboardData.loaded) {
@@ -1135,7 +1152,6 @@
             metric("Households & average use", "—", "households · residents/day basis", "Waiting for backend records", "people", "");
           document.getElementById("dashboardStatus").innerHTML = `<div class="empty">${html(dashboardData.error || "Loading dashboard data…")}</div>`;
           document.getElementById("supplyChart").innerHTML = `<div class="empty">${html(dashboardData.error || "Loading dashboard data…")}</div>`;
-          document.getElementById("sourceOverview").innerHTML = `<div class="empty">${html(dashboardData.error || "Loading source records…")}</div>`;
           document.getElementById("facilityDemandOverview").innerHTML = `<div class="empty">${html(dashboardData.error || "Loading facility records…")}</div>`;
           renderMonitorDashboard();
           return;
@@ -1151,13 +1167,6 @@
         const color = t.status === "shortage" ? "var(--red)" : t.status === "low" ? "var(--orange)" : "var(--green)";
         document.getElementById("dashboardStatus").innerHTML = `<div>${badge(t.status)}<div class="status-number" style="color:${color}">${t.balance < 0 ? "−" : ""}${short(Math.abs(t.balance))}</div><div class="status-caption">L/day ${t.balance < 0 ? "estimated shortfall" : "remaining balance"}</div><p class="status-explain">${statusExplanation(t)}</p></div>`;
         renderSupplyChart(t);
-        document.getElementById("sourceOverview").innerHTML = dashboardData.sources.length
-          ? `<div class="table-wrap"><table class="dashboard-volume-table"><thead><tr><th>Source</th><th>Barangay</th><th>Daily volume (L/day)</th><th>Saved value</th><th>Actions</th></tr></thead><tbody>${dashboardData.sources.map(source => {
-            const value = source.available_lpd;
-            const valueEntered = value !== null && value !== undefined && value !== "";
-            return `<tr><td><strong>${html(source.name)}</strong></td><td>${html(source.barangay || "—")}</td><td><input class="dashboard-volume-input" type="number" min="0" max="1000000000" step="1" value="${valueEntered ? html(value) : ""}" placeholder="No volume entered" aria-label="Daily available volume for ${html(source.name)}" data-source-volume="${html(source.id)}"></td><td><span class="dashboard-volume-status">${valueEntered ? `${num(value)} L/day` : "No volume entered"}</span></td><td><div class="actions"><button class="btn" data-save-source-volume="${html(source.id)}">Save volume</button><button class="icon-btn" data-edit-dashboard-source="${html(source.id)}" aria-label="Edit ${html(source.name)}" title="Edit source details">✎</button></div></td></tr>`;
-          }).join("")}</tbody></table></div>`
-          : '<div class="empty">No source records are available from the backend.</div>';
         document.getElementById("facilityDemandOverview").innerHTML = dashboardData.facilities.length
           ? `<div class="table-wrap"><table class="dashboard-volume-table"><thead><tr><th>Facility</th><th>Category</th><th>Barangay</th><th>Daily demand (L/day)</th><th>Saved value</th><th>Action</th></tr></thead><tbody>${dashboardData.facilities.map(facility => {
             const value = facility.daily_demand_lpd;
@@ -1374,6 +1383,7 @@
         document.getElementById("sourceCount").textContent = `${state.sources.length} record${state.sources.length === 1 ? "" : "s"} · ${num(sum(state.sources, "available"))} L/day available`;
         document.getElementById("sourcesTable").innerHTML = state.sources.length ? state.sources.map(source =>
           `<tr><td><strong>${html(source.name)}</strong></td><td><span class="type-tag">${html(source.type)}</span></td><td>${num(source.production)} L/day</td><td>${num(source.available)} L/day</td><td>${num(source.storage)} m³</td><td>${num(source.distribution)} L/day</td><td>${html(source.location || "—")}</td><td>${source.latitude !== "" && source.latitude !== null && source.latitude !== undefined && source.longitude !== "" && source.longitude !== null && source.longitude !== undefined ? html(`${source.latitude}, ${source.longitude}`) : "—"}</td><td>${html(source.barangay || "—")}</td><td><div class="actions"><button class="icon-btn" aria-label="Edit ${html(source.name)}" data-edit-source="${html(source.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg></button><button class="icon-btn delete" aria-label="Delete ${html(source.name)}" data-delete-source="${html(source.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></td></tr>`).join("") : '<tr><td colspan="10" class="empty">No source records. Add a source to get started.</td></tr>';
+        renderSourceOverview();
       }
 
       function renderRecords() {
