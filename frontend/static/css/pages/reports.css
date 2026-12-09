@@ -5,3 +5,89 @@
 .report-copy { color: #566a83; font-size: 10px; line-height: 1.65; }
 .report-copy h3 { margin: 15px 0 4px; color: #293d59; font-size: 11px; }
 .report-copy p { margin: 6px 0; }
+
+.report-toolbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+.water-report { max-width: none; margin: 0 auto; color: #202124; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.water-report-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.water-report-title h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.2; font-weight: 800;  color:#0f1f3d, }
+.water-report-title p { margin: 0; color: #5b6b82; font-size: 11px; }
+.report-status { flex: 0 0 auto; margin-top: 2px; border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 650; }
+.report-status.sufficient { background: #dff3e6; color: #176b32; }
+.report-status.deficit { background: #fde2e1; color: #9c2d27; }
+.report-kpis, .report-summaries { display: grid; gap: 10px; }
+.report-kpis { grid-template-columns: repeat(4, 1fr); margin-bottom: 12px; }
+.report-kpi { min-height: 82px; box-sizing: border-box; border-radius: 10px; background: #f1f1f1; padding: 16px 18px; }
+.report-kpi-label { display: block; margin-bottom: 7px; color: #70757a; font-size: 13px; }
+.report-kpi-value { display: block; font-size: 24px; line-height: 1.05; font-weight: 600; }
+.report-kpi-caption { display: block; margin-top: 6px; color: #70757a; font-size: 13px; }
+.report-positive { color: #1e7e34 !important; }
+.report-negative { color: #b42318 !important; }
+.coverage-track { width: 100%; height: 6px; margin-top: 12px; overflow: hidden; border-radius: 999px; background: #dfe3e8; }
+.coverage-fill { height: 100%; border-radius: 999px; background: #2a7de1; }
+.report-charts { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 12px; margin-bottom: 12px; }
+.report-card { box-sizing: border-box; border: 1px solid #e0e0e0; border-radius: 12px; background: #fff; padding: 16px 18px; }
+.report-card h2 { margin: 0 0 4px; font-size: 15px; font-weight: 650; }
+.report-card-subtitle { margin: 0 0 10px; color: #70757a; font-size: 13px; }
+.report-chart-legend { display: flex; flex-wrap: wrap; gap: 12px; min-height: 18px; margin-bottom: 4px; color: #444; font-size: 12px; }
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-swatch { width: 10px; height: 10px; display: inline-block; border-radius: 2px; }
+.report-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.bar-grid { stroke: #e8eaed; stroke-width: 1; }
+.bar-axis { fill: #70757a; font-size: 11px; }
+.bar-label { fill: #70757a; font-size: 12px; }
+.donut-wrap { display: flex; flex-direction: column; align-items: center; }
+.report-donut { width: 220px; max-width: 100%; height: auto; }
+.report-summaries { grid-template-columns: repeat(3, 1fr); margin-bottom: 16px; }
+.report-summary { min-height: 68px; border-radius: 10px; background: #f1f1f1; padding: 14px 16px; box-sizing: border-box; }
+.report-summary.warning { background: #fff6e0; color: #8a5a00; }
+.report-summary.positive { background: #f1f1f1; color: #1e7e34; }
+.report-summary-label { display: block; color: inherit; font-size: 13px; }
+.report-summary-value { display: block; margin-top: 7px; color: #202124; font-size: 20px; font-weight: 650; }
+.report-summary.warning .report-summary-value { color: #8a5a00; }
+.report-summary.positive .report-summary-value { color: #1e7e34; }
+.report-findings { border-top: 1px solid #e0e0e0; padding-top: 12px; }
+.report-findings h2 { margin: 0 0 8px; font-size: 16px; }
+.report-findings ul { margin: 0; padding-left: 20px; }
+.report-findings li { margin: 5px 0; color: #444; font-size: 13px; line-height: 1.45; }
+.report-adjust-card { border: 1px solid #e6ecf5; border-radius: 12px; background: #fff; padding: 16px 18px; margin-bottom: 12px; }
+.report-adjust-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.report-adjust-head h2 { margin: 0 0 3px; font-size: 15px; }
+.report-adjust-head p { margin: 0; color: #70757a; font-size: 12px; }
+.report-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.report-control { min-width: 0; }
+.report-control-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; color: #30343b; font-size: 11px; font-weight: 700; }
+.report-control-label span { color: #70757a; font-size: 10px; font-weight: 500; }
+.report-control-inputs { display: grid; grid-template-columns: 90px minmax(60px, 1fr); align-items: center; gap: 8px; }
+.report-control-inputs input[type="number"] { width: 100%; box-sizing: border-box; height: 34px; border: 1px solid #d8dee8; border-radius: 7px; padding: 5px 8px; }
+.report-control-inputs input[type="range"] { width: 100%; accent-color: #2a7de1; }
+.report-control-inputs input[aria-invalid="true"] { border-color: #b42318; }
+.report-control-hint { display: block; min-height: 15px; margin-top: 3px; color: #b42318; font-size: 10px; }
+.report-bar, .report-donut-segment { transition: all 300ms ease; }
+.report-bar:hover, .report-donut-segment:hover { filter: brightness(.92); }
+
+@media (max-width: 800px) {
+  .report-kpis { grid-template-columns: repeat(2, 1fr); }
+  .report-charts { grid-template-columns: 1fr; }
+  .report-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .water-report-header { flex-direction: column; }
+  .report-kpis, .report-summaries { grid-template-columns: 1fr; }
+  .report-controls { grid-template-columns: 1fr; }
+  .report-toolbar { justify-content: flex-start; }
+}
+@media print {
+  @page { size: letter portrait; margin: 10mm; }
+  body { background: #fff !important; }
+  .sidebar, .topbar, .scrim, .report-toolbar, .report-adjust-card, .modal-backdrop, .toast { display: none !important; }
+  .main { margin-left: 0 !important; }
+  main { padding: 0 !important; }
+  .view { display: none !important; }
+  #view-reports { display: block !important; }
+  #view-reports { padding: 0 !important; }
+  .water-report { max-width: none; }
+  .report-card, .report-kpi, .report-summary { break-inside: avoid; }
+  .report-charts { grid-template-columns: 1.6fr 1fr; }
+  .report-kpis { grid-template-columns: repeat(4, 1fr); }
+  .report-summaries { grid-template-columns: repeat(3, 1fr); }
+}

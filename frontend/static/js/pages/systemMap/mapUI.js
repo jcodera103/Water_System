@@ -58,10 +58,13 @@ function renderBarangayList() {
 }
 
 function updateMapTotals() {
-  const totalsNow = lastSimulation || totals();
-  document.getElementById("mapSupply").textContent = `${num(totalsNow.supply)} L/day`;
-  document.getElementById("mapDemand").textContent = `${num(totalsNow.demand)} L/day`;
-  document.getElementById("mapDeficit").textContent = `${balanceText(totalsNow.balance)} L/day`;
+  const shared = mapStore.get();
+  const supply = shared.sources.reduce((sum, source) => sum + (source.active ? n(source.capacity) : 0), 0);
+  const population = shared.areas.reduce((sum, area) => sum + n(area.population), 0);
+  const demand = population * n(shared.litersPerPerson) + n(shared.commercial) + n(shared.public);
+  document.getElementById("mapSupply").textContent = `${num(supply)} L/day`;
+  document.getElementById("mapDemand").textContent = `${num(demand)} L/day`;
+  document.getElementById("mapDeficit").textContent = `${balanceText(supply - demand)} L/day`;
   document.getElementById("mapBarangayCount").textContent = `${mapBoundaries.length} / ${barangayNames.length}`;
   const statuses = mapBoundaries.map(feature => waterStatusFor(feature.properties.name)).filter(Boolean);
   document.getElementById("mapShortageCount").textContent = `${statuses.filter(status => status === "sufficient").length} sufficient · ${statuses.filter(status => status === "low").length} warning · ${statuses.filter(status => status === "shortage").length} shortage`;
@@ -96,10 +99,11 @@ function selectBarangay(name, flyTo) {
     ? "OpenStreetMap administrative boundary"
     : location ? `OpenStreetMap ${location.type} place point · no boundary mapped`
       : "No verified OpenStreetMap location is available";
-  const area = state.areas.find(item => item.name.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
-  const assigned = state.sources.filter(source => source.barangay?.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
-  const demand = area ? n(area.population) * n(state.perPerson) : null;
-  const supply = assigned.length ? sum(assigned, "available") : null;
+  const shared = mapStore.get();
+  const area = shared.areas.find(item => item.name.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
+  const assigned = shared.sources.filter(source => source.active && source.barangay?.trim().toLocaleLowerCase() === name.trim().toLocaleLowerCase());
+  const demand = area ? n(area.population) * n(shared.litersPerPerson) : null;
+  const supply = assigned.length ? assigned.reduce((sum, source) => sum + n(source.capacity), 0) : null;
   const status = demand !== null && supply !== null
     ? demand > supply ? "shortage" : supply <= demand * (1 + n(state.threshold) / 100) ? "low" : "sufficient"
     : "";
