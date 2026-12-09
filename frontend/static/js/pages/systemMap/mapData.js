@@ -190,11 +190,15 @@ function refreshMapData() {
   const hasCoordinates = source => source.latitude !== "" && source.latitude !== null && source.latitude !== undefined &&
     source.longitude !== "" && source.longitude !== null && source.longitude !== undefined &&
     Number.isFinite(Number(source.latitude)) && Number.isFinite(Number(source.longitude));
-  const sources = state.sources.filter(hasCoordinates).map(source => ({
+  const shared = mapStore.get();
+  const sources = state.sources.filter(hasCoordinates).map(source => {
+    const sharedSource = shared.sources.find(item => item.id === String(source.id));
+    return ({
     type: "Feature",
-    properties: { id: source.id, name: source.name, type: source.type, available: n(source.available), barangay: source.barangay || "" },
+    properties: { id: source.id, name: source.name, type: source.type, available: n(sharedSource?.capacity ?? source.available), active: sharedSource?.active !== false, barangay: source.barangay || "" },
     geometry: { type: "Point", coordinates: [Number(source.longitude), Number(source.latitude)] }
-  }));
+    });
+  });
   mapInstance.getSource("barangays").setData({ type: "FeatureCollection", features: boundaries });
   mapInstance.getSource("barangay-locations").setData({ type: "FeatureCollection", features: locationFeatures });
   mapInstance.getSource("destinations").setData({ type: "FeatureCollection", features: destinations });

@@ -1,0 +1,23 @@
+[1mdiff --git a/frontend/static/js/pages/systemMap/mapData.js b/frontend/static/js/pages/systemMap/mapData.js[m
+[1mindex 9359ce8..87edc30 100644[m
+[1m--- a/frontend/static/js/pages/systemMap/mapData.js[m
+[1m+++ b/frontend/static/js/pages/systemMap/mapData.js[m
+[36m@@ -190,11 +190,15 @@[m [mfunction refreshMapData() {[m
+   const hasCoordinates = source => source.latitude !== "" && source.latitude !== null && source.latitude !== undefined &&[m
+     source.longitude !== "" && source.longitude !== null && source.longitude !== undefined &&[m
+     Number.isFinite(Number(source.latitude)) && Number.isFinite(Number(source.longitude));[m
+[31m-  const sources = state.sources.filter(hasCoordinates).map(source => ({[m
+[32m+[m[32m  const shared = mapStore.get();[m
+[32m+[m[32m  const sources = state.sources.filter(hasCoordinates).map(source => {[m
+[32m+[m[32m    const sharedSource = shared.sources.find(item => item.id === String(source.id));[m
+[32m+[m[32m    return ({[m
+     type: "Feature",[m
+[31m-    properties: { id: source.id, name: source.name, type: source.type, available: n(source.available), barangay: source.barangay || "" },[m
+[32m+[m[32m    properties: { id: source.id, name: source.name, type: source.type, available: n(sharedSource?.capacity ?? source.available), active: sharedSource?.active !== false, barangay: source.barangay || "" },[m
+     geometry: { type: "Point", coordinates: [Number(source.longitude), Number(source.latitude)] }[m
+[31m-  }));[m
+[32m+[m[32m    });[m
+[32m+[m[32m  });[m
+   mapInstance.getSource("barangays").setData({ type: "FeatureCollection", features: boundaries });[m
+   mapInstance.getSource("barangay-locations").setData({ type: "FeatureCollection", features: locationFeatures });[m
+   mapInstance.getSource("destinations").setData({ type: "FeatureCollection", features: destinations });[m

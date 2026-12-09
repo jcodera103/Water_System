@@ -193,7 +193,7 @@ document.getElementById("exportSources").addEventListener("click", exportSourceC
 
 document.getElementById("exportAreas").addEventListener("click", exportAreaCsv);
 
-document.getElementById("downloadReport").addEventListener("click", downloadReportFiles);
+document.getElementById("downloadReport").addEventListener("click", downloadReportCsv);
 
 document.getElementById("printReport").addEventListener("click", () => window.print());
 
