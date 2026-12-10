@@ -222,7 +222,7 @@
     .icon-btn.delete:hover { color: var(--red); border-color: #efc7c7; }
     .icon-btn svg { width: 13px; height: 13px; }
     .empty { padding: 26px; color: #8794a7; text-align: center; }
-    .map-layout { display: grid; grid-template-columns: 178px minmax(0, 1fr) minmax(280px, 320px); gap: 10px; }
+    .map-layout { display: grid; grid-template-columns: 178px minmax(0, 1fr) minmax(340px, 360px); gap: 10px; }
     .map-box { position: relative; min-height: 560px; overflow: hidden; border: 1px solid #cfdfec; border-radius: 10px; background: #dce8e7; }
     .map-art { position: absolute; inset: 0; width: 100%; height: 100%; }
     .map-canvas { position: absolute; inset: 0; }
@@ -253,37 +253,88 @@
     .map-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2778dc; }
     .map-dot.reservoir { background: #e98732; }
     .map-dot.house { border-radius: 2px; background: #344f70; }
-    .map-info { display: grid; align-content: start; gap: 11px; }
+    .map-info { display: grid; align-content: start; gap: 11px; max-height: calc(100vh - 82px); overflow-y: auto; overscroll-behavior: contain; }
     .map-info .panel { padding: 14px; }
     .simulation-panel { min-width: 0; }
-    .simulation-panel > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #263852; font-size: 12px; font-weight: 750; cursor: pointer; list-style: none; }
-    .simulation-panel > summary::-webkit-details-marker { display: none; }
-    .simulation-panel > summary::after { content: "＋"; color: #74839a; font-size: 14px; }
-    .simulation-panel[open] > summary::after { content: "−"; }
-    .simulation-panel-body { display: grid; gap: 10px; margin-top: 12px; }
-    .simulation-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-    .simulation-tab { min-height: 30px; border: 1px solid #dfe7f0; border-radius: 6px; color: #52647a; background: #fff; font-size: 9px; font-weight: 750; }
+    .simulation-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .simulation-panel-title { margin: 0; color: #263852; font-size: 15px; font-weight: 750; white-space: nowrap; }
+    .simulation-tabs { display: flex; gap: 5px; }
+    .simulation-tab { min-height: 33px; padding: 0 11px; border: 1px solid #dfe7f0; border-radius: 8px; color: #52647a; background: #fff; font-size: 12px; font-weight: 700; }
     .simulation-tab.active { border-color: #9abbe7; color: #205da8; background: #eef5ff; }
+    .simulation-panel-body { display: grid; gap: 10px; }
     .simulation-tab-content[hidden] { display: none; }
-    .pressure-settings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-    .pressure-settings label { display: grid; gap: 4px; color: #52647a; font-size: 8px; }
-    .pressure-settings input, .pressure-placement input, .pressure-auto input, .pressure-auto select { width: 100%; min-width: 0; height: 29px; padding: 0 6px; border: 1px solid #dce5ef; border-radius: 6px; color: #263953; background: #fff; font-size: 9px; }
-    .pressure-placement, .pressure-auto { display: grid; gap: 7px; }
-    .pressure-button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-    .pressure-button-row .btn { padding: 6px 5px; font-size: 8px; }
-    .pressure-control-list { display: grid; gap: 5px; max-height: 170px; overflow: auto; }
-    .pressure-control-row { padding: 6px 7px; border: 1px solid #edf1f5; border-radius: 6px; }
-    .pressure-control-row .simulation-slider { gap: 2px; }
-    .pressure-table { width: 100%; border-collapse: collapse; font-size: 8px; }
-    .pressure-table th, .pressure-table td { padding: 5px 3px; border-bottom: 1px solid #edf1f5; text-align: left; }
-    .pressure-table th { color: #8290a4; font-weight: 700; }
-    .pressure-status { font-weight: 750; text-transform: capitalize; }
-    .pressure-status.no-service { color: #d94f54; }
-    .pressure-status.low { color: #e58b32; }
-    .pressure-status.ok { color: #15966c; }
-    .pressure-status.excess { color: #7b52b9; }
-    .pressure-status.no-elevation, .pressure-status.disconnected { color: #8794a7; }
-    .pressure-table-wrap { max-height: 205px; overflow: auto; }
+    .pressure-panel-content { display: grid; gap: 10px; }
+    .pressure-source-card, .pressure-card, .pressure-summary-card, .pressure-footer-card { min-width: 0; padding: 13px; border: 1px solid #e1e7ee; border-radius: 12px; background: #fff; }
+    .pressure-source-head, .pressure-section-heading, .pressure-card > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pressure-section-heading, .pressure-card > summary { color: #263852; font-size: 14px; font-weight: 750; }
+    .pressure-section-heading { margin: 0 0 8px; }
+    .pressure-source-head .pressure-section-heading { margin: 0; }
+    .pressure-card { padding: 0; overflow: hidden; }
+    .pressure-card > summary { min-height: 48px; padding: 9px 13px; cursor: pointer; list-style: none; }
+    .pressure-card > summary::-webkit-details-marker { display: none; }
+    .pressure-card > summary::after { content: "＋"; color: #74839a; font-size: 15px; }
+    .pressure-card[open] > summary::after { content: "−"; }
+    .pressure-card-body { display: grid; gap: 12px; padding: 0 13px 13px; }
+    .pressure-card-title { display: flex; align-items: center; gap: 9px; }
+    .pressure-step { display: grid; width: 25px; height: 25px; flex: 0 0 25px; place-items: center; border-radius: 50%; color: #fff; background: #3478d4; font-size: 13px; }
+    .pressure-button-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pressure-button-row.pressure-auto-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pressure-button-row .btn, .pressure-footer-card .btn { min-height: 36px; border: 1px solid #d4dee8; border-radius: 8px; color: #40536a; background: #fff; font-size: 12px; }
+    .pressure-button-row .btn:hover, .pressure-footer-card .btn:hover { border-color: #93aed0; background: #f5f9ff; }
+    .pressure-field-row { display: grid; grid-template-columns: minmax(75px, .7fr) minmax(0, 1.3fr); gap: 9px; }
+    .pressure-field { display: grid; min-width: 0; gap: 5px; color: #4a5b70; font-size: 12px; font-weight: 650; }
+    .pressure-field input, .pressure-field select, .pressure-advanced input { width: 100%; min-width: 0; height: 36px; padding: 0 9px; border: 1px solid #d5dee8; border-radius: 8px; color: #263953; background: #fff; font-size: 13px; }
+    .pressure-label { color: #53647b; font-size: 12px; font-weight: 650; }
+    .pressure-card-body h4 { margin: 0 0 8px; }
+    .pressure-card-body .pressure-empty { margin: 0; }
+    .pressure-placement-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; }
+    .pressure-placement-row .btn { min-height: 36px; }
+    .pressure-note { margin: 0; color: #7a8797; font-size: 12px; line-height: 1.45; }
+    .pressure-empty { padding: 12px 0; color: #7a8797; font-size: 13px; }
+    .pressure-summary-card { padding: 14px; background: #fff; }
+    .pressure-summary-card.is-warning { border-color: #e7c7c7; background: #fff6f5; }
+    .pressure-summary-card.is-good { border-color: #cde2bb; background: #f6fbf1; }
+    .pressure-summary-headline { margin: 0; color: #263852; font-size: 15px; font-weight: 800; line-height: 1.4; }
+    .pressure-summary-detail { margin: 4px 0 11px; color: #48596e; font-size: 13px; line-height: 1.45; }
+    .pressure-stack { display: flex; width: 100%; height: 13px; overflow: hidden; border-radius: 99px; background: #edf0f3; }
+    .pressure-stack span { min-width: 0; height: 100%; }
+    .pressure-stack .no-service { background: #e24b4b; }
+    .pressure-stack .low { background: #f2a025; }
+    .pressure-stack .ok { background: #5f9a1a; }
+    .pressure-stack .excess { background: #7f77dd; }
+    .pressure-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; margin-top: 8px; }
+    .pressure-legend-item { display: flex; align-items: center; gap: 6px; color: #53647b; font-size: 11px; }
+    .pressure-legend-item i { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; }
+    .pressure-summary-meta { margin: 10px 0 0; color: #758294; font-size: 11px; line-height: 1.5; }
+    .pressure-warning { margin: 9px 0 0; padding: 8px 9px; border-radius: 7px; color: #785a13; background: #fff3c9; font-size: 12px; }
+    .pressure-source-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; padding: 9px 0; border-top: 1px solid #edf1f5; color: #40536a; font-size: 12px; }
+    .pressure-source-row:first-child { border-top: 0; }
+    .pressure-source-row button { grid-column: 1 / -1; padding: 0; border: 0; color: #256ac0; background: none; font-size: 13px; font-weight: 700; text-align: left; cursor: pointer; }
+    .pressure-source-status { color: #64758a; text-align: right; white-space: nowrap; }
+    .pressure-source-meta { color: #74839a; font-size: 11px; }
+    .pressure-source-meta strong { color: #40536a; }
+    .pressure-spring-select { margin-bottom: 4px; }
+    .pressure-slider-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #43556b; font-size: 13px; font-weight: 700; }
+    .pressure-slider-line input { height: auto; flex: 1; padding: 0; border: 0; background: transparent; accent-color: #3478d4; }
+    .pressure-slider-line output { min-width: 42px; color: #263852; text-align: right; }
+    .pressure-boost-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pressure-boost-chip { padding: 5px 8px; border: 1px solid #d3e2f5; border-radius: 99px; color: #256ac0; background: #f1f7ff; font-size: 11px; cursor: pointer; }
+    .pressure-household-list { display: grid; gap: 7px; }
+    .pressure-household-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding-top: 7px; border-top: 1px solid #edf1f5; color: #40536a; font-size: 12px; }
+    .pressure-remove-link { padding: 0; border: 0; color: #c33c3c; background: none; font-size: 12px; text-decoration: underline; cursor: pointer; }
+    .pressure-issue-list { display: grid; gap: 5px; }
+    .pressure-issue-row { display: grid; width: 100%; gap: 6px; padding: 8px; border: 1px solid #e7ecf2; border-radius: 9px; color: #44566d; background: #fff; text-align: left; cursor: pointer; }
+    .pressure-issue-row:hover { border-color: #b7cce3; background: #f8fbff; }
+    .pressure-issue-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pressure-issue-head strong { color: #263852; font-size: 13px; }
+    .pressure-issue-head span { color: #66758a; font-size: 11px; text-align: right; }
+    .pressure-issue-row .pressure-stack { height: 7px; }
+    .pressure-footer-card { display: grid; gap: 10px; }
+    .pressure-footer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pressure-advanced { border-top: 1px solid #edf1f5; padding-top: 9px; }
+    .pressure-advanced > summary { color: #65748a; font-size: 11px; cursor: pointer; }
+    .pressure-advanced .pressure-settings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .pressure-advanced label { display: grid; gap: 4px; color: #52647a; font-size: 11px; }
     .simulation-note { margin: 0; color: #8794a7; font-size: 9px; line-height: 1.45; }
     .simulation-conditions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
     .simulation-condition { min-height: 28px; padding: 4px; border: 1px solid #dfe7f0; border-radius: 6px; color: #52647a; background: #fff; font-size: 8px; font-weight: 700; }
@@ -423,7 +474,7 @@
       .main { margin-left: 0; }
       .menu-btn { display: grid; }
       .two-up, .lower-grid, .map-layout { grid-template-columns: 1fr; }
-      .map-info { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .map-info { grid-template-columns: 1fr; max-height: none; overflow: visible; }
       .map-info .map-disclaimer { grid-column: 1 / -1; }
       .status-wrap { min-height: 160px; }
       #view-sources .source-hero { min-height: 145px; padding: 21px; }
@@ -584,7 +635,7 @@
     .maplibregl-canvas { cursor: grab; }
     .maplibregl-canvas:active { cursor: grabbing; }
     @media (max-width: 1050px) and (min-width: 761px) {
-      .map-layout { grid-template-columns: minmax(0, 1fr) minmax(280px, 320px); }
+      .map-layout { grid-template-columns: minmax(0, 1fr) minmax(340px, 360px); }
       .barangay-panel { grid-column: 1 / -1; min-height: auto; }
       .barangay-list { grid-template-columns: repeat(4, minmax(0, 1fr)); max-height: 135px; }
     }
@@ -1264,13 +1315,15 @@
               <div class="map-legend"><strong>Map layers</strong><label><input type="checkbox" checked data-layer="boundaries"> Barangay boundaries &amp; locations</label><label><input type="checkbox" checked data-layer="destinations"> Destinations &amp; Street View</label><label><input type="checkbox" checked data-layer="sources"> Geolocated water sources <i class="map-dot"></i></label><label><input type="checkbox" checked data-layer="routes"> Mapped water pipes <i class="map-dot" style="background:#009cff"></i></label><label><input type="checkbox" checked id="toggleDbSteelMains"> Steel mains <i style="display:inline-block;width:16px;height:4px;background:#b7c0cb;border:1px solid #3d4651"></i></label><label><input type="checkbox" checked id="toggleDbServiceHoses"> Service hoses <i style="display:inline-block;width:16px;height:3px;background:#2f9bff"></i></label><label><input type="checkbox" checked id="toggleDbFacilityLines"> Facility lines <i style="display:inline-block;width:16px;height:4px;background:linear-gradient(90deg,#d9822b 0 33%,#7a5cc8 33% 66%,#1fa37a 66% 100%);border:1px solid #fff"></i></label><label><input type="checkbox" checked id="toggleDbBarangays"> Barangays (shortage = red outline)</label><label><input type="checkbox" checked id="toggleDbHouseholds"> Households (simulated) <i class="map-dot" style="background:#e6194b"></i></label><label>Added household (draggable) <i class="map-dot" style="background:transparent;border:2px solid #ffc72c"></i></label><label><input type="checkbox" checked id="toggleDbSources"> Water sources (simulated) <img src="/static/spring-icon.png" alt="" aria-hidden="true" style="width:32px;height:18px;object-fit:contain;vertical-align:middle"></label><label><input type="checkbox" checked id="toggleFacilitySchool"> Schools <i class="map-dot" style="background:#a96f49"></i></label><label><input type="checkbox" checked id="toggleFacilityHall"> Barangay halls <i class="map-dot" style="background:#527e55"></i></label><label><input type="checkbox" checked id="toggleFacilityCommercial"> Commercial <i class="map-dot" style="background:#c9906b"></i></label></div>
             </section>
             <aside class="map-info">
-              <details class="panel simulation-panel" id="simulationPanel" open>
-                <summary>Simulation lab</summary>
-                <div class="simulation-panel-body">
+              <section class="panel simulation-panel" id="simulationPanel">
+                <div class="simulation-panel-head">
+                  <h2 class="simulation-panel-title">Simulation lab</h2>
                   <div class="simulation-tabs" role="tablist" aria-label="Simulation views">
                     <button class="simulation-tab active" type="button" id="simulationTabButton" role="tab" aria-selected="true">Supply</button>
                     <button class="simulation-tab" type="button" id="pressureTabButton" role="tab" aria-selected="false">Pressure</button>
                   </div>
+                </div>
+                <div class="simulation-panel-body">
                   <div class="simulation-tab-content" id="simulationTabContent" role="tabpanel">
                   <p class="simulation-note">Spring capacities are assumed unless measured.</p>
                   <p class="simulation-note">Unmeasured springs use 10,000 L/day; pipe capacity is estimated from diameter.</p>
@@ -1287,44 +1340,89 @@
                   <div id="simulationTotals" class="simulation-totals" aria-live="polite"></div>
                   <div id="simulationResults" class="simulation-groups"><p class="simulation-note">Loading simulation results…</p></div>
                   </div>
-                  <div class="simulation-tab-content" id="pressureTabContent" role="tabpanel" hidden>
-                    <p class="simulation-note">Pressure limits are assumed, not a regulation. Spring capacities are assumed unless measured.</p>
-                    <div class="pressure-settings" aria-label="Pressure assumptions">
-                      <label>Minimum psi<input id="pressureMinPsi" type="number" min="0" max="300" step="0.5"></label>
-                      <label>Low psi<input id="pressureLowPsi" type="number" min="0" max="300" step="0.5"></label>
-                      <label>Maximum psi<input id="pressureMaxPsi" type="number" min="0" max="300" step="0.5"></label>
-                      <label>Peak factor<input id="pressurePeakFactor" type="number" min="0.1" max="20" step="0.1"></label>
-                      <label>Minor loss (m)<input id="pressureMinorLoss" type="number" min="0" max="100" step="0.1"></label>
-                    </div>
-                    <div class="pressure-placement">
-                      <label class="simulation-note" for="pressurePlacementElevation">Scenario elevation override (m, optional; leave blank to look up)</label>
-                      <input id="pressurePlacementElevation" type="number" min="-500" max="10000" step="0.1" placeholder="Elevation m">
-                      <div class="pressure-button-row">
-                        <button class="btn btn-primary" type="button" id="addHillHousehold">Add household on hill</button>
-                        <button class="btn btn-primary" type="button" id="addLowlandHousehold">Add household in lowland</button>
+                  <div class="simulation-tab-content pressure-panel-content" id="pressureTabContent" role="tabpanel" hidden>
+                    <section class="pressure-source-card">
+                      <div class="pressure-source-head">
+                        <h3 class="pressure-section-heading">Water sources</h3>
+                        <button class="btn" type="button" id="showAllBarangays">Show all</button>
                       </div>
-                    </div>
-                    <div class="pressure-auto">
-                      <div class="pressure-settings" style="grid-template-columns: 1fr 2fr">
-                        <label>Count<input id="autoHouseholdCount" type="number" min="1" max="100" value="1"></label>
-                        <label>Barangay<select id="pressureBarangay"></select></label>
+                      <div id="pressureBarangaySources"><p class="pressure-empty">Select a barangay to see its water sources.</p></div>
+                    </section>
+                    <section class="pressure-summary-card" id="pressureSummary" aria-live="polite">
+                      <p class="pressure-empty">Loading pressure results…</p>
+                    </section>
+                    <details class="pressure-card" open>
+                      <summary><span class="pressure-card-title"><span class="pressure-step">1</span>Add test households</span></summary>
+                      <div class="pressure-card-body">
+                        <div class="pressure-button-row">
+                          <button class="btn" type="button" id="addHillHousehold">Add on hill</button>
+                          <button class="btn" type="button" id="addLowlandHousehold">Add in lowland</button>
+                        </div>
+                        <div class="pressure-field-row">
+                          <label class="pressure-field">Count<input id="autoHouseholdCount" type="number" min="1" max="100" value="1"></label>
+                          <label class="pressure-field">Barangay<select id="pressureBarangay"></select></label>
+                        </div>
+                        <div class="pressure-button-row pressure-auto-actions">
+                          <button class="btn" type="button" id="autoHillHousehold">Auto hill</button>
+                          <button class="btn" type="button" id="autoLowlandHousehold">Auto lowland</button>
+                          <button class="btn" type="button" id="autoMixedHousehold">Auto mixed</button>
+                        </div>
+                        <div class="pressure-placement-row">
+                          <label class="pressure-field">Ground height (m), leave blank to look up<input id="pressurePlacementElevation" type="number" min="-500" max="10000" step="0.1" placeholder="Elevation m"></label>
+                          <button class="btn" type="button" id="fillElevations">Fill elevations</button>
+                        </div>
+                        <div>
+                          <h4 class="pressure-label">Added households</h4>
+                          <div class="pressure-household-list" id="pressureScenarioHouseholds"><p class="pressure-empty">No test households added yet</p></div>
+                        </div>
                       </div>
-                      <div class="pressure-button-row">
-                        <button class="btn" type="button" id="autoHillHousehold">Auto hill</button>
-                        <button class="btn" type="button" id="autoLowlandHousehold">Auto lowland</button>
+                    </details>
+                    <details class="pressure-card" open>
+                      <summary><span class="pressure-card-title"><span class="pressure-step">2</span>Change the water</span></summary>
+                      <div class="pressure-card-body">
+                        <label class="pressure-field">Choose spring (or click one on the map)
+                          <select class="pressure-spring-select" id="pressureSpringSelect"></select>
+                        </label>
+                        <label class="pressure-field">
+                          <span class="pressure-slider-line">Head boost <input id="pressureHeadBoostSlider" type="range" min="0" max="200" value="0" step="1"><output id="pressureHeadBoostValue">0 m</output></span>
+                          <span class="pressure-note" id="pressureHeadBoostHelper">About +0 psi for everything this spring feeds.</span>
+                        </label>
+                        <div>
+                          <h4 class="pressure-label">Springs with a boost</h4>
+                          <div class="pressure-boost-chips" id="springHeadBoostControls"><p class="pressure-note">No spring boosts active.</p></div>
+                        </div>
+                        <div class="pressure-button-row">
+                          <button class="btn" type="button" id="resetSelectedBoost">Reset boost</button>
+                          <button class="btn" type="button" id="resetAllBoosts">Reset all boosts</button>
+                        </div>
                       </div>
-                      <div class="pressure-button-row">
-                        <button class="btn" type="button" id="autoMixedHousehold">Auto mixed</button>
-                        <button class="btn" type="button" id="fillElevations">Fill elevations</button>
+                    </details>
+                    <details class="pressure-card" open>
+                      <summary><span class="pressure-card-title"><span class="pressure-step">3</span>Read the results: problem barangays</span></summary>
+                      <div class="pressure-card-body">
+                        <div id="pressureBarangaySummary" class="pressure-issue-list"></div>
+                        <p class="pressure-note" id="pressureDisconnectedNote" hidden></p>
                       </div>
-                    </div>
-                    <div class="panel-sub">SPRING HEAD BOOST (M)</div>
-                    <div id="springHeadBoostControls" class="pressure-control-list"><p class="simulation-note">Loading springs…</p></div>
-                    <div id="pressureSummary" class="simulation-totals" aria-live="polite"></div>
-                    <div class="pressure-table-wrap" id="pressureBarangaySummary"></div>
+                    </details>
+                    <section class="pressure-footer-card">
+                      <div class="pressure-footer-actions">
+                        <button class="btn" type="button" id="resetScenarioPressure">Reset scenario</button>
+                        <button class="btn" type="button" id="undoPressureChange" disabled>Undo last change</button>
+                      </div>
+                      <details class="pressure-advanced">
+                        <summary>Advanced limits (7, 15, 100 psi, peak factor, minor loss) are folded away.</summary>
+                        <div class="pressure-settings" aria-label="Pressure assumptions">
+                          <label>Minimum psi<input id="pressureMinPsi" type="number" min="0" max="300" step="0.5"></label>
+                          <label>Low psi<input id="pressureLowPsi" type="number" min="0" max="300" step="0.5"></label>
+                          <label>Maximum psi<input id="pressureMaxPsi" type="number" min="0" max="300" step="0.5"></label>
+                          <label>Peak factor<input id="pressurePeakFactor" type="number" min="0.1" max="20" step="0.1"></label>
+                          <label>Minor loss (m)<input id="pressureMinorLoss" type="number" min="0" max="100" step="0.1"></label>
+                        </div>
+                      </details>
+                    </section>
                   </div>
                 </div>
-              </details>
+              </section>
               <div class="panel"><div class="panel-sub">SELECTED BARANGAY</div><div class="info-value" id="mapSelected">Select a mapped barangay</div><div class="info-label" id="mapSelectedType">Click a boundary or barangay name</div><div class="map-supply-status" id="mapSelectedStatus"></div><div class="map-destination" id="mapSelectedAmount"></div></div>
               <div class="panel"><div class="panel-sub">MODEL TOTALS</div><div class="info-value" id="mapSupply">—</div><div class="info-label">Illustrative available L/day</div><div class="info-value" id="mapDemand">—</div><div class="info-label">Illustrative demand L/day</div><div class="info-value" id="mapDeficit">—</div><div class="info-label">Modeled balance L/day</div><div class="info-value" id="mapBarangayCount">0 / 14</div><div class="info-label">Mapped barangay boundaries</div><div class="info-value" id="mapShortageCount">—</div><div class="info-label">Barangay statuses with linked records</div></div>
               <div class="panel"><div class="panel-sub">MAPPED PLACES &amp; STREET VIEW</div><div class="map-destination" id="destinationList">Loading OpenStreetMap places…</div></div>
@@ -1789,6 +1887,11 @@
       let pressureSettings = { min_psi: 7, low_psi: 15, max_psi: 100, peak_factor: 3, minor_loss_m: 1 };
       let headBoostM = {};
       let prvPsi = {};
+      let pressureSources = [];
+      let pressurePipes = [];
+      let selectedPressureSpring = "";
+      let pressureUndoStack = [];
+      let scenarioHouseholdZones = {};
       let mapFeaturesRequested = false;
       let map3dEnabled = false;
       let mapBoundaries = [];
@@ -3005,15 +3108,16 @@
               payload.elevation_m = elevation;
             }
             const result = await simulationApi("/api/sim/household", "POST", payload);
+            rememberScenarioAdditions([result], pressureZone || "test");
             let elevationMessage = "";
             if (pressureZone && payload.elevation_m === undefined) {
               const fill = await simulationApi("/api/elevation/fill", "POST");
               elevationMessage = fill.skipped ? " Elevation lookup skipped for some points." : "";
             }
-            await refreshMapAndSimulation();
+            const refreshed = await refreshMapAndSimulation();
             toast(result.warning
-              ? `${result.code}: ${result.warning}`
-              : `${result.code} added · hose ${num(result.hose_length_m)} m.${elevationMessage}`);
+              ? `${result.code}: ${result.warning}${refreshed ? "" : " Map or simulation results did not fully refresh."}`
+              : `${result.code} added · hose ${num(result.hose_length_m)} m.${elevationMessage}${refreshed ? "" : " Map or simulation results did not fully refresh."}`);
           } catch (error) {
             console.error("Could not add the scenario household.", error);
             toast(`Could not add household: ${error.message}`);
@@ -3078,7 +3182,7 @@
           if (dbRestoring || !backendMap || mapInstance.getLayer("db-households")) return;
           dbRestoring = true;
           loadBackendLayers().then(() => {
-            [["toggleDbSteelMains", ["db-pipes-steel-casing", "db-pipes-steel-core"]], ["toggleDbServiceHoses", ["db-pipes-service-hoses"]], ["toggleDbFacilityLines", ["db-facility-lines-casing", "db-facility-lines"]], ["toggleDbHouseholds", ["db-households", "db-scenario-household-ring"]], ["toggleDbSources", ["db-sources", "db-source-labels"]], ["toggleDbBarangays", ["db-barangays"]], ["toggleFacilitySchool", ["db-facility-school", "db-facility-school-labels"]], ["toggleFacilityHall", ["db-facility-barangay_hall", "db-facility-barangay_hall-labels"]], ["toggleFacilityCommercial", ["db-facility-commercial", "db-facility-commercial-labels"]]].forEach(([cid, ids]) => {
+            [["toggleDbSteelMains", ["db-pipes-steel-casing", "db-pipes-steel-core"]], ["toggleDbServiceHoses", ["db-pipes-service-hoses"]], ["toggleDbFacilityLines", ["db-facility-lines-casing", "db-facility-lines"]], ["toggleDbHouseholds", ["db-households", "db-scenario-household-ring"]], ["toggleDbSources", ["db-sources", "db-source-labels", "db-sources-selection-ring"]], ["toggleDbBarangays", ["db-barangays"]], ["toggleFacilitySchool", ["db-facility-school", "db-facility-school-labels"]], ["toggleFacilityHall", ["db-facility-barangay_hall", "db-facility-barangay_hall-labels"]], ["toggleFacilityCommercial", ["db-facility-commercial", "db-facility-commercial-labels"]]].forEach(([cid, ids]) => {
               const box = document.getElementById(cid);
               if (box && !box.checked) ids.forEach(id => { if (mapInstance.getLayer(id)) mapInstance.setLayoutProperty(id, "visibility", "none"); });
             });
@@ -3088,7 +3192,7 @@
         mapInstance.on("style.load", () => {
           if (!backendMap) return;
           loadBackendLayers().then(() => {
-            [["toggleDbSteelMains", ["db-pipes-steel-casing", "db-pipes-steel-core"]], ["toggleDbServiceHoses", ["db-pipes-service-hoses"]], ["toggleDbFacilityLines", ["db-facility-lines-casing", "db-facility-lines"]], ["toggleDbHouseholds", ["db-households", "db-scenario-household-ring"]], ["toggleDbSources", ["db-sources", "db-source-labels"]], ["toggleDbBarangays", ["db-barangays"]], ["toggleFacilitySchool", ["db-facility-school", "db-facility-school-labels"]], ["toggleFacilityHall", ["db-facility-barangay_hall", "db-facility-barangay_hall-labels"]], ["toggleFacilityCommercial", ["db-facility-commercial", "db-facility-commercial-labels"]]].forEach(([cid, ids]) => {
+            [["toggleDbSteelMains", ["db-pipes-steel-casing", "db-pipes-steel-core"]], ["toggleDbServiceHoses", ["db-pipes-service-hoses"]], ["toggleDbFacilityLines", ["db-facility-lines-casing", "db-facility-lines"]], ["toggleDbHouseholds", ["db-households", "db-scenario-household-ring"]], ["toggleDbSources", ["db-sources", "db-source-labels", "db-sources-selection-ring"]], ["toggleDbBarangays", ["db-barangays"]], ["toggleFacilitySchool", ["db-facility-school", "db-facility-school-labels"]], ["toggleFacilityHall", ["db-facility-barangay_hall", "db-facility-barangay_hall-labels"]], ["toggleFacilityCommercial", ["db-facility-commercial", "db-facility-commercial-labels"]]].forEach(([cid, ids]) => {
               const box = document.getElementById(cid);
               if (box && !box.checked) ids.forEach(id => { if (mapInstance.getLayer(id)) mapInstance.setLayoutProperty(id, "visibility", "none"); });
             });
@@ -3385,6 +3489,16 @@
               paint: { "text-color": "#563a2b", "text-halo-color": "#fff", "text-halo-width": 2 }
             });
           });
+          if (!mapInstance.getLayer("db-sources-selection-ring")) mapInstance.addLayer({
+            id: "db-sources-selection-ring", source: "db-sources", type: "circle",
+            filter: ["==", ["get", "selectedForBarangay"], true],
+            paint: {
+              "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 11, 16, 16, 20, 20],
+              "circle-color": "rgba(255, 255, 255, 0)",
+              "circle-stroke-color": "#f0a629",
+              "circle-stroke-width": 3
+            }
+          }, mapInstance.getLayer("db-sources") ? "db-sources" : undefined);
           if (!mapInstance.getLayer("db-sources")) {
             if (springIconLoaded) mapInstance.addLayer({
               id: "db-sources", source: "db-sources", type: "symbol",
@@ -3406,6 +3520,7 @@
             backendHandlersReady = true;
             const popup = (event, content) => new maplibregl.Popup({ maxWidth: "260px" }).setLngLat(event.lngLat).setHTML(content).addTo(mapInstance);
             mapInstance.on("click", "db-barangays", event => { if (addingScenarioHousehold || skipLayerClick) return; const p = event.features[0].properties;
+              selectBarangay(p.name, true);
               popup(event, `<strong>${html(p.name)}</strong><br>Consumers: ${num(p.consumers)}<br>Water sources: ${num(p.sources)}${p.shortage ? `<br><span style="color:#d94f54"><strong>Water shortage:</strong><br>${html(p.shortage).replace(/; /g, "<br>")}</span>` : ""}`); });
             mapInstance.on("click", "db-sources", event => {
               if (addingScenarioHousehold || skipLayerClick) return;
@@ -3413,6 +3528,7 @@
               if (!feature) return;
               const p = feature.properties;
               const id = String(p.id);
+              setSelectedPressureSpring(id, false);
               const override = sourceYieldOverrides[id] ?? 100;
               const effective = effectiveYieldForSource(id);
               const sourcePopup = new maplibregl.Popup({ maxWidth: "280px" }).setLngLat(event.lngLat)
@@ -3496,7 +3612,7 @@
               layerIds.forEach(id => { if (mapInstance.getLayer(id)) mapInstance.setLayoutProperty(id, "visibility", event.target.checked ? "visible" : "none"); });
             });
             toggle("toggleDbHouseholds", ["db-households", "db-scenario-household-ring"]);
-            toggle("toggleDbSources", ["db-sources", "db-source-labels"]);
+            toggle("toggleDbSources", ["db-sources", "db-source-labels", "db-sources-selection-ring"]);
             toggle("toggleDbBarangays", ["db-barangays"]);
             toggle("toggleDbSteelMains", ["db-pipes-steel-casing", "db-pipes-steel-core"]);
             toggle("toggleDbServiceHoses", ["db-pipes-service-hoses"]);
@@ -3540,6 +3656,8 @@
             mapInstance.on("mouseleave", "system-map-assets", () => { mapInstance.getCanvas().style.cursor = "grab"; });
           }
           if (simulationResult) renderMapSimulationResults();
+          renderPressureScenarioHouseholds();
+          applyBarangayMapHighlight();
           const facilityLineCount = backendMap.pipes.features.filter(feature => feature.properties.kind === "facility").length;
           setMapStatus(`Backend data loaded: ${backendMap.households.features.length} households, ${backendMap.sources.features.length} geolocated water sources, ${backendMap.facilities.features.length} non-household facilities, ${backendMap.pipes.features.length} pipes including ${facilityLineCount} facility lines. Household positions are simulated; highlighted source and reservoir sites are illustrative.`);
           return true;
@@ -3604,6 +3722,8 @@
           const slider = node.closest(".maplibregl-popup-content").querySelector("input[data-source-yield]");
           if (slider) node.textContent = `${num(effectiveYieldForSource(slider.dataset.sourceYield))} L/day`;
         });
+        renderPressureSourceBlock();
+        applyBarangayMapHighlight();
       }
 
       function pressurePointFor(type, id) {
@@ -3625,25 +3745,289 @@
         if (source) source.setData(backendMap.households);
       }
 
+      function springSources() {
+        return pressureSources.filter(source => /spring/i.test(`${source.type || ""} ${source.name || ""}`));
+      }
+
+      function pressureSourceResult(id) {
+        return simulationResult?.groups?.flatMap(group => group.sources || [])
+          .find(source => String(source.id) === String(id));
+      }
+
+      function pressureSourceIsConnected(id) {
+        return pressurePipes.some(pipe => String(pipe.source_id) === String(id)
+          && (String(pipe.pipe_type || pipe.kind || "").toLowerCase() === "trunk"
+            || /^trunk\b/i.test(String(pipe.name || "")))
+          && pipe.material === "Steel"
+          && pipe.closed !== true && pipe.closed !== "true"
+          && String(pipe.status || "").toLowerCase() !== "closed");
+      }
+
+      function pressureSourcePoint(source) {
+        const feature = backendMap?.sources?.features?.find(item =>
+          String(item.properties.id) === String(source.id));
+        if (feature?.geometry?.coordinates?.length >= 2) return feature.geometry.coordinates;
+        const longitude = Number(source.lon ?? source.longitude);
+        const latitude = Number(source.lat ?? source.latitude);
+        return Number.isFinite(longitude) && Number.isFinite(latitude) ? [longitude, latitude] : null;
+      }
+
+      function pressureSourcesForBarangay(name) {
+        const selected = normalizeMapName(name);
+        const ownSources = springSources().filter(source => normalizeMapName(source.barangay || "") === selected);
+        const group = simulationResult?.groups?.find(item =>
+          (item.barangays || []).some(barangay => normalizeMapName(barangay) === selected)
+          || normalizeMapName(item.feeder || "") === selected);
+        if (ownSources.length) return { sources: ownSources, note: "", group };
+        if (!group) return { sources: [], note: "No water source assigned.", group: null };
+        const feeder = group.feeder || "";
+        const groupSources = (group.sources || []).map(result =>
+          springSources().find(source => String(source.id) === String(result.id))).filter(Boolean);
+        const feederSources = springSources().filter(source => normalizeMapName(source.barangay || "") === normalizeMapName(feeder));
+        const sources = groupSources.length ? groupSources : feederSources;
+        if (!sources.length) return { sources: [], note: "No water source assigned.", group };
+        const note = feeder && normalizeMapName(feeder) !== selected
+          ? `No source listed for this barangay; connected to ${feeder}'s network.`
+          : "";
+        return { sources, note, group };
+      }
+
+      function renderPressureSourceBlock() {
+        const container = document.getElementById("pressureBarangaySources");
+        if (!container) return;
+        if (!selectedBarangay) {
+          container.innerHTML = '<p class="pressure-empty">Select a barangay to see its water sources.</p>';
+          return;
+        }
+        const context = pressureSourcesForBarangay(selectedBarangay);
+        const note = context.note ? `<p class="pressure-note">${html(context.note)}</p>` : "";
+        if (!context.sources.length) {
+          container.innerHTML = note || '<p class="pressure-empty">No water source assigned.</p>';
+          return;
+        }
+        container.innerHTML = `${note}${context.sources.map(source => {
+          const result = pressureSourceResult(source.id);
+          const connected = pressureSourceIsConnected(source.id);
+          const boost = Number(headBoostM[String(source.id)] || 0);
+          const limitedBy = result?.limited_by ? `limited by ${html(result.limited_by)}` : "limit unavailable";
+          return `<div class="pressure-source-row">
+            <button type="button" data-pressure-source="${html(source.id)}">${html(source.name)}</button>
+            <span class="pressure-source-status">${connected ? "Connected" : "Disconnected"} · ${num(boost)} m boost</span>
+            <span class="pressure-source-meta">Effective flow <strong>${num(result?.effective_lpd || 0)} L/day</strong></span>
+            <span class="pressure-source-meta">${limitedBy}</span>
+          </div>`;
+        }).join("")}`;
+        container.querySelectorAll("[data-pressure-source]").forEach(button => button.addEventListener("click", () => {
+          const source = context.sources.find(item => String(item.id) === String(button.dataset.pressureSource));
+          if (!source) return;
+          setSelectedPressureSpring(source.id, true);
+        }));
+      }
+
+      function renderPressureScenarioHouseholds() {
+        const container = document.getElementById("pressureScenarioHouseholds");
+        if (!container) return;
+        const households = (backendMap?.households?.features || []).filter(feature =>
+          feature.properties.is_scenario === true || feature.properties.is_scenario === "true");
+        if (!households.length) {
+          container.innerHTML = '<p class="pressure-empty">No test households added yet</p>';
+          return;
+        }
+        container.innerHTML = households.map(feature => {
+          const properties = feature.properties;
+          const id = String(properties.id);
+          const elevation = properties.elevation_m === null || properties.elevation_m === undefined || properties.elevation_m === ""
+            ? "No elevation" : `${num(properties.elevation_m)} m`;
+          const zone = scenarioHouseholdZones[id] || "test";
+          return `<div class="pressure-household-row">
+            <span><strong>${html(properties.code || properties.name || "Test household")}</strong> · ${html(properties.barangay || "Unknown barangay")} · ${html(zone)} · ${elevation}</span>
+            <button class="pressure-remove-link" type="button" data-remove-pressure-household="${html(id)}">Remove</button>
+          </div>`;
+        }).join("");
+        container.querySelectorAll("[data-remove-pressure-household]").forEach(button =>
+          button.addEventListener("click", () => deleteScenarioHousehold(button.dataset.removePressureHousehold)));
+      }
+
+      function updateUndoButton() {
+        const button = document.getElementById("undoPressureChange");
+        if (button) button.disabled = pressureUndoStack.length === 0;
+      }
+
+      function recordPressureUndo(action) {
+        pressureUndoStack.push(action);
+        updateUndoButton();
+      }
+
+      function inferAutoHouseholdZone(barangay, elevation) {
+        const values = (backendMap?.households?.features || []).filter(feature =>
+          !(feature.properties.is_scenario === true || feature.properties.is_scenario === "true")
+          && normalizeMapName(feature.properties.barangay || "") === normalizeMapName(barangay || "")
+          && feature.properties.elevation_m !== null && feature.properties.elevation_m !== undefined
+          && feature.properties.elevation_m !== "")
+          .map(feature => Number(feature.properties.elevation_m)).filter(Number.isFinite);
+        const value = Number(elevation);
+        if (!values.length || !Number.isFinite(value)) return "mixed";
+        const low = Math.min(...values);
+        const high = Math.max(...values);
+        if (high !== low && value === high) return "hill";
+        if (high !== low && value === low) return "lowland";
+        return "mixed";
+      }
+
+      function rememberScenarioAdditions(households, defaultZone, barangay) {
+        const ids = [];
+        (households || []).forEach(household => {
+          const id = household.id ?? household.household_id;
+          if (id === null || id === undefined) return;
+          const key = String(id);
+          ids.push(key);
+          scenarioHouseholdZones[key] = household.zone
+            || (defaultZone === "mixed" ? inferAutoHouseholdZone(barangay || household.barangay, household.elevation_m) : defaultZone)
+            || "test";
+        });
+        if (ids.length) recordPressureUndo({ type: "remove-households", ids });
+      }
+
+      function scenarioHouseholdSnapshot(id) {
+        const feature = backendMap?.households?.features?.find(item =>
+          String(item.properties.id) === String(id)
+          && (item.properties.is_scenario === true || item.properties.is_scenario === "true"));
+        const coordinates = feature?.geometry?.coordinates;
+        if (!feature || !coordinates || coordinates.length < 2) return null;
+        const properties = feature.properties;
+        const elevation = properties.elevation_m;
+        return {
+          id: String(id),
+          lon: Number(coordinates[0]),
+          lat: Number(coordinates[1]),
+          elevation_m: elevation === null || elevation === undefined || elevation === "" ? null : Number(elevation),
+          zone: scenarioHouseholdZones[String(id)] || "test"
+        };
+      }
+
+      function renderPressureBoostChips() {
+        const container = document.getElementById("springHeadBoostControls");
+        if (!container) return;
+        const boosted = springSources().filter(source => Number(headBoostM[String(source.id)] || 0) > 0);
+        container.innerHTML = boosted.length
+          ? boosted.map(source => `<button class="pressure-boost-chip" type="button" data-select-boost="${html(source.id)}">${html(source.name)} · ${num(headBoostM[String(source.id)])} m</button>`).join("")
+          : '<p class="pressure-note">No spring boosts active.</p>';
+        container.querySelectorAll("[data-select-boost]").forEach(button =>
+          button.addEventListener("click", () => setSelectedPressureSpring(button.dataset.selectBoost, false)));
+      }
+
+      function setSelectedPressureSpring(id, zoomToSpring) {
+        const spring = springSources().find(source => String(source.id) === String(id));
+        if (!spring) return;
+        selectedPressureSpring = String(spring.id);
+        renderSpringHeadBoosts(pressureSources);
+        if (zoomToSpring && mapInstance) {
+          const point = pressureSourcePoint(spring);
+          if (point) mapInstance.flyTo({ center: point, zoom: Math.max(mapInstance.getZoom(), 15), duration: 700 });
+        }
+      }
+
+      function renderSpringHeadBoosts() {
+        const springs = springSources();
+        const select = document.getElementById("pressureSpringSelect");
+        const slider = document.getElementById("pressureHeadBoostSlider");
+        if (!springs.length) {
+          select.innerHTML = '<option value="">No springs available</option>';
+          select.disabled = true;
+          slider.disabled = true;
+          document.getElementById("pressureHeadBoostValue").textContent = "0 m";
+          document.getElementById("pressureHeadBoostHelper").textContent = "No spring is selected.";
+          renderPressureBoostChips();
+          return;
+        }
+        if (!springs.some(source => String(source.id) === selectedPressureSpring)) {
+          selectedPressureSpring = String(springs[0].id);
+        }
+        select.disabled = false;
+        slider.disabled = false;
+        select.innerHTML = springs.map(source =>
+          `<option value="${html(source.id)}">${html(source.name)}${source.barangay ? ` · ${html(source.barangay)}` : ""}</option>`
+        ).join("");
+        select.value = selectedPressureSpring;
+        const value = Number(headBoostM[selectedPressureSpring] || 0);
+        slider.value = value;
+        document.getElementById("pressureHeadBoostValue").textContent = `${num(value)} m`;
+        document.getElementById("pressureHeadBoostHelper").textContent =
+          `About +${num(value * 1.422)} psi for everything this spring feeds.`;
+        renderPressureBoostChips();
+        renderPressureSourceBlock();
+        applyBarangayMapHighlight();
+      }
+
       function renderPressureResults() {
         if (!pressureResult) return;
         const summary = pressureResult.summary;
-        const pressureText = value => value == null ? "—" : `${num(value)} psi`;
-        const statusNames = ["no service", "low", "ok", "excess", "no elevation", "disconnected"];
-        const countCards = statusNames.map(status =>
-          `<div class="simulation-total"><span>${html(status)}</span><strong class="pressure-status ${status.replace(/\s+/g, "-")}">${num(summary.counts[status] || 0)}</strong></div>`
-        ).join("");
-        document.getElementById("pressureSummary").innerHTML = `
-          <div class="simulation-total"><span>Minimum</span><strong>${pressureText(summary.min_psi)}</strong></div>
-          <div class="simulation-total"><span>Average</span><strong>${pressureText(summary.avg_psi)}</strong></div>
-          <div class="simulation-total"><span>Maximum</span><strong>${pressureText(summary.max_psi)}</strong></div>
-          ${countCards}`;
+        const counts = summary.counts || {};
+        const statuses = ["no service", "low", "ok", "excess"];
+        const count = status => Number(counts[status] || 0);
+        const total = statuses.reduce((sum, status) => sum + count(status), 0);
         const byBarangay = summary.by_barangay || [];
-        document.getElementById("pressureBarangaySummary").innerHTML = byBarangay.length
-          ? `<table class="pressure-table"><thead><tr><th>Barangay</th><th>No service</th><th>Low</th><th>OK</th><th>Excess</th><th>No elevation</th><th>Disconnected</th></tr></thead><tbody>${byBarangay.map(row =>
-            `<tr><td>${html(row.barangay)}</td>${statusNames.map(status => `<td>${num(row.counts[status] || 0)}</td>`).join("")}</tr>`
-          ).join("")}</tbody></table>`
-          : '<p class="simulation-note">No pressure points are available.</p>';
+        const worst = byBarangay.slice().sort((a, b) =>
+          ((b.counts?.["no service"] || 0) + (b.counts?.low || 0) + (b.counts?.excess || 0))
+          - ((a.counts?.["no service"] || 0) + (a.counts?.low || 0) + (a.counts?.excess || 0)))[0];
+        const missingSpringElevation = springSources().some(source =>
+          source.elevation_m === null || source.elevation_m === undefined || source.elevation_m === "");
+        const warning = Number(summary.min_psi) < 0 || missingSpringElevation;
+        const ratio = value => total ? `${Math.max(0, value / total * 100)}%` : "0%";
+        const segments = statuses.map(status =>
+          `<span class="${status.replace(/\s+/g, "-")}" style="width:${ratio(count(status))}" title="${html(status)}: ${count(status)}"></span>`
+        ).join("");
+        const legend = statuses.map(status => {
+          const colorClass = status.replace(/\s+/g, "-");
+          return `<span class="pressure-legend-item"><i class="${colorClass}" style="background:${status === "no service" ? "#e24b4b" : status === "low" ? "#f2a025" : status === "ok" ? "#5f9a1a" : "#7f77dd"}"></i>${num(count(status))} ${html(status)}</span>`;
+        }).join("");
+        const allOk = count("ok") > 0 && !count("no service") && !count("low") && !count("excess") && !count("no elevation");
+        const numberText = value => value == null ? "—" : num(value);
+        const disconnected = Number(counts.disconnected || 0);
+        const summaryCard = document.getElementById("pressureSummary");
+        summaryCard.classList.toggle("is-good", allOk);
+        summaryCard.classList.toggle("is-warning", count("no service") > 0 || count("excess") > 0);
+        summaryCard.innerHTML = `
+          <p class="pressure-summary-headline">${num(count("ok"))} of ${num(total)} points have good pressure.</p>
+          <p class="pressure-summary-detail">${num(count("no service"))} have no service and ${num(count("excess"))} are too high. Worst area: ${html(worst?.barangay || "none")}.</p>
+          <div class="pressure-stack" aria-label="Pressure status distribution">${segments}</div>
+          <div class="pressure-legend">${legend}</div>
+          <p class="pressure-summary-meta">Lowest ${numberText(summary.min_psi)} psi, average ${numberText(summary.avg_psi)}, highest ${numberText(summary.max_psi)}. Disconnected: ${num(disconnected)} (no pipe route, cannot be calculated).</p>
+          ${warning ? '<p class="pressure-warning">Some springs may have a wrong elevation. Check spring heights.</p>' : ""}`;
+        const issues = byBarangay.map(row => {
+          const rowCounts = row.counts || {};
+          const problemCount = Number(rowCounts["no service"] || 0) + Number(rowCounts.low || 0) + Number(rowCounts.excess || 0);
+          const categories = statuses.map(status => ({ status, count: Number(rowCounts[status] || 0) }))
+              .filter(item => item.count > 0).sort((a, b) => b.count - a.count).slice(0, 2)
+            .map(item => `${num(item.count)} ${item.status === "excess" ? "too high" : item.status}`)
+            .join(", ");
+          const rowTotal = statuses.reduce((sum, status) => sum + Number(rowCounts[status] || 0), 0);
+          const rowBar = statuses.map(status =>
+            `<span class="${status.replace(/\s+/g, "-")}" style="width:${rowTotal ? Number(rowCounts[status] || 0) / rowTotal * 100 : 0}%"></span>`
+          ).join("");
+          return { row, problemCount, categories, rowBar };
+        }).filter(item => item.problemCount > 0).sort((a, b) =>
+          b.problemCount - a.problemCount || a.row.barangay.localeCompare(b.row.barangay)).slice(0, 5);
+        const list = document.getElementById("pressureBarangaySummary");
+        list.innerHTML = issues.length ? issues.map(({ row, categories, rowBar }) =>
+          `<button class="pressure-issue-row" type="button" data-pressure-barangay="${html(row.barangay)}">
+            <span class="pressure-issue-head"><strong>${html(row.barangay)}</strong><span>${categories}</span></span>
+            <span class="pressure-stack">${rowBar}</span>
+          </button>`
+        ).join("") : '<p class="pressure-empty">No barangays with pressure issues.</p>';
+        list.querySelectorAll("[data-pressure-barangay]").forEach(button =>
+          button.addEventListener("click", () => selectBarangay(button.dataset.pressureBarangay, true)));
+        const disconnectedArea = byBarangay.slice().sort((a, b) =>
+          Number(b.counts?.disconnected || 0) - Number(a.counts?.disconnected || 0))[0];
+        const disconnectedNote = document.getElementById("pressureDisconnectedNote");
+        if (disconnectedArea && Number(disconnectedArea.counts?.disconnected || 0) > 0) {
+          disconnectedNote.textContent = `${disconnectedArea.barangay} has ${num(disconnectedArea.counts.disconnected)} disconnected households. Click a row to zoom to it.`;
+          disconnectedNote.hidden = false;
+        } else {
+          disconnectedNote.hidden = true;
+        }
+        renderPressureScenarioHouseholds();
+        renderPressureSourceBlock();
         renderPressureMapColors();
       }
 
@@ -3693,25 +4077,138 @@
         }));
       }
 
-      function renderSpringHeadBoosts(sources) {
-        const springs = sources.filter(source => /spring/i.test(`${source.type || ""} ${source.name || ""}`));
-        const list = document.getElementById("springHeadBoostControls");
-        if (!springs.length) {
-          list.innerHTML = '<p class="simulation-note">No spring records are available.</p>';
-          return;
-        }
-        list.innerHTML = springs.map(source => {
-          const id = String(source.id);
-          const value = Number(headBoostM[id] || 0);
-          return `<div class="pressure-control-row"><div class="simulation-slider"><label for="head-boost-${html(id)}">${html(source.name)} <strong data-head-boost-value="${html(id)}">${num(value)} m</strong></label><input id="head-boost-${html(id)}" data-head-boost="${html(id)}" type="range" min="0" max="200" value="${value}" step="1"></div></div>`;
-        }).join("");
-        list.querySelectorAll("[data-head-boost]").forEach(slider => slider.addEventListener("input", () => {
-          const id = slider.dataset.headBoost;
-          headBoostM[id] = Number(slider.value);
-          list.querySelector(`[data-head-boost-value="${id}"]`).textContent = `${slider.value} m`;
+      async function resetPressureScenario() {
+        if (!confirm("Reset test households, service hoses, and spring boosts?")) return;
+        try {
+          await simulationApi("/api/sim/scenario", "DELETE");
+          headBoostM = {};
+          scenarioHouseholdZones = {};
+          pressureUndoStack = [];
           savePressureOverrides();
+          updateUndoButton();
+          const refreshed = await refreshMapAndSimulation();
+          toast(refreshed
+            ? "Scenario households, hoses, and spring boosts reset."
+            : "Scenario reset, but the map or simulation results did not fully refresh.");
+        } catch (error) {
+          console.error("Could not reset the scenario.", error);
+          toast(`Could not reset scenario: ${error.message}`);
+        }
+      }
+
+      async function undoPressureChange() {
+        if (!pressureUndoStack.length) return;
+        const button = document.getElementById("undoPressureChange");
+        button.disabled = true;
+        const action = pressureUndoStack[pressureUndoStack.length - 1];
+        let refreshed = true;
+        try {
+          if (action.type === "remove-households") {
+            if (!backendMap && !await loadBackendLayers(true)) {
+              throw new Error("Could not load scenario households.");
+            }
+            const existing = new Set((backendMap?.households?.features || [])
+              .filter(feature => feature.properties.is_scenario === true || feature.properties.is_scenario === "true")
+              .map(feature => String(feature.properties.id)));
+            for (const id of action.ids) {
+              if (!existing.has(String(id))) continue;
+              await simulationApi(`/api/sim/household/${encodeURIComponent(id)}`, "DELETE");
+              delete scenarioHouseholdZones[String(id)];
+            }
+            refreshed = await refreshMapAndSimulation();
+          } else if (action.type === "restore-household") {
+            const payload = { lat: action.household.lat, lon: action.household.lon };
+            if (action.household.elevation_m !== null) payload.elevation_m = action.household.elevation_m;
+            const result = await simulationApi("/api/sim/household", "POST", payload);
+            const restoredId = String(result.id);
+            scenarioHouseholdZones[restoredId] = action.household.zone;
+            pressureUndoStack.slice(0, -1).forEach(previous => {
+              if (previous.type === "remove-households") {
+                previous.ids = previous.ids.map(id => String(id) === String(action.household.id) ? restoredId : id);
+              }
+            });
+            refreshed = await refreshMapAndSimulation();
+          } else if (action.type === "boost") {
+            if (action.previous === null) delete headBoostM[action.id];
+            else headBoostM[action.id] = action.previous;
+            savePressureOverrides();
+            renderSpringHeadBoosts();
+            refreshed = await runPressureNow();
+          } else if (action.type === "boosts") {
+            headBoostM = { ...action.previous };
+            savePressureOverrides();
+            renderSpringHeadBoosts();
+            refreshed = await runPressureNow();
+          }
+          pressureUndoStack.pop();
+          updateUndoButton();
+          toast(refreshed
+            ? "Last scenario change undone."
+            : "Last change was undone, but the pressure or map results did not fully refresh.");
+        } catch (error) {
+          console.error("Could not undo the last scenario change.", error);
+          toast(`Could not undo change: ${error.message}`);
+          button.disabled = pressureUndoStack.length === 0;
+        }
+      }
+
+      function bindPressureControls() {
+        const springSelect = document.getElementById("pressureSpringSelect");
+        const slider = document.getElementById("pressureHeadBoostSlider");
+        const rememberBoostStart = () => {
+          if (slider.dataset.previousSpring === selectedPressureSpring) return;
+          slider.dataset.previousSpring = selectedPressureSpring;
+          slider.dataset.previousBoost = Object.prototype.hasOwnProperty.call(headBoostM, selectedPressureSpring)
+            ? String(Number(headBoostM[selectedPressureSpring] || 0)) : "";
+        };
+        springSelect.addEventListener("change", () => {
+          selectedPressureSpring = springSelect.value;
+          renderSpringHeadBoosts();
+        });
+        slider.addEventListener("pointerdown", rememberBoostStart);
+        slider.addEventListener("keydown", rememberBoostStart);
+        slider.addEventListener("input", () => {
+          if (!selectedPressureSpring) return;
+          const value = Number(slider.value);
+          headBoostM[selectedPressureSpring] = value;
+          document.getElementById("pressureHeadBoostValue").textContent = `${num(value)} m`;
+          document.getElementById("pressureHeadBoostHelper").textContent =
+            `About +${num(value * 1.422)} psi for everything this spring feeds.`;
+          savePressureOverrides();
+          renderPressureBoostChips();
+          renderPressureSourceBlock();
           schedulePressure();
-        }));
+        });
+        slider.addEventListener("change", () => {
+          const previous = slider.dataset.previousBoost;
+          const id = slider.dataset.previousSpring;
+          const priorValue = previous === "" ? null : Number(previous);
+          const currentValue = Number(headBoostM[id] || 0);
+          if (id && (priorValue === null ? currentValue !== 0 : currentValue !== priorValue)) {
+            recordPressureUndo({ type: "boost", id, previous: priorValue });
+          }
+          delete slider.dataset.previousSpring;
+          delete slider.dataset.previousBoost;
+        });
+        document.getElementById("resetSelectedBoost").addEventListener("click", () => {
+          if (!selectedPressureSpring) return;
+          const previous = Object.prototype.hasOwnProperty.call(headBoostM, selectedPressureSpring)
+            ? Number(headBoostM[selectedPressureSpring] || 0) : null;
+          if (previous === null || previous === 0) return;
+          recordPressureUndo({ type: "boost", id: selectedPressureSpring, previous });
+          delete headBoostM[selectedPressureSpring];
+          savePressureOverrides();
+          renderSpringHeadBoosts();
+          schedulePressure();
+        });
+        document.getElementById("resetAllBoosts").addEventListener("click", () => {
+          if (!Object.keys(headBoostM).some(id => Number(headBoostM[id] || 0) !== 0)) return;
+          recordPressureUndo({ type: "boosts", previous: { ...headBoostM } });
+          headBoostM = {};
+          savePressureOverrides();
+          renderSpringHeadBoosts();
+          schedulePressure();
+        });
       }
 
       async function runSimulationNow() {
@@ -3744,17 +4241,27 @@
       async function refreshMapAndSimulation() {
         const loaded = await loadBackendLayers(true);
         if (!loaded) return false;
+        renderPressureScenarioHouseholds();
         const supplyLoaded = await runSimulationNow();
-        await runPressureNow();
-        return supplyLoaded;
+        const pressureLoaded = await runPressureNow();
+        return supplyLoaded && pressureLoaded;
       }
 
       async function deleteScenarioHousehold(id) {
         if (!confirm("Delete this household and its service hose?")) return;
+        const snapshot = scenarioHouseholdSnapshot(id);
+        if (!snapshot) {
+          toast("Could not find the household location; it was not deleted.");
+          return;
+        }
         try {
           await simulationApi(`/api/sim/household/${encodeURIComponent(id)}`, "DELETE");
-          await refreshMapAndSimulation();
-          toast("Household and service hose deleted.");
+          recordPressureUndo({ type: "restore-household", household: snapshot });
+          delete scenarioHouseholdZones[String(id)];
+          const refreshed = await refreshMapAndSimulation();
+          toast(refreshed
+            ? "Household and service hose deleted."
+            : "Household and service hose deleted, but map or simulation results did not fully refresh.");
         } catch (error) {
           console.error("Could not delete the scenario household.", error);
           toast(`Could not delete household: ${error.message}`);
@@ -3887,17 +4394,7 @@
           mapInstance.getCanvas().style.cursor = "crosshair";
           toast("Click the map to place the new household.");
         });
-        document.getElementById("resetScenario").addEventListener("click", async () => {
-          if (!confirm("Remove all scenario households and their hoses?")) return;
-          try {
-            await simulationApi("/api/sim/scenario", "DELETE");
-            await refreshMapAndSimulation();
-            toast("Scenario households and hoses reset.");
-          } catch (error) {
-            console.error("Could not reset the scenario.", error);
-            toast(`Could not reset scenario: ${error.message}`);
-          }
-        });
+        document.getElementById("resetScenario").addEventListener("click", resetPressureScenario);
         try {
           const conditions = await simulationApi("/api/sim/conditions");
           simulationConditions = { ...simulationConditions, ...conditions };
@@ -3927,6 +4424,12 @@
           showTab(true);
           schedulePressure();
         });
+        document.getElementById("showAllBarangays").addEventListener("click", () => clearBarangaySelection(true));
+        document.getElementById("resetScenarioPressure").addEventListener("click", resetPressureScenario);
+        document.getElementById("undoPressureChange").addEventListener("click", undoPressureChange);
+        document.addEventListener("keydown", event => {
+          if (event.key === "Escape" && selectedBarangay) clearBarangaySelection();
+        });
         try {
           const stored = JSON.parse(localStorage.getItem("water-system-pressure-overrides") || "{}");
           if (stored.headBoostM && typeof stored.headBoostM === "object") headBoostM = stored.headBoostM;
@@ -3935,11 +4438,14 @@
           console.error("Could not read saved pressure overrides.", error);
         }
         try {
-          const [settings, sources, barangays] = await Promise.all([
+          const [settings, sources, barangays, pipes] = await Promise.all([
             simulationApi("/api/sim/settings"),
             simulationApi("/api/sources"),
-            simulationApi("/api/barangays")
+            simulationApi("/api/barangays"),
+            simulationApi("/api/pipes")
           ]);
+          pressureSources = sources;
+          pressurePipes = Array.isArray(pipes) ? pipes : pipes.pipes || [];
           pressureSettings = { ...pressureSettings, ...settings };
           document.getElementById("pressureMinPsi").value = pressureSettings.min_psi;
           document.getElementById("pressureLowPsi").value = pressureSettings.low_psi;
@@ -3950,7 +4456,8 @@
           barangaySelect.innerHTML = barangays.map(row =>
             `<option value="${html(row.name)}">${html(row.name)}</option>`
           ).join("");
-          renderSpringHeadBoosts(sources);
+          bindPressureControls();
+          renderSpringHeadBoosts();
           ["pressureMinPsi", "pressureLowPsi", "pressureMaxPsi", "pressurePeakFactor", "pressureMinorLoss"]
             .forEach(id => document.getElementById(id).addEventListener("change", async () => {
               const payload = {
@@ -3985,11 +4492,12 @@
                 zone,
                 barangay: barangaySelect.value
               });
-              await refreshMapAndSimulation();
+              rememberScenarioAdditions(result.households, zone, result.barangay);
+              const refreshed = await refreshMapAndSimulation();
               const warnings = result.households.filter(household => household.warning);
               toast(warnings.length
-                ? `${result.count} ${zone} household(s) added; ${warnings.map(item => item.warning).join(" ")}`
-                : `${result.count} ${zone} household(s) added in ${result.barangay}.`);
+                ? `${result.count} ${zone} household(s) added; ${warnings.map(item => item.warning).join(" ")}${refreshed ? "" : " Map or simulation results did not fully refresh."}`
+                : `${result.count} ${zone} household(s) added in ${result.barangay}.${refreshed ? "" : " Map or simulation results did not fully refresh."}`);
             } catch (error) {
               console.error(`Could not auto-place ${zone} households.`, error);
               toast(`Could not add households: ${error.message}`);
@@ -4345,6 +4853,137 @@
         }
       }
 
+      function fitBarangayNetwork(name, feature, location, sources) {
+        if (!mapInstance) return;
+        const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+        const addPoint = coordinates => {
+          if (!Array.isArray(coordinates) || coordinates.length < 2) return;
+          const longitude = Number(coordinates[0]);
+          const latitude = Number(coordinates[1]);
+          if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) return;
+          bounds[0] = Math.min(bounds[0], longitude);
+          bounds[1] = Math.min(bounds[1], latitude);
+          bounds[2] = Math.max(bounds[2], longitude);
+          bounds[3] = Math.max(bounds[3], latitude);
+        };
+        const visit = coordinates => {
+          if (!Array.isArray(coordinates)) return;
+          if (typeof coordinates[0] === "number" && typeof coordinates[1] === "number") {
+            addPoint(coordinates);
+            return;
+          }
+          coordinates.forEach(visit);
+        };
+        if (feature?.geometry?.coordinates) visit(feature.geometry.coordinates);
+        if (location) addPoint([location.lon, location.lat]);
+        (backendMap?.households?.features || []).forEach(item => {
+          if (normalizeMapName(item.properties.barangay || "") === normalizeMapName(name)) {
+            addPoint(item.geometry?.coordinates);
+          }
+        });
+        (sources || []).forEach(source => {
+          const point = pressureSourcePoint(source);
+          if (point) addPoint(point);
+        });
+        if (!Number.isFinite(bounds[0])) {
+          flyToBarangay(feature, location);
+          return;
+        }
+        const camera = { duration: 900, bearing: mapInstance.getBearing(), pitch: mapInstance.getPitch() };
+        if (bounds[0] === bounds[2] && bounds[1] === bounds[3]) {
+          mapInstance.flyTo({ ...camera, center: [bounds[0], bounds[1]], zoom: 15.5 });
+          return;
+        }
+        mapInstance.fitBounds([[bounds[0], bounds[1]], [bounds[2], bounds[3]]],
+          { ...camera, padding: 55, maxZoom: 15.5 });
+      }
+
+      function applyBarangayMapHighlight() {
+        const selectionActive = Boolean(selectedBarangay);
+        const sourceIds = new Set(selectionActive
+          ? pressureSourcesForBarangay(selectedBarangay).sources.map(source => String(source.id)) : []);
+        if (backendMap?.sources?.features) {
+          backendMap.sources.features.forEach(feature => {
+            feature.properties.selectionActive = selectionActive;
+            feature.properties.selectedForBarangay = sourceIds.has(String(feature.properties.id));
+          });
+          const source = mapInstance?.getSource("db-sources");
+          if (source) source.setData(backendMap.sources);
+        }
+        if (backendMap?.pipes?.features) {
+          const pipesById = new Map(pressurePipes.map(pipe => [String(pipe.id), pipe]));
+          backendMap.pipes.features.forEach(feature => {
+            const pipe = pipesById.get(String(feature.properties.id));
+            const sourceId = pipe?.source_id;
+            feature.properties.selectionActive = selectionActive;
+            feature.properties.selectedForBarangay = Boolean(sourceId !== null && sourceId !== undefined
+              && sourceIds.has(String(sourceId))
+              && pipe.material === "Steel"
+              && ["trunk", "branch"].includes(String(pipe.pipe_type || pipe.kind || "").toLowerCase()));
+          });
+          const source = mapInstance?.getSource("db-pipes");
+          if (source) source.setData(backendMap.pipes);
+        }
+        if (!mapInstance) return;
+        const active = ["==", ["get", "selectionActive"], true];
+        const selected = ["==", ["get", "selectedForBarangay"], true];
+        const sourceLayer = mapInstance.getLayer("db-sources");
+        if (sourceLayer?.type === "symbol") {
+          mapInstance.setPaintProperty("db-sources", "icon-opacity", ["case", active, ["case", selected, 1, 0.35], 1]);
+          mapInstance.setLayoutProperty("db-sources", "icon-size", [
+            "interpolate", ["linear"], ["zoom"],
+            10, ["case", active, ["case", selected, 1.2, 0.68], 0.8],
+            13, ["case", active, ["case", selected, 1.26, 0.714], 0.84],
+            16, ["case", active, ["case", selected, 1.38, 0.782], 0.92],
+            18, ["case", active, ["case", selected, 1.41, 0.799], 0.94]
+          ]);
+        } else if (sourceLayer?.type === "circle") {
+          mapInstance.setPaintProperty("db-sources", "circle-opacity", ["case", active, ["case", selected, 1, 0.35], 1]);
+          mapInstance.setPaintProperty("db-sources", "circle-stroke-opacity", ["case", active, ["case", selected, 1, 0.35], 1]);
+          mapInstance.setPaintProperty("db-sources", "circle-radius", [
+            "interpolate", ["linear"], ["zoom"],
+            10, ["case", active, ["case", selected, 10, 6], 7],
+            16, ["case", active, ["case", selected, 14, 8], 7]
+          ]);
+        }
+        if (mapInstance.getLayer("db-source-labels")) {
+          mapInstance.setLayerZoomRange("db-source-labels", selectionActive ? 0 : 13, 24);
+          mapInstance.setPaintProperty("db-source-labels", "text-opacity", ["case", active, ["case", selected, 1, 0], 1]);
+        }
+        const mainOpacity = ["case",
+          ["==", ["get", "status"], "closed"],
+          ["case", active, ["case", selected, 0.4, 0.12], 0.3],
+          ["case", active, ["case", selected, 1, 0.12], 1]];
+        ["db-pipes-steel-casing", "db-pipes-steel-core"].forEach(id => {
+          if (mapInstance.getLayer(id)) mapInstance.setPaintProperty(id, "line-opacity", mainOpacity);
+        });
+      }
+
+      function clearBarangaySelection(fitAll = false) {
+        selectedBarangay = "";
+        document.getElementById("mapSearch").value = "";
+        document.getElementById("mapSelected").textContent = "Select a mapped barangay";
+        document.getElementById("mapSelectedType").textContent = "Click a boundary or barangay name";
+        document.getElementById("mapSelectedStatus").textContent = "";
+        document.getElementById("mapSelectedAmount").textContent = "";
+        renderBarangayList();
+        if (mapLoaded) {
+          mapBoundaries.forEach((item, index) => {
+            if (mapInstance.getSource("barangays")) {
+              mapInstance.setFeatureState({ source: "barangays", id: `barangay-${index}` }, { selected: false });
+            }
+          });
+          if (mapInstance.getSource("barangay-locations")) {
+            mapInstance.getSource("barangay-locations").setData({ type: "FeatureCollection", features: [] });
+          }
+        }
+        applyBarangayMapHighlight();
+        renderPressureSourceBlock();
+        if (fitAll && mapInstance) {
+          mapInstance.flyTo({ center: ginatilanCenter, zoom: mapDefaultView.zoom, duration: 800 });
+        }
+      }
+
       function selectBarangay(name, flyTo) {
         selectedBarangay = name;
         if (flyTo) document.getElementById("mapSearch").value = name;
@@ -4385,9 +5024,11 @@
           }] : [];
           mapInstance.getSource("barangay-locations").setData({ type: "FeatureCollection", features: locationFeatures });
         }
+        const sourceContext = pressureSourcesForBarangay(name);
+        renderPressureSourceBlock();
+        applyBarangayMapHighlight();
         if (flyTo) {
-          if (feature) flyToBarangay(feature, null);
-          else if (location) flyToBarangay(null, location);
+          fitBarangayNetwork(name, feature, location, sourceContext.sources);
         }
         if (mapLoaded && flyTo && feature) setMapStatus(`${name} administrative boundary selected from OpenStreetMap.`);
         else if (mapLoaded && flyTo && location) setMapStatus(`${name} OpenStreetMap ${location.type} point selected. No administrative boundary is mapped.`);
