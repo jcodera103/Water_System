@@ -1344,7 +1344,7 @@
               </svg>
             </div>
           </div>
-          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Scenario changes are temporary; they do not overwrite the saved source or population records. Results are modeled estimates.</div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div>Scenario inputs and results are saved in this browser and remain when you return. They do not overwrite saved source or population records. Results are modeled estimates.</div></div>
           <div class="two-up">
             <section class="panel simulation-setup">
               <div class="panel-head"><div><h2 class="panel-title">Simulation setup</h2><p class="panel-sub">Choose a preset, then adjust inputs as needed</p></div><span class="simulation-card-icon setup-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span></div>
@@ -1494,6 +1494,7 @@
       const KEY = "ginatilan-water-demo-v1";
       const MONITOR_KEY = "ginatilan-barangay-water-records-v1";
       const MONTHLY_M3_STORAGE_KEY = "ginatilan-monthly-m3-v1";
+      const SIMULATION_KEY = "ginatilan-water-simulation-v1";
       const MONTHLY_M3_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
       const MONTHLY_M3_REFERENCE = [
         { id: "schools", name: "Schools", records: [
@@ -1746,8 +1747,10 @@
       let editId = "";
       let backendSourceModal = false;
       let toastTimer;
-      let simulationLabel = "Current baseline";
-      let lastSimulation = null;
+      let savedSimulation = loadSimulation();
+      let simulationLabel = savedSimulation?.label || "Current baseline";
+      let simulationScenario = savedSimulation?.scenario || "normal";
+      let lastSimulation = savedSimulation ? calculateSimulation(savedSimulation) : null;
       let monitorData = loadMonitorData();
       let monitorEditing = { type: "", id: "" };
       let monitorTab = "consumption";
@@ -1913,6 +1916,49 @@
         } catch (error) {
           console.error("Could not save demonstration data.", error);
           toast("Could not save data in browser storage.");
+          return false;
+        }
+      }
+
+      function loadSimulation() {
+        try {
+          const saved = localStorage.getItem(SIMULATION_KEY);
+          if (!saved) return null;
+          const data = JSON.parse(saved);
+          const values = [data.supply, data.households, data.population, data.perPerson, data.other];
+          const valid = data && typeof data.label === "string" &&
+            ["normal", "drought", "growth", "combined", "custom"].includes(data.scenario) &&
+            values.every(Number.isFinite) &&
+            data.supply >= 0 && data.supply <= 1000000000 &&
+            Number.isInteger(data.households) && data.households >= 0 && data.households <= 10000000 &&
+            Number.isInteger(data.population) && data.population >= 0 && data.population <= 10000000 &&
+            data.perPerson >= 0 && data.perPerson <= 2000 &&
+            data.other >= 0 && data.other <= 100000000;
+          if (!valid) throw new Error("Saved simulation has an invalid structure.");
+          return {
+            label: data.label,
+            scenario: data.scenario,
+            supply: data.supply,
+            households: data.households,
+            population: data.population,
+            perPerson: data.perPerson,
+            other: data.other
+          };
+        } catch (error) {
+          console.error("Could not load the saved simulation.", error);
+          setTimeout(() => toast("Saved simulation could not be read; the current baseline was loaded."), 0);
+          return null;
+        }
+      }
+
+      function saveSimulation(data) {
+        try {
+          if (data) localStorage.setItem(SIMULATION_KEY, JSON.stringify(data));
+          else localStorage.removeItem(SIMULATION_KEY);
+          return true;
+        } catch (error) {
+          console.error("Could not save the simulation.", error);
+          toast("Could not save the simulation in this browser.");
           return false;
         }
       }
@@ -4202,17 +4248,35 @@
 
       function renderSimulation() {
         const t = dashboardData.loaded ? dashboardTotals() : totals();
-        simulationLabel = "Current baseline";
-        document.getElementById("simSupply").value = t.supply;
-        document.getElementById("simHouseholds").value = t.households;
-        document.getElementById("simPopulation").value = t.population;
-        document.getElementById("simPerPerson").value = state.perPerson;
-        document.getElementById("simOther").value = t.other;
-        document.querySelectorAll(".scenario").forEach(button => button.classList.toggle("active", button.dataset.scenario === "normal"));
-        updateSimulation();
+        if (savedSimulation) {
+          simulationLabel = savedSimulation.label;
+          simulationScenario = savedSimulation.scenario;
+          ["simSupply", "simHouseholds", "simPopulation", "simPerPerson", "simOther"]
+            .forEach((id, index) => document.getElementById(id).value =
+              [savedSimulation.supply, savedSimulation.households, savedSimulation.population, savedSimulation.perPerson, savedSimulation.other][index]);
+        } else {
+          simulationLabel = "Current baseline";
+          simulationScenario = "normal";
+          document.getElementById("simSupply").value = t.supply;
+          document.getElementById("simHouseholds").value = t.households;
+          document.getElementById("simPopulation").value = t.population;
+          document.getElementById("simPerPerson").value = state.perPerson;
+          document.getElementById("simOther").value = t.other;
+        }
+        document.querySelectorAll(".scenario").forEach(button => button.classList.toggle("active", button.dataset.scenario === simulationScenario));
+        updateSimulation(false);
       }
 
-      function updateSimulation() {
+      function calculateSimulation(scenario) {
+        const residential = scenario.population * scenario.perPerson;
+        const demand = residential + scenario.other;
+        const balance = scenario.supply - demand;
+        const status = demand > scenario.supply ? "shortage" : scenario.supply <= demand * totals().threshold ? "low" : "sufficient";
+        const coverage = demand > 0 ? scenario.supply / demand * 100 : scenario.supply > 0 ? 100 : 0;
+        return { ...scenario, residential, demand, balance, status, coverage };
+      }
+
+      function updateSimulation(persist = true) {
         const ids = ["simSupply", "simHouseholds", "simPopulation", "simPerPerson", "simOther"];
         const vals = ids.map(id => {
           const input = document.getElementById(id);
@@ -4227,10 +4291,13 @@
           return;
         }
         const [supply, households, population, perPerson, other] = vals;
-        const residential = population * perPerson, demand = residential + other, balance = supply - demand;
-        const status = demand > supply ? "shortage" : supply <= demand * totals().threshold ? "low" : "sufficient";
-        const coverage = demand > 0 ? supply / demand * 100 : supply > 0 ? 100 : 0;
-        lastSimulation = { label: simulationLabel, supply, households, population, perPerson, other, residential, demand, balance, status, coverage };
+        const input = { label: simulationLabel, scenario: simulationScenario, supply, households, population, perPerson, other };
+        lastSimulation = calculateSimulation(input);
+        if (persist) {
+          savedSimulation = input;
+          saveSimulation(savedSimulation);
+        }
+        const { residential, demand, balance, status, coverage } = lastSimulation;
         const color = status === "shortage" ? "var(--red)" : status === "low" ? "var(--orange)" : "var(--green)";
         document.getElementById("simResult").innerHTML = `${badge(status)}<div class="result-number" style="color:${color}">${balanceText(balance)}</div><div class="result-text">L/day ${balance < 0 ? "estimated shortfall" : "estimated remaining supply"}</div><div class="progress"><span style="width:${Math.min(100, Math.max(0, coverage))}%;background:${color}"></span></div><div class="progress-meta"><span>Supply coverage</span><strong>${coverage.toFixed(1)}%</strong></div><div class="result-note"><strong>Scenario population:</strong> ${num(households)} households · ${num(population)} residents.<br><strong>Demand:</strong> ${num(demand)} L/day (${num(residential)} residential + ${num(other)} other). ${status === "shortage" ? `This scenario requires ${num(Math.abs(balance))} additional L/day to meet modeled demand.` : status === "low" ? "Supply is within the configured low-supply buffer." : "Modeled supply exceeds demand outside the low-supply buffer."}</div>`;
         document.getElementById("simFormula").innerHTML = `<p>Residential demand = ${num(population)} residents × ${num(perPerson)} L/person/day = <strong>${num(residential)} L/day</strong>.</p><p>Total demand = ${num(residential)} residential + ${num(other)} other = <strong>${num(demand)} L/day</strong>. Balance = ${num(supply)} supply − ${num(demand)} demand = <strong>${balanceText(balance)} L/day</strong>.</p>`;
@@ -4649,8 +4716,6 @@
 
       function touchData() {
         state.sample = false;
-        simulationLabel = "Current baseline";
-        lastSimulation = null;
         const saved = save();
         renderAll();
         return saved;
@@ -5049,10 +5114,12 @@
 
       ["simSupply", "simPopulation", "simPerPerson", "simOther"].forEach(id => document.getElementById(id).addEventListener("input", () => {
         simulationLabel = "Custom scenario";
+        simulationScenario = "custom";
         updateSimulation();
       }));
       document.getElementById("simHouseholds").addEventListener("input", () => {
         simulationLabel = "Custom scenario";
+        simulationScenario = "custom";
         const input = document.getElementById("simHouseholds");
         const households = Number(input.value);
         const t = totals();
@@ -5071,6 +5138,7 @@
           combined: [t.supply * .65, t.households * 1.2, t.population * 1.2, state.perPerson * 1.05, t.other]
         };
         simulationLabel = button.textContent.trim();
+        simulationScenario = key;
         scenarios[key].forEach((value, i) => document.getElementById(["simSupply", "simHouseholds", "simPopulation", "simPerPerson", "simOther"][i]).value = Math.round(value));
         document.querySelectorAll(".scenario").forEach(item => item.classList.toggle("active", item === button));
         updateSimulation();
@@ -5107,10 +5175,11 @@
       document.getElementById("exportAreas").addEventListener("click", exportAreaCsv);
       document.getElementById("downloadReport").addEventListener("click", downloadReportCsv);
       document.getElementById("printReport").addEventListener("click", () => window.print());
-      document.getElementById("backupData").addEventListener("click", () => download("ginatilan-water-data-backup.json", JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 2), "application/json"));
+      document.getElementById("backupData").addEventListener("click", () => download("ginatilan-water-data-backup.json", JSON.stringify({ ...state, simulation: savedSimulation, exportedAt: new Date().toISOString() }, null, 2), "application/json"));
       document.getElementById("resetData").addEventListener("click", () => {
         if (!confirm("Restore the original illustrative values? All edits saved in this browser will be replaced.")) return;
-        state = copy(initial); simulationLabel = "Current baseline"; lastSimulation = null;
+        state = copy(initial); savedSimulation = null; simulationLabel = "Current baseline"; simulationScenario = "normal"; lastSimulation = null;
+        saveSimulation(null);
         const saved = save();
         renderAll();
         if (saved) toast("Illustrative demo data restored.");
